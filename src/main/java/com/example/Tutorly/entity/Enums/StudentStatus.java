@@ -1,8 +1,7 @@
 package com.example.Tutorly.entity.Enums;
 
-public enum Status {
-    PENDIGN,
-    VERIFIED,
+public enum StudentStatus {
+    ACTIVE, 
     BANNED;
 
     public String getStatus(){

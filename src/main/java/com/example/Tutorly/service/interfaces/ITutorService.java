@@ -1,9 +1,8 @@
 package com.example.Tutorly.service.interfaces;
 
-import java.util.List;
-
-import com.example.Tutorly.entity.Tutor;
+import com.example.Tutorly.dto.tutor.TutorCreationDTO;
+import com.example.Tutorly.dto.tutor.TutorResponseDTO;
 
 public interface ITutorService {
-    List<Tutor> registerTutor(Tutor tutor);
+  TutorResponseDTO registerAccount(TutorCreationDTO tutorDto);
 }

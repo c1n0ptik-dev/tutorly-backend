@@ -1,26 +1,27 @@
 package com.example.Tutorly.controller;
 
-import java.util.List;
-
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.Tutorly.entity.Tutor;
+import com.example.Tutorly.dto.tutor.TutorCreationDTO;
+import com.example.Tutorly.dto.tutor.TutorResponseDTO;
 import com.example.Tutorly.service.interfaces.ITutorService;
 
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
 @RestController
-@RequestMapping("/tutor")
+@RequestMapping("/tutors")
+@RequiredArgsConstructor
 public class TutorController {
     private final ITutorService tutorService;
 
-    public TutorController(ITutorService tutorService) {
-        this.tutorService = tutorService;
-    }
-
     @PostMapping("/registration")
-    public List<Tutor> registerTutor(@RequestBody Tutor tutor) {
-        return tutorService.register(tutor);
+    public ResponseEntity<TutorResponseDTO> registerTutor(@RequestBody @Valid TutorCreationDTO tutor) {
+        TutorResponseDTO tutorResponse = tutorService.registerAccount(tutor);
+        return ResponseEntity.ok(tutorResponse);
     }
 }

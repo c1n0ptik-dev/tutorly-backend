@@ -1,22 +1,33 @@
 package com.example.Tutorly.service;
 
-import java.util.List;
+import com.example.Tutorly.dto.tutor.TutorCreationDTO;
+import com.example.Tutorly.dto.tutor.TutorResponseDTO;
+import com.example.Tutorly.entity.Tutor;
+import com.example.Tutorly.mapper.TutorMapper;
+import com.example.Tutorly.repository.interfaces.Tutor.ITutorRepository;
+import com.example.Tutorly.service.interfaces.ITutorService;
+
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
 
-import com.example.Tutorly.entity.Tutor;
-import com.example.Tutorly.repository.interfaces.IUserRepository;
-import com.example.Tutorly.service.interfaces.ITutorService;
-
 @Service
+@RequiredArgsConstructor
 public class TutorService implements ITutorService {
-    private final IUserRepository tutorRepository;
 
-    public TutorService(IUserRepository tutorRepository){
-        this.tutorRepository = tutorRepository;
-    }
+  private final ITutorRepository tutorRepository;
+  private final TutorMapper tutorMapper;
 
-    public List<Tutor> register(Tutor tutor) {
-        return tutorRepository.registerTutor(tutor);
-    }
+  public TutorResponseDTO registerAccount(TutorCreationDTO dto) {
+    Tutor tutor = tutorMapper.toTutor(dto);
+
+    // Set the hashed password here.
+    tutor.setHashedPassword(dto.getPassword());
+
+    tutorRepository.save(tutor);
+
+    TutorResponseDTO responseDTO = tutorMapper.toResponseDTO(tutor);
+
+    return responseDTO;
+  }
 }

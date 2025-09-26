@@ -2,76 +2,64 @@ package com.example.Tutorly.entity;
 
 import java.time.LocalDateTime;
 
-import com.example.Tutorly.entity.Enums.Role;
-import com.example.Tutorly.entity.Enums.Status;
-
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "users")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "role", discriminatorType = DiscriminatorType.STRING)
 @NoArgsConstructor
 @Getter
-@Setter
 public class User {
+
     @Id
+    @Setter
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Setter
     @Column(name = "first_name", nullable = false)
     private String firstName;
 
+    @Setter
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
+    @Setter
     @Column(name = "email", nullable = false, unique = true)
     private String email;
 
-    @Column(name = "password_hash",nullable = false)
-    private String passwordHash;
+    @Column(name = "password_hash", nullable = false)
+    private String password;
 
+    @Setter
     @Column(name = "photo_url")
     private String photoUrl;
 
-    @Column(name = "photo_url")
-    private String location;
-
-    @Column(name = "time_zone",nullable = false)
-    private String timeZone;
-
-    @Column(name = "level")
-    private String level;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role")
-    private Role role;
-
-    @Temporal(TemporalType.TIMESTAMP)
+    @Setter
     @Column(name = "last_login")
     private LocalDateTime lastLogin;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "account_status")
-    private Status accountStatus;
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
 
-
-    public User(String firstName, String lastName, String email, String passwordHash, String photoUrl, String location,
-            String timeZone, String level, Role role, LocalDateTime lastLogin, Status accountStatus) {
+    public User(Long id, String firstName, String lastName, String email, String password, String photoUrl,
+            LocalDateTime lastLogin) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.passwordHash = passwordHash;
+        this.password = password;
         this.photoUrl = photoUrl;
-        this.location = location;
-        this.timeZone = timeZone;
-        this.level = level;
-        this.role = role;
         this.lastLogin = lastLogin;
-        this.accountStatus = accountStatus;
     }
 
+    public void setHashedPassword(String password){
+        this.password = password;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
 }
