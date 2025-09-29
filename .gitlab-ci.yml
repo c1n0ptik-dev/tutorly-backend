@@ -31,4 +31,4 @@ docker-build:
     - docker run -d --name tutorly-test tutorly-backend:latest
     - sleep 5
     - docker stop tutorly-test
-    - docker rm tutorly-tset
+    - docker rm tutorly-test
