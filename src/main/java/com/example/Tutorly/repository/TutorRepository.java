@@ -18,4 +18,8 @@ public class TutorRepository implements ITutorRepository {
     return springDataTutorRepository.save(tutor);
   }
 
+  public Tutor getById(Long id){
+    return springDataTutorRepository.getReferenceById(id);
+  }
+
 }

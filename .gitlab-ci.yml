@@ -1,0 +1,31 @@
+# Disable daemon for CI pipeline to avoid hanging background processes.
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+# Stages in pipline
+stages:
+  - build
+  - test
+  - docker
+
+# Build the app without any tests
+build:
+  stage: build
+  script:
+    - ./gradlew assemble
+
+# Run tests
+test:
+  stage: test
+  script:
+    - ./gradlew test
+
+# Build the Docker image and run it for verification, remove container after run
+docker-build: 
+  stage: docker 
+  image: docker:latest
+  services: 
+    - docker:dind
+  script: 
+    - docker build -t tutorly-backend:latest .
+    - docker run --rm tutorly-backend:latest

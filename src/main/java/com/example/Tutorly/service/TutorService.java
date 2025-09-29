@@ -30,4 +30,8 @@ public class TutorService implements ITutorService {
 
     return responseDTO;
   }
+
+  public Tutor getTutorById (Long id){
+    return tutorRepository.getById(id);
+  }
 }
