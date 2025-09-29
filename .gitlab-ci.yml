@@ -26,18 +26,18 @@ docker-build:
   image: docker:latest
   services: 
     - docker:dind
-  script: 
-    # Remove old container if exists
-    - docker rm -f tutorly-test -ErrorAction SilentlyContinue
+  script:
+    # Remove old container if exists (ignore errors)
+    - docker rm -f tutorly-test || echo "No container to remove"
 
     # Build Docker image
-    - docker build -t tutorly-backend:latest -f .\Dockerfile .
+    - docker build -t tutorly-backend:latest -f Dockerfile .
 
     # Run container in background
     - docker run -d --name tutorly-test tutorly-backend:latest
 
-    # Wait 5 seconds
-    - Start-Sleep -Seconds 5
+    # Wait a few seconds
+    - sleep 5
 
     # Stop and remove container
     - docker stop tutorly-test
