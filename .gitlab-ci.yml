@@ -27,6 +27,7 @@ docker-build:
   services: 
     - docker:dind
   script: 
+    - docker rm -f tutorly-test || true
     - docker build -t tutorly-backend:latest .
     - docker run -d --name tutorly-test tutorly-backend:latest
     - sleep 5
