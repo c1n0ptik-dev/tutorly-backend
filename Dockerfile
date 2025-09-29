@@ -5,15 +5,15 @@ WORKDIR /tutorly-backend
 # Copy Gradle wrapper and config for caching
 COPY gradle gradle
 COPY gradlew .
+RUN chmod +x ./gradlew
 COPY build.gradle .
 COPY settings.gradle .
 
-# Download dependencies
-RUN ./gradlew build -x test --no-daemon
-
 # Copy source code and assemble JAR
 COPY src src
-RUN ./gradlew assemble --no-daemon
+
+# Download dependencies
+RUN ./gradlew build -x test --no-daemon
 
 # Stage 2: Run
 FROM openjdk:17-jdk-slim
