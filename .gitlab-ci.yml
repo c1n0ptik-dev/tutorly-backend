@@ -27,8 +27,7 @@ docker-build:
   services: 
     - docker:dind
   script:
-    # Remove old container if exists (ignore errors)
-    - docker rm -f tutorly-test || echo "No container to remove"
+    - try { docker rm -f tutorly-test } catch { echo "No container to remove" }
 
     # Build Docker image
     - docker build -t tutorly-backend:latest -f Dockerfile .
