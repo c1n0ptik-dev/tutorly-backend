@@ -28,9 +28,9 @@ public class Student extends User {
     @Column(name = "status")
     private StudentStatus status;
 
-    public Student(Long id, String firstName, String lastName, String email, String passwordHash, String photoUrl,
+    public Student(Long id, String fullName, String email, String passwordHash, String photoUrl,
             LocalDateTime lastLogin, String description, String location, String timeZone, StudentStatus status) {
-        super(id, firstName, lastName, email, passwordHash, photoUrl, lastLogin);
+        super(id, fullName, email, passwordHash, photoUrl, lastLogin);
         this.description = description;
         this.location = location;
         this.timeZone = timeZone;

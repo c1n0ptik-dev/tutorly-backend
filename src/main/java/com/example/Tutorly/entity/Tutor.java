@@ -46,10 +46,10 @@ public class Tutor extends User {
     @Column(name = "account_status")
     private TeacherStatus accountStatus;
 
-    public Tutor(Long id, String firstName, String lastName, String email, String password, String photoUrl,
+    public Tutor(Long id, String fullName, String email, String password, String photoUrl,
             LocalDateTime lastLogin, String description, String level, String location, String timeZone,
             double hourRate, double rating, int numberOfClasses, String certificationUrl, TeacherStatus accountStatus) {
-        super(id, firstName, lastName, email, password, photoUrl, lastLogin);
+        super(id, fullName, email, password, photoUrl, lastLogin);
         this.description = description;
         this.level = level;
         this.location = location;

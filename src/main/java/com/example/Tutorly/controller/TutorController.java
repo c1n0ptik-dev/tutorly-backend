@@ -23,7 +23,7 @@ public class TutorController {
         return ResponseEntity.ok(tutor);
     }
 
-    @PostMapping("registration")
+    @PostMapping("/signup")
     public ResponseEntity<TutorResponseDTO> registerTutor(@RequestBody @Valid TutorCreationDTO tutor) {
         TutorResponseDTO tutorResponse = tutorService.registerAccount(tutor);
         return ResponseEntity.ok(tutorResponse);

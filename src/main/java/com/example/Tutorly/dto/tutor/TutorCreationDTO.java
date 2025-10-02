@@ -9,10 +9,7 @@ import lombok.Getter;
 public class TutorCreationDTO {
 
     @NotNull
-    private final String firstName;
-
-    @NotNull
-    private final String lastName;
+    private final String fullName;
 
     @Email
     @NotNull

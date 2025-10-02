@@ -18,12 +18,8 @@ public class User {
     private Long id;
 
     @Setter
-    @Column(name = "first_name", nullable = false)
-    private String firstName;
-
-    @Setter
-    @Column(name = "last_name", nullable = false)
-    private String lastName;
+    @Column(name = "fullName", nullable = false)
+    private String fullName;
 
     @Setter
     @Column(name = "email", nullable = false, unique = true)
@@ -43,11 +39,10 @@ public class User {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-    public User(Long id, String firstName, String lastName, String email, String password, String photoUrl,
+    public User(Long id, String fullName, String email, String password, String photoUrl,
             LocalDateTime lastLogin) {
         this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
+        this.fullName = fullName;
         this.email = email;
         this.password = password;
         this.photoUrl = photoUrl;

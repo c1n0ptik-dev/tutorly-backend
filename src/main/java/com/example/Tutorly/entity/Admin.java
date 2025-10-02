@@ -19,9 +19,9 @@ public class Admin extends User {
     @Column(name = "admin_evel")
     private AdminLevel adminLevel;
 
-    public Admin(Long id, String firstName, String lastName, String email, String passwordHash, String photoUrl,
+    public Admin(Long id, String fullName, String email, String passwordHash, String photoUrl,
             LocalDateTime lastLogin, AdminLevel adminLevel) {
-        super(id, firstName, lastName, email, passwordHash, photoUrl, lastLogin);
+        super(id, fullName, email, passwordHash, photoUrl, lastLogin);
         this.adminLevel = adminLevel;
     }
 
