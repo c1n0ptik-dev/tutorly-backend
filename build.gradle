@@ -48,7 +48,7 @@ sonar {
     property "sonar.projectKey", "I553730_tutorly-backend_d3164209-1282-4461-9fbe-71b3d2e9d65a"
     property "sonar.projectName", "tutorly-backend"
     property "sonar.qualitygate.wait", true
-    property "sonar.host.url", "http://localhost:9000"
+    property "sonar.host.url", "http://145.93.144.127:9000"
     property "sonar.login", "squ_79226ab8a79c43d0a83da1ddfee9402b7c2194ac"
   }
 }
