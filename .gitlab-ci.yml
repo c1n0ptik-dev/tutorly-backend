@@ -21,6 +21,9 @@ build:
 
 sonarqube-check:
   stage: build-sonar
+
+  variables:
+    SONAR_TOKEN: "squ_79226ab8a79c43d0a83da1ddfee9402b7c2194ac" 
   
   cache:
     policy: pull-push
@@ -37,7 +40,6 @@ sonarqube-check:
     - if: $CI_COMMIT_BRANCH == 'main'
     - if: $CI_COMMIT_BRANCH == 'develop'
     - if: $CI_COMMIT_BRANCH == 'dev'
-
 
 
 # Run tests
