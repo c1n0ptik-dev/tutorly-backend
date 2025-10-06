@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '3.5.5'
 	id 'io.spring.dependency-management' version '1.1.7'
+    id "org.sonarqube" version "6.3.1.5724"
 }
 
 group = 'com.example'
@@ -40,4 +41,14 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+sonar {
+  properties {
+    property "sonar.projectKey", "I553730_tutorly-backend_d3164209-1282-4461-9fbe-71b3d2e9d65a"
+    property "sonar.projectName", "tutorly-backend"
+    property "sonar.qualitygate.wait", true
+    property "sonar.host.url", "http://localhost:9000"
+    property "sonar.login", "squ_79226ab8a79c43d0a83da1ddfee9402b7c2194ac"
+  }
 }
