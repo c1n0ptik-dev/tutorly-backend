@@ -12,7 +12,7 @@ stages:
   - docker
   
 
-# Build the app without any tests
+# Build the app without anytests
 build:
   stage: build
   script:
