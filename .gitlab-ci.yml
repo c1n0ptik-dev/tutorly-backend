@@ -22,24 +22,8 @@ build:
 sonarqube-check:
   stage: build-sonar
 
-  variables:
-    SONAR_TOKEN: "squ_79226ab8a79c43d0a83da1ddfee9402b7c2194ac" 
-  
-  cache:
-    policy: pull-push
-    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
-    paths:
-      - "${SONAR_USER_HOME}/cache"
-      - sonar-scanner/
-      
-  script: ./gradlew sonar
-  allow_failure: true
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == 'master'
-    - if: $CI_COMMIT_BRANCH == 'main'
-    - if: $CI_COMMIT_BRANCH == 'develop'
-    - if: $CI_COMMIT_BRANCH == 'dev'
+  script:
+    - ./gradlew -x test sonar
 
 
 # Run tests

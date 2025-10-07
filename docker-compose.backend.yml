@@ -1,0 +1,12 @@
+services:
+  sonarqube:
+    build: .
+    ports:
+      - "8080:8080"
+    enviroment: 
+          SPRING_DATASOURCE_URL: jdbc:sqlserver://mssqlstud.fhict.local:1433;databaseName=dbi553730_tutorly;encrypt=true;trustServerCertificate=true
+          SPRING_DATASOURCE_USERNAME: dbi553730_tutorly
+          SPRING_DATASOURCE_PASSWORD: 123
+          SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.microsoft.sqlserver.jdbc.SQLServerDriver
+          SPRING_JPA_HIBERNATE_DDL_AUTO: update
+          SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.SQLServerDialect

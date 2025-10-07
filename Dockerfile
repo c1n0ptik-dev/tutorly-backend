@@ -1,6 +1,6 @@
 # Stage 1: Build
 FROM gradle:8.14.3-jdk17 AS build
-WORKDIR /tutorly-backend
+WORKDIR /app
 
 # Copy Gradle wrapper and config for caching
 COPY gradle gradle
