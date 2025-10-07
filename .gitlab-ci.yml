@@ -23,6 +23,7 @@ sonarqube-check:
   stage: build-sonar
 
   script:
+    - rm -rf "${CI_PROJECT_DIR}/.sonar"
     - ./gradlew clean build -x test sonarqube
 
 
