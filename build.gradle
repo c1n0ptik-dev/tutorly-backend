@@ -44,10 +44,10 @@ tasks.named('test') {
 
 sonar {
     properties {
-        property "sonar.projectKey", "I553730_tutorly-backend_15cca841-f9ab-443b-a968-66fb6a8a031d"
+        property "sonar.projectKey", "I553730_tutorly-backend_27237d1a-87cd-4cd7-b46c-515e15d37849"
         property "sonar.projectName", "tutorly-backend"
         property "sonar.qualitygate.wait", true
         property "sonar.host.url", "http://localhost:9000"
-        property "sonar.token", "sqp_c317f3d01624861a2b0a21241aa34fcd42ecd3e1"
+        property "sonar.token", "sqp_78641276f059cea560120d3e6f2561315a0e23c8"
     }
 }
