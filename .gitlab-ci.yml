@@ -23,7 +23,7 @@ sonarqube-check:
   stage: build-sonar
 
   script:
-    - ./gradlew -x test sonar
+    - ./gradlew clean build -x test sonarqube
 
 
 # Run tests
