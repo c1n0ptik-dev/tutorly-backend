@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @AllArgsConstructor
 @Getter
-public class TutorCreationDTO {
+public class TutorSignUpAuthRequest {
 
     @NotNull
     private final String fullName;
