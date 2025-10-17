@@ -1,0 +1,130 @@
+package com.example.Tutorly;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import com.example.Tutorly.dto.SignInAuthRequest;
+import com.example.Tutorly.dto.tutor.JwtAuthResponse;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+
+import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
+import com.example.Tutorly.entity.Tutor;
+import com.example.Tutorly.entity.User;
+import com.example.Tutorly.mapper.TutorMapper;
+import com.example.Tutorly.repository.interfaces.ITutorRepository;
+import com.example.Tutorly.repository.interfaces.IUserRepository;
+import com.example.Tutorly.service.AuthService;
+import com.example.Tutorly.service.JwtService;
+
+@SpringBootTest
+public class AuthServiceTests {
+
+    @Mock
+    private JwtService jwtService;
+
+    @Mock
+    private ITutorRepository tutorRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private IUserRepository userRepository;
+
+    @Mock
+    private TutorMapper tutorMapper;
+
+    @Mock
+    private AuthenticationManager authenticationManager;
+
+    @InjectMocks
+    private AuthService authService;
+
+    // ----------------------- TUTOR SIGN UP TESTS -----------------------
+    @Test
+    void signUpTutorShouldSucceedWhenRequestIsValid() {
+
+        TutorSignUpAuthRequest tutorRequest = new TutorSignUpAuthRequest(
+                "John Doe",
+                "john.doe@example.com",
+                "StrongP@ss1",
+                "Intermediate");
+
+        Tutor mockTutor = Tutor.builder()
+                .fullName(tutorRequest.getFullName())
+                .email(tutorRequest.getEmail())
+                .level(tutorRequest.getLevel())
+                .build();
+
+        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(Optional.empty());
+        when(tutorMapper.toTutor(tutorRequest)).thenReturn(mockTutor);
+        when(passwordEncoder.encode(mockTutor.getPassword())).thenReturn("hashedPassword");
+        when(jwtService.generateToken(mockTutor)).thenReturn("jwtToken");
+
+        JwtAuthResponse response = authService.signUpTutor(tutorRequest);
+
+        assertNotNull(response);
+        assertEquals("jwtToken", response.getToken());
+        verify(tutorRepository).save(mockTutor);
+    }
+
+    @Test
+    void signUpTutorShouldThrowExceptionWhenEmailExists() {
+
+        TutorSignUpAuthRequest tutorRequest = new TutorSignUpAuthRequest(
+                "Dima Bilan",
+                "dima1@example.com",
+                "Bilan123!!",
+                "C1 - Advanced");
+
+        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(Optional.of(new User()));
+
+        assertThrows(RuntimeException.class, () -> authService.signUpTutor(tutorRequest));
+
+    }
+
+    // ------------------------- SIGN IN TESTS -------------------------
+
+    @Test
+    void signInShouldSuccedWhenRequestIsValid() {
+
+        SignInAuthRequest request = new SignInAuthRequest("darii.t@gmail.com", "!@VeryStrongPass1");
+        Authentication authMock = mock(Authentication.class);
+        User mockUser = new User();
+
+        when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class))).thenReturn(authMock);
+        when(userRepository.findByEmail("darii.t@gmail.com")).thenReturn(Optional.of(mockUser));
+        when(jwtService.generateToken(mockUser)).thenReturn("jwtToken");
+
+        JwtAuthResponse auth = authService.signIn(request);
+
+        assertNotNull(auth);
+        assertEquals("jwtToken", auth.getToken());
+    }
+
+    @Test
+    void signInShouldFailWhenUserNotExists() {
+
+        SignInAuthRequest request = new SignInAuthRequest("darii.t@gmail.com", "!@VeryStrongPass1");
+
+        when(userRepository.findByEmail("email")).thenReturn(Optional.empty());
+
+        assertThrows(UsernameNotFoundException.class, () -> authService.signIn(request));
+
+    }
+
+}

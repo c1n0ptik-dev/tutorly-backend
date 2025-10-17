@@ -7,8 +7,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.example.Tutorly.dto.SignInAuthRequest;
 import com.example.Tutorly.dto.tutor.JwtAuthResponse;
-import com.example.Tutorly.dto.tutor.TutorSignInAuthRequest;
 import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
 import com.example.Tutorly.entity.Tutor;
 import com.example.Tutorly.mapper.TutorMapper;
@@ -42,7 +42,7 @@ public class AuthService implements IAuthService {
 
     }
 
-    public JwtAuthResponse signInTutor(TutorSignInAuthRequest request) {
+    public JwtAuthResponse signIn(SignInAuthRequest request) {
         authenticationManager
                 .authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
         UserDetails user = userRepository.findByEmail(request.getEmail())

@@ -1,4 +1,4 @@
-package com.example.Tutorly.dto.tutor;
+package com.example.Tutorly.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @Builder
 @AllArgsConstructor
-public class TutorSignInAuthRequest {
+public class SignInAuthRequest {
     private final String email;
     private final String password;
 }

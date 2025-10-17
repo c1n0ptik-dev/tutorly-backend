@@ -3,6 +3,7 @@ plugins {
 	id 'org.springframework.boot' version '3.5.5'
 	id 'io.spring.dependency-management' version '1.1.7'
     id "org.sonarqube" version "6.3.1.5724"
+    id 'jacoco'
 }
 
 group = 'com.example'
@@ -17,6 +18,14 @@ java {
 
 repositories {
 	mavenCentral()
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }
 
 dependencies {
@@ -55,5 +64,8 @@ sonar {
         property "sonar.qualitygate.wait", true
         property "sonar.host.url", "http://localhost:9000"
         property "sonar.token", "sqp_78641276f059cea560120d3e6f2561315a0e23c8"
+        property "sonar.java.coveragePlugin", "jacoco"
+        property "sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml"
+    
     }
 }

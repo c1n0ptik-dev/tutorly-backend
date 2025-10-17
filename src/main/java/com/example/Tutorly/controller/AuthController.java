@@ -3,8 +3,8 @@ package com.example.Tutorly.controller;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.Tutorly.dto.SignInAuthRequest;
 import com.example.Tutorly.dto.tutor.JwtAuthResponse;
-import com.example.Tutorly.dto.tutor.TutorSignInAuthRequest;
 import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
 import com.example.Tutorly.service.interfaces.IAuthService;
 
@@ -18,14 +18,14 @@ public class AuthController {
     private final IAuthService authService;
 
     @PostMapping("/tutor/signup")
-    public ResponseEntity<JwtAuthResponse> signUpTutor(@RequestBody @Valid TutorSignUpAuthRequest request){
+    public ResponseEntity<JwtAuthResponse> signUpTutor(@RequestBody @Valid TutorSignUpAuthRequest request) {
         JwtAuthResponse token = authService.signUpTutor(request);
         return ResponseEntity.ok(token);
     }
 
     @PostMapping("/tutor/signin")
-    public ResponseEntity<JwtAuthResponse> signInTutor(@RequestBody TutorSignInAuthRequest tutor) {
-        JwtAuthResponse token = authService.signInTutor(tutor);
+    public ResponseEntity<JwtAuthResponse> signInTutor(@RequestBody SignInAuthRequest tutor) {
+        JwtAuthResponse token = authService.signIn(tutor);
         return ResponseEntity.ok(token);
     }
 }

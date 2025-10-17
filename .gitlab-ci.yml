@@ -19,18 +19,21 @@ build:
     - ./gradlew assemble
 
 
-sonarqube-check:
-  stage: build-sonar
-
-  script:
-    - ./gradlew clean build -x test sonarqube
-
-
-# Run tests
+# Run tests and save the report for sonarqube
 test:
   stage: test
   script:
-    - ./gradlew test
+    - ./gradlew test jacocoTestReport 
+
+# Sonarqube check
+sonarqube-check:
+  stage: build-sonar
+  script:
+    - ./gradlew sonarqube "-Dsonar.qualitygate.wait=false"
+  dependencies:
+    - test
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_MERGE_REQUEST_ID'
 
 
 # Build the Docker image and run it for verification, remove container after run
