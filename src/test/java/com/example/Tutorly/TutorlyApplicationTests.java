@@ -8,10 +8,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.JwtService;
 
-@SpringBootTest(properties = {
-		"token.secret.key=testSecretKeyForJwtThatIsAtLeast256BitsLongForHS256Algorithm",
-		"token.expiration=3600000"
-})
+@SpringBootTest
 class TutorlyApplicationTests {
 
 	
