@@ -18,7 +18,6 @@ build:
   script:
     - ./gradlew assemble
 
-
 # Run tests and save the report for sonarqube
 test:
   stage: test
