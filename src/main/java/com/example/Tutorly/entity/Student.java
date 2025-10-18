@@ -6,12 +6,14 @@ import com.example.Tutorly.entity.Enums.StudentStatus;
 
 import jakarta.persistence.*;
 import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
 import lombok.*;
 
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
+@SuperBuilder
 @DiscriminatorValue("STUDENT")
 public class Student extends User {
 

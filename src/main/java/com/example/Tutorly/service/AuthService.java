@@ -11,6 +11,7 @@ import com.example.Tutorly.dto.SignInAuthRequest;
 import com.example.Tutorly.dto.tutor.JwtAuthResponse;
 import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
 import com.example.Tutorly.entity.Tutor;
+import com.example.Tutorly.mapper.ITutorMapper;
 import com.example.Tutorly.mapper.TutorMapper;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
@@ -25,7 +26,7 @@ public class AuthService implements IAuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
-    private final TutorMapper tutorMapper;
+    private final ITutorMapper tutorMapper;
     private final ITutorRepository tutorRepository;
 
     public JwtAuthResponse signUpTutor(TutorSignUpAuthRequest request) {

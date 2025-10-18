@@ -24,7 +24,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
 import com.example.Tutorly.entity.Tutor;
 import com.example.Tutorly.entity.User;
-import com.example.Tutorly.mapper.TutorMapper;
+import com.example.Tutorly.mapper.ITutorMapper;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.AuthService;
@@ -46,7 +46,7 @@ public class AuthServiceTests {
     private IUserRepository userRepository;
 
     @Mock
-    private TutorMapper tutorMapper;
+    private ITutorMapper tutorMapper;
 
     @Mock
     private AuthenticationManager authenticationManager;
