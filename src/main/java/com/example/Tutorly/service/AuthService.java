@@ -12,7 +12,6 @@ import com.example.Tutorly.dto.tutor.JwtAuthResponse;
 import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
 import com.example.Tutorly.entity.Tutor;
 import com.example.Tutorly.mapper.ITutorMapper;
-import com.example.Tutorly.mapper.TutorMapper;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.interfaces.IAuthService;
@@ -52,7 +51,6 @@ public class AuthService implements IAuthService {
         var jwt = jwtService.generateToken(user);
 
         return JwtAuthResponse.builder().token(jwt).build();
-
     }
 
 }

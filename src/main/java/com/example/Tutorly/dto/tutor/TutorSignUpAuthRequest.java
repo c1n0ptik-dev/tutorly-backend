@@ -1,11 +1,13 @@
 package com.example.Tutorly.dto.tutor;
 
 import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
 @Data
 @Builder
+@AllArgsConstructor
 public class TutorSignUpAuthRequest {
 
     @NotNull
