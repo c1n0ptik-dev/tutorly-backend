@@ -2,6 +2,7 @@ package com.example.Tutorly.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.dto.SignInAuthRequest;
 import com.example.Tutorly.dto.tutor.JwtAuthResponse;
@@ -17,9 +18,11 @@ import lombok.RequiredArgsConstructor;
 public class AuthController {
     private final IAuthService authService;
 
-    @PostMapping("/tutor/signup")
-    public ResponseEntity<JwtAuthResponse> signUpTutor(@RequestBody @Valid TutorSignUpAuthRequest request) {
-        JwtAuthResponse token = authService.signUpTutor(request);
+    @PostMapping(value="/tutor/signup", consumes="multipart/form-data")
+    public ResponseEntity<JwtAuthResponse> signUpTutor(
+        @RequestPart @Valid TutorSignUpAuthRequest request, 
+        @RequestPart MultipartFile file) {
+        JwtAuthResponse token = authService.signUpTutor(request, file);
         return ResponseEntity.ok(token);
     }
 

@@ -27,7 +27,7 @@ public class ImageStorageService implements IImageStorageService {
     public String storeImage(MultipartFile file, String fileName, String fileType) {
         try {
             String uniqueFileName = UUID.randomUUID() + "_" + fileName;
-            String folderPath = String.format("%f/%f" + fileType, uniqueFileName);
+            String folderPath = fileType + "/" + uniqueFileName;
 
             s3Client.putObject(PutObjectRequest.builder().bucket(bucketName).key(folderPath)
                     .contentType(file.getContentType()).build(), RequestBody.fromBytes(file.getBytes()));
@@ -40,6 +40,6 @@ public class ImageStorageService implements IImageStorageService {
     }
 
     private String generatePublicUrl(String fullPath) {
-        return String.format("https://%s.s3.us-west-1.idrivee2.com/%s", bucketName, fullPath);
+        return String.format("https://s3.eu-central-2.idrivee2.com/%s/%s", bucketName, fullPath);
     }
 }

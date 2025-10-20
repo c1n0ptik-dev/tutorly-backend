@@ -1,14 +1,13 @@
 package com.example.Tutorly.dto.tutor;
 
-
-import org.springframework.web.multipart.MultipartFile;
-
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.Setter;
 
 @Data
+@Setter
 @Builder
 @AllArgsConstructor
 public class TutorSignUpAuthRequest {
@@ -27,8 +26,5 @@ public class TutorSignUpAuthRequest {
 
     @NotNull
     private final String level;
-
-    @NotNull 
-    private final MultipartFile certificate;
 
 }

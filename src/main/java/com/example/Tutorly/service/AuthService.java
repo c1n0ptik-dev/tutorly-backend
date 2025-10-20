@@ -6,6 +6,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.dto.SignInAuthRequest;
 import com.example.Tutorly.dto.tutor.JwtAuthResponse;
@@ -30,14 +31,14 @@ public class AuthService implements IAuthService {
     private final ITutorRepository tutorRepository;
     private final IImageStorageService imageStorageService;
 
-    public JwtAuthResponse signUpTutor(TutorSignUpAuthRequest request) {
+    public JwtAuthResponse signUpTutor(TutorSignUpAuthRequest request, MultipartFile file) {
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
             throw new RuntimeException("User with " + request.getEmail() + " already exists");
         }
         Tutor tutor = tutorMapper.toTutor(request);
         tutor.setHashedPassword(passwordEncoder.encode(request.getPassword()));
-        tutor.setCertificationUrl(imageStorageService.storeImage(request.getCertificate(),
-                request.getCertificate().getOriginalFilename(), "certificates"));
+        tutor.setCertificationUrl(imageStorageService.storeImage(file,
+                file.getOriginalFilename(), "certificates"));
         tutorRepository.save(tutor);
         String jwt = jwtService.generateToken(tutor);
 
