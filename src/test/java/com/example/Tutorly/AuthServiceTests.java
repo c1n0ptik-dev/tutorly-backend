@@ -74,7 +74,7 @@ public class AuthServiceTests {
                 "John Doe",
                 "john.doe@example.com",
                 "StrongP@ss1",
-                "Intermediate", file);
+                "Intermediate");
 
         Tutor mockTutor = Tutor.builder()
                 .fullName(tutorRequest.getFullName())
@@ -88,7 +88,7 @@ public class AuthServiceTests {
         when(imageStorageService.storeImage(file, file.getOriginalFilename(), "certificates")).thenReturn("storage_link");
         when(jwtService.generateToken(mockTutor)).thenReturn("jwtToken");
 
-        JwtAuthResponse response = authService.signUpTutor(tutorRequest);
+        JwtAuthResponse response = authService.signUpTutor(tutorRequest, file);
 
         assertNotNull(response);
         assertEquals("jwtToken", response.getToken());
@@ -108,11 +108,11 @@ public class AuthServiceTests {
                 "Dima Bilan",
                 "dima1@example.com",
                 "Bilan123!!",
-                "C1 - Advanced", file);
+                "C1 - Advanced");
 
         when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(Optional.of(new User()));
 
-        assertThrows(RuntimeException.class, () -> authService.signUpTutor(tutorRequest));
+        assertThrows(RuntimeException.class, () -> authService.signUpTutor(tutorRequest, file));
 
     }
 
