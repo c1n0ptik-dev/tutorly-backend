@@ -15,6 +15,7 @@ import com.example.Tutorly.mapper.ITutorMapper;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.interfaces.IAuthService;
+import com.example.Tutorly.service.interfaces.IImageStorageService;
 
 import lombok.AllArgsConstructor;
 
@@ -27,6 +28,7 @@ public class AuthService implements IAuthService {
     private final PasswordEncoder passwordEncoder;
     private final ITutorMapper tutorMapper;
     private final ITutorRepository tutorRepository;
+    private final IImageStorageService imageStorageService;
 
     public JwtAuthResponse signUpTutor(TutorSignUpAuthRequest request) {
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
@@ -34,7 +36,8 @@ public class AuthService implements IAuthService {
         }
         Tutor tutor = tutorMapper.toTutor(request);
         tutor.setHashedPassword(passwordEncoder.encode(request.getPassword()));
-
+        tutor.setCertificationUrl(imageStorageService.storeImage(request.getCertificate(),
+                request.getCertificate().getOriginalFilename(), "certificates"));
         tutorRepository.save(tutor);
         String jwt = jwtService.generateToken(tutor);
 

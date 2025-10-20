@@ -12,9 +12,11 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.dto.SignInAuthRequest;
 import com.example.Tutorly.dto.tutor.JwtAuthResponse;
@@ -29,12 +31,13 @@ import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.AuthService;
 import com.example.Tutorly.service.JwtService;
+import com.example.Tutorly.service.interfaces.IImageStorageService;
 
 @SpringBootTest
 public class AuthServiceTests {
 
     @Mock
-    private JwtService jwtService;
+    private IUserRepository userRepository;
 
     @Mock
     private ITutorRepository tutorRepository;
@@ -43,13 +46,16 @@ public class AuthServiceTests {
     private PasswordEncoder passwordEncoder;
 
     @Mock
-    private IUserRepository userRepository;
+    private JwtService jwtService;
 
     @Mock
     private ITutorMapper tutorMapper;
 
     @Mock
     private AuthenticationManager authenticationManager;
+
+    @Mock
+    private IImageStorageService imageStorageService;
 
     @InjectMocks
     private AuthService authService;
@@ -58,11 +64,17 @@ public class AuthServiceTests {
     @Test
     void signUpTutorShouldSucceedWhenRequestIsValid() {
 
+        MultipartFile file = new MockMultipartFile(
+                "file",
+                "hello.txt",
+                "text/plain",
+                "Hello world".getBytes());
+
         TutorSignUpAuthRequest tutorRequest = new TutorSignUpAuthRequest(
                 "John Doe",
                 "john.doe@example.com",
                 "StrongP@ss1",
-                "Intermediate");
+                "Intermediate", file);
 
         Tutor mockTutor = Tutor.builder()
                 .fullName(tutorRequest.getFullName())
@@ -73,6 +85,7 @@ public class AuthServiceTests {
         when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(Optional.empty());
         when(tutorMapper.toTutor(tutorRequest)).thenReturn(mockTutor);
         when(passwordEncoder.encode(mockTutor.getPassword())).thenReturn("hashedPassword");
+        when(imageStorageService.storeImage(file, file.getOriginalFilename(), "certificates")).thenReturn("storage_link");
         when(jwtService.generateToken(mockTutor)).thenReturn("jwtToken");
 
         JwtAuthResponse response = authService.signUpTutor(tutorRequest);
@@ -85,11 +98,17 @@ public class AuthServiceTests {
     @Test
     void signUpTutorShouldThrowExceptionWhenEmailExists() {
 
+        MultipartFile file = new MockMultipartFile(
+                "file",
+                "hello.txt",
+                "text/plain",
+                "Hello world".getBytes());
+
         TutorSignUpAuthRequest tutorRequest = new TutorSignUpAuthRequest(
                 "Dima Bilan",
                 "dima1@example.com",
                 "Bilan123!!",
-                "C1 - Advanced");
+                "C1 - Advanced", file);
 
         when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(Optional.of(new User()));
 
