@@ -1,8 +1,8 @@
-package com.example.Tutorly.entity;
+package com.example.Tutorly.repository.entity;
 
 import java.time.LocalDateTime;
 
-import com.example.Tutorly.entity.Enums.StudentStatus;
+import com.example.Tutorly.enums.StudentStatus;
 
 import jakarta.persistence.*;
 import lombok.NoArgsConstructor;
@@ -15,7 +15,7 @@ import lombok.*;
 @NoArgsConstructor
 @SuperBuilder
 @DiscriminatorValue("STUDENT")
-public class Student extends User {
+public class StudentEntity extends UserEntity {
 
     @Column(name = "description")
     private String description;
@@ -30,9 +30,9 @@ public class Student extends User {
     @Column(name = "status")
     private StudentStatus status;
 
-    public Student(Long id, String fullName, String email, String passwordHash, String photoUrl,
-            LocalDateTime lastLogin, String description, String location, String timeZone, StudentStatus status) {
-        super(id, fullName, email, passwordHash, photoUrl, lastLogin);
+    public StudentEntity(Long id, String fullName, String email, String passwordHash, String photoUrl,
+            LocalDateTime lastLogin, LocalDateTime created_at, String description, String location, String timeZone, StudentStatus status) {
+        super(id, fullName, email, passwordHash, photoUrl, lastLogin, created_at);
         this.description = description;
         this.location = location;
         this.timeZone = timeZone;

@@ -1,9 +1,7 @@
 package com.example.Tutorly.repository.interfaces;
 
-import com.example.Tutorly.entity.Tutor;
+import com.example.Tutorly.model.Tutor;
 
 public interface ITutorRepository {
-
     void save(Tutor tutor);
-
 }

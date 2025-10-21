@@ -1,4 +1,4 @@
-package com.example.Tutorly.dto.tutor;
+package com.example.Tutorly.dto.request;
 
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;

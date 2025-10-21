@@ -4,9 +4,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.Tutorly.dto.SignInAuthRequest;
-import com.example.Tutorly.dto.tutor.JwtAuthResponse;
-import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
+import com.example.Tutorly.dto.request.SignInAuthRequest;
+import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
+import com.example.Tutorly.dto.response.JwtAuthResponse;
 import com.example.Tutorly.service.interfaces.IAuthService;
 
 import jakarta.validation.Valid;

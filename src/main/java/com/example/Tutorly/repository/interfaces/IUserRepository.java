@@ -1,9 +1,7 @@
 package com.example.Tutorly.repository.interfaces;
 
-import java.util.Optional;
-
-import com.example.Tutorly.entity.User;
+import com.example.Tutorly.model.User;
 
 public interface IUserRepository {
-    Optional<User> findByEmail(String email);
+    User findByEmail(String email);
 }

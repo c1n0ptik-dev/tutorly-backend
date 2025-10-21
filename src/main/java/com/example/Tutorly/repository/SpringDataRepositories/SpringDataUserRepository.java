@@ -1,11 +1,9 @@
 package com.example.Tutorly.repository.SpringDataRepositories;
 
-import java.util.Optional;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.Tutorly.entity.User;
+import com.example.Tutorly.repository.entity.UserEntity;
 
-public interface SpringDataUserRepository extends JpaRepository<User, Long> {
-    Optional<User> findByEmail(String email);
+public interface SpringDataUserRepository extends JpaRepository<UserEntity, Long> {
+    UserEntity findByEmail(String email);
 }

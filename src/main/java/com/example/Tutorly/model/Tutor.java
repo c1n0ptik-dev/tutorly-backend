@@ -1,51 +1,35 @@
-package com.example.Tutorly.entity;
+package com.example.Tutorly.model;
 
 import java.time.LocalDateTime;
 
-import com.example.Tutorly.entity.Enums.TeacherStatus;
-
-import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.example.Tutorly.enums.TeacherStatus;
 
-@Entity
-@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
-@DiscriminatorValue("TUTOR")
 public class Tutor extends User {
-
-    @Column(name = "description")
     private String description;
 
-    @Column(name = "level")
     private String level;
 
-    @Column(name = "location")
     private String location;
 
-    @Column(name = "time_zone")
     private String timeZone;
 
-    @Column(name = "hour_rate")
     private double hourRate;
 
-    @Column(name = "rating")
     private double rating;
 
-    @Column(name = "number_of_classes")
     private int numberOfClasses;
 
-    @Column(name = "certification_url")
     private String certificationUrl;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "account_status")
     private TeacherStatus accountStatus;
 
     public Tutor(Long id, String fullName, String email, String password, String photoUrl,

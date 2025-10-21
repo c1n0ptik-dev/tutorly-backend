@@ -1,4 +1,4 @@
-package com.example.Tutorly.filters;
+package com.example.Tutorly.filter;
 
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

@@ -1,7 +1,7 @@
 package com.example.Tutorly.mapper;
 
-import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
-import com.example.Tutorly.entity.Tutor;
+import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
+import com.example.Tutorly.model.Tutor;
 
 public interface ITutorMapper {
 

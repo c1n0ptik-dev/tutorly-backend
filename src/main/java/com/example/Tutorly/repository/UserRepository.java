@@ -1,11 +1,11 @@
 package com.example.Tutorly.repository;
 
-import java.util.Optional;
-
 import org.springframework.stereotype.Repository;
 
-import com.example.Tutorly.entity.User;
+import com.example.Tutorly.model.User;
 import com.example.Tutorly.repository.SpringDataRepositories.SpringDataUserRepository;
+import com.example.Tutorly.repository.entity.UserEntity;
+import com.example.Tutorly.repository.entityMapper.UserEntityMapper;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -15,9 +15,11 @@ import lombok.RequiredArgsConstructor;
 public class UserRepository implements IUserRepository {
 
   private final SpringDataUserRepository springDataUserRepository;
+  private final UserEntityMapper userEntityMapper;
 
   @Override
-  public Optional<User> findByEmail(String email) {
-    return springDataUserRepository.findByEmail(email);
+  public User findByEmail(String email) {
+    UserEntity userEntity = springDataUserRepository.findByEmail(email);
+    return userEntityMapper.userEntityToUser(userEntity);
   }
 }

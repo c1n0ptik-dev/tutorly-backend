@@ -1,0 +1,42 @@
+package com.example.Tutorly.repository.entityMapper;
+
+import org.mapstruct.Mapper;
+
+import com.example.Tutorly.model.User;
+import com.example.Tutorly.repository.entity.UserEntity;
+
+@Mapper(componentModel = "spring")
+public interface UserEntityMapper {
+
+    default UserEntity userToUserEntity(User user) {
+        if (user == null) {
+            return null;
+        }
+
+        return UserEntity.builder()
+                .id(user.getId())
+                .fullName(user.getFullName())
+                .email(user.getEmail())
+                .password(user.getPassword())
+                .photoUrl(user.getPhotoUrl())
+                .lastLogin(user.getLastLogin())
+                .createdAt(user.getCreatedAt())
+                .build();
+    }
+
+    default User userEntityToUser(UserEntity userEntity) {
+        if (userEntity == null) {
+            return null;
+        }
+
+        return User.builder()
+                .id(userEntity.getId())
+                .fullName(userEntity.getFullName())
+                .email(userEntity.getEmail())
+                .password(userEntity.getPassword())
+                .photoUrl(userEntity.getPhotoUrl())
+                .lastLogin(userEntity.getLastLogin())
+                .createdAt(userEntity.getCreatedAt())
+                .build();
+    }
+}

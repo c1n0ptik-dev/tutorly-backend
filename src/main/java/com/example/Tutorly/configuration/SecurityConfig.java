@@ -12,7 +12,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import com.example.Tutorly.filters.JwtAuthenticationFilter;
+import com.example.Tutorly.filter.JwtAuthenticationFilter;
 import com.example.Tutorly.service.UserDetailsServiceImpl;
 import static org.springframework.security.config.Customizer.withDefaults;
 import org.springframework.security.web.SecurityFilterChain;

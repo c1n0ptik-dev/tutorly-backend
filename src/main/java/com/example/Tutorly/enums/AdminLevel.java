@@ -1,4 +1,4 @@
-package com.example.Tutorly.entity.Enums;
+package com.example.Tutorly.enums;
 
 public enum AdminLevel {
     SUPERADMIN,

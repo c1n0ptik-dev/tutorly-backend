@@ -13,12 +13,12 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import com.example.Tutorly.entity.Admin;
-import com.example.Tutorly.entity.Student;
-import com.example.Tutorly.entity.Tutor;
-import com.example.Tutorly.entity.Enums.AdminLevel;
-import com.example.Tutorly.entity.Enums.StudentStatus;
-import com.example.Tutorly.entity.Enums.TeacherStatus;
+import com.example.Tutorly.enums.AdminLevel;
+import com.example.Tutorly.enums.StudentStatus;
+import com.example.Tutorly.enums.TeacherStatus;
+import com.example.Tutorly.model.Admin;
+import com.example.Tutorly.model.Student;
+import com.example.Tutorly.model.Tutor;
 import com.example.Tutorly.service.JwtService;
 
 @SpringBootTest(properties = {

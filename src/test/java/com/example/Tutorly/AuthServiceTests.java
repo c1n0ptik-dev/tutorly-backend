@@ -6,8 +6,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.util.Optional;
-
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -18,15 +16,16 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.Tutorly.dto.SignInAuthRequest;
-import com.example.Tutorly.dto.tutor.JwtAuthResponse;
+import com.example.Tutorly.dto.request.SignInAuthRequest;
+import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
+import com.example.Tutorly.dto.response.JwtAuthResponse;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-import com.example.Tutorly.dto.tutor.TutorSignUpAuthRequest;
-import com.example.Tutorly.entity.Tutor;
-import com.example.Tutorly.entity.User;
 import com.example.Tutorly.mapper.ITutorMapper;
+import com.example.Tutorly.model.Tutor;
+import com.example.Tutorly.model.User;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.AuthService;
@@ -82,7 +81,7 @@ public class AuthServiceTests {
                 .level(tutorRequest.getLevel())
                 .build();
 
-        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(Optional.empty());
+        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(new Tutor());
         when(tutorMapper.toTutor(tutorRequest)).thenReturn(mockTutor);
         when(passwordEncoder.encode(mockTutor.getPassword())).thenReturn("hashedPassword");
         when(imageStorageService.storeImage(file, file.getOriginalFilename(), "certificates")).thenReturn("storage_link");
@@ -110,7 +109,7 @@ public class AuthServiceTests {
                 "Bilan123!!",
                 "C1 - Advanced");
 
-        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(Optional.of(new User()));
+        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(new User());
 
         assertThrows(RuntimeException.class, () -> authService.signUpTutor(tutorRequest, file));
 
@@ -126,7 +125,7 @@ public class AuthServiceTests {
         User mockUser = new User();
 
         when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class))).thenReturn(authMock);
-        when(userRepository.findByEmail("darii.t@gmail.com")).thenReturn(Optional.of(mockUser));
+        when(userRepository.findByEmail("darii.t@gmail.com")).thenReturn(mockUser);
         when(jwtService.generateToken(mockUser)).thenReturn("jwtToken");
 
         JwtAuthResponse auth = authService.signIn(request);
@@ -140,7 +139,7 @@ public class AuthServiceTests {
 
         SignInAuthRequest request = new SignInAuthRequest("darii.t@gmail.com", "!@VeryStrongPass1");
 
-        when(userRepository.findByEmail("email")).thenReturn(Optional.empty());
+        when(userRepository.findByEmail("email")).thenReturn(null);
 
         assertThrows(UsernameNotFoundException.class, () -> authService.signIn(request));
 

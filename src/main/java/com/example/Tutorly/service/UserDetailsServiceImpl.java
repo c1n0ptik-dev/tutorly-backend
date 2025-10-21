@@ -19,7 +19,11 @@ public class UserDetailsServiceImpl {
         return new UserDetailsService() {
             @Override
             public UserDetails loadUserByUsername(String username) {
-                return userRepository.findByEmail(username).orElseThrow(() -> new UsernameNotFoundException(username));
+                UserDetails user = userRepository.findByEmail(username);
+                if (user == null){
+                    throw new UsernameNotFoundException(username + "not found");
+                }
+                return user;
             }
         };
     }
