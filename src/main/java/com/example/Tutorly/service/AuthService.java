@@ -16,13 +16,16 @@ import com.example.Tutorly.model.Tutor;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.interfaces.IAuthService;
+import com.example.Tutorly.service.interfaces.IEmailService;
 import com.example.Tutorly.service.interfaces.IImageStorageService;
 
+import jakarta.mail.MessagingException;
 import lombok.AllArgsConstructor;
 
 @Service
 @AllArgsConstructor
 public class AuthService implements IAuthService {
+
     private final IUserRepository userRepository;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
@@ -30,6 +33,7 @@ public class AuthService implements IAuthService {
     private final ITutorMapper tutorMapper;
     private final ITutorRepository tutorRepository;
     private final IImageStorageService imageStorageService;
+    private final IEmailService emailService;
 
     public JwtAuthResponse signUpTutor(TutorSignUpAuthRequest request, MultipartFile file) {
         UserDetails user = userRepository.findByEmail(request.getEmail());
@@ -46,6 +50,12 @@ public class AuthService implements IAuthService {
 
         tutorRepository.save(tutor);
         String jwt = jwtService.generateToken(tutor);
+
+        try {
+            emailService.sendEmail(request.getEmail(), "Welcome! Your Tutor Account Is Pending Verification", "pending-verification-email");
+        } catch (MessagingException ex){
+            throw new RuntimeException("Could not send verification email", ex);
+        }
 
         return JwtAuthResponse.builder().token(jwt).build();
 
