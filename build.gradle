@@ -48,19 +48,22 @@ dependencies {
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5' 
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5' 
 	
-    // AWS SDK for Java 2.x
+    // AWS SDK for Cloud storage
     implementation 'software.amazon.awssdk:s3:2.20.0'
 
     // Commons Lang and Lombok
     implementation 'org.apache.commons:commons-lang3:3.14.0'
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
-        
-    // Dev tools
-    developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
     // Swagger
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+
+    // Email sender
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+
+    // For template rendering
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 }
 
 
