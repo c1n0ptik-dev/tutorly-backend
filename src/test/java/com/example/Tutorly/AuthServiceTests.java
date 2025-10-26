@@ -2,6 +2,9 @@ package com.example.Tutorly;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -30,7 +33,10 @@ import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.AuthService;
 import com.example.Tutorly.service.JwtService;
+import com.example.Tutorly.service.interfaces.IEmailService;
 import com.example.Tutorly.service.interfaces.IImageStorageService;
+
+import jakarta.mail.MessagingException;
 
 @SpringBootTest
 public class AuthServiceTests {
@@ -56,12 +62,15 @@ public class AuthServiceTests {
     @Mock
     private IImageStorageService imageStorageService;
 
+    @Mock 
+    private IEmailService emailService;
+
     @InjectMocks
     private AuthService authService;
 
     // ----------------------- TUTOR SIGN UP TESTS -----------------------
     @Test
-    void signUpTutorShouldSucceedWhenRequestIsValid() {
+    void signUpTutorShouldSucceedWhenRequestIsValid() throws MessagingException{
 
         MultipartFile file = new MockMultipartFile(
                 "file",
@@ -81,10 +90,11 @@ public class AuthServiceTests {
                 .level(tutorRequest.getLevel())
                 .build();
 
-        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(new Tutor());
+        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(null);
         when(tutorMapper.toTutor(tutorRequest)).thenReturn(mockTutor);
         when(passwordEncoder.encode(mockTutor.getPassword())).thenReturn("hashedPassword");
         when(imageStorageService.storeImage(file, file.getOriginalFilename(), "certificates")).thenReturn("storage_link");
+        doNothing().when(emailService).sendEmail(anyString(), anyString(), anyString());
         when(jwtService.generateToken(mockTutor)).thenReturn("jwtToken");
 
         JwtAuthResponse response = authService.signUpTutor(tutorRequest, file);
