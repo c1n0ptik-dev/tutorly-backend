@@ -1,15 +1,20 @@
-package com.example.Tutorly.configuration;
+    package com.example.Tutorly.configuration;
 
-import org.springframework.context.annotation.Configuration;
-import org.springframework.lang.NonNull;
-import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+    import org.springframework.context.annotation.Bean;
+    import org.springframework.context.annotation.Configuration;
 
-@Configuration
-public class SwaggerConfig implements WebMvcConfigurer {
+    import io.swagger.v3.oas.models.OpenAPI;
+    import io.swagger.v3.oas.models.info.Info;
 
-    @Override
-    public void addViewControllers(@NonNull ViewControllerRegistry registry) {
-        registry.addRedirectViewController("/", "/swagger-ui/index.html");
+    @Configuration
+    public class SwaggerConfig {
+
+        @Bean
+        public OpenAPI customConfiguration (){
+            return new OpenAPI()
+                    .info(new Info()
+                        .title("Tutorly-API")
+                        .version("1.0.0")
+                    );
+        }
     }
-}
