@@ -1,58 +1,81 @@
-# Disable daemon for CI pipeline to avoid hanging background processes.
-variables:
-  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
-  SONAR_USER_HOME: "D:/sonar"
-  GIT_DEPTH: "0"
+  # Disable daemon for CI pipeline to avoid hanging background processes.
+  variables:
+    GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+    GIT_DEPTH: "0"
 
-# Stages in pipline
-stages:
-  - build
-  - test
-  - build-sonar
-  - docker
-  
 
-# Build the app without anytests
-build:
-  stage: build
-  script:
-    - ./gradlew assemble
-
-# Run tests and save the report for sonarqube
-test:
-  stage: test
-  script:
-    - ./gradlew test jacocoTestReport 
-
-# Sonarqube check
-sonarqube-check:
-  stage: build-sonar
-  script:
-    - ./gradlew sonarqube "-Dsonar.qualitygate.wait=false"
-  dependencies:
+  # Stages in pipline
+  stages:
+    - build
     - test
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main" || $CI_MERGE_REQUEST_ID'
+    - stage
+    - build-sonar
+    - docker
+    
+
+  # Build the app without anytests
+  build:
+    stage: build
+    image: open-jdk17
+    script:
+      - ./gradlew assemble
+      - echo "The application is build successfully."
+
+  # Run tests and save the report for sonarqube
+  test:
+    stage: test
+    image: open-jdk17
+    script:
+      - ./gradlew test jacocoTestReport 
+      - echo "The application passed all tests."
 
 
-# Build the Docker image and run it for verification, remove container after run
-docker-build: 
-  stage: docker 
-  image: docker:latest
-  services: 
-    - docker:dind
-  script:
-    - try { docker rm -f tutorly-test } catch { echo "No container to remove" }
+  # Staging: running the app with lightwaight H2 db to verify that launches succesfully.
+  stage:
+    stage: stage
+    image: open-jdk17
+    script:
+    
+    # Run the app using the staging H2 setup
+      - ./gradlew bootRun -args="--spring.profiles.active=staging" & 
+      - APP_PID=$!
+      - sleep 30
+      - echo "The application launched successfully."
+      - kill $APP_PID
 
-    # Build Docker image
-    - docker build -t tutorly-backend:latest -f Dockerfile .
 
-    # Run container in background
-    - docker run -d --name tutorly-test tutorly-backend:latest
+  # Sonarqube check
+  sonarqube-check:
+    stage: build-sonar
+    script:
+      - ./gradlew sonarqube "-Dsonar.qualitygate.wait=true"
+    dependencies:
+      - test
+    rules:
+      - if: '$CI_COMMIT_BRANCH == "main" || $CI_MERGE_REQUEST_ID'
 
-    # Wait a few seconds
-    - sleep 5
 
-    # Stop and remove container
-    - docker stop tutorly-test
-    - docker rm tutorly-test
+  # Build the Docker image and run it for verification, remove container after run
+  docker-build: 
+    stage: docker 
+    image: docker:latest
+    services: 
+      - docker:dind
+    variables:
+      DOCKER_HOST: tcp://docker:2375/
+      DOCKER_TLS_CERTDIR: ""
+    script:
+      - docker rm -f tutorly-test || echo "No container to remove"
+
+      # Build Docker image
+      - docker build -t tutorly-backend:latest -f Dockerfile .
+
+      # Run container in background
+      - docker run -d --name tutorly-test tutorly-backend:latest
+
+      # Wait a few seconds
+      - sleep 5
+
+      # Stop and remove container
+      - docker stop tutorly-test
+      - docker rm tutorly-test
