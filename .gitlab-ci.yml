@@ -13,6 +13,9 @@
     - docker
     
 
+  before_script:
+    - chmod +x ./gradlew
+
   # Build the app without anytests
   build:
     stage: build
@@ -37,7 +40,7 @@
     script:
     
     # Run the app using the staging H2 setup
-      - ./gradlew bootRun -args="--spring.profiles.active=staging" & 
+      - ./gradlew bootRun -Dspring.profiles.active=staging & 
       - APP_PID=$!
       - sleep 30
       - echo "The application launched successfully."
@@ -47,6 +50,7 @@
   # Sonarqube check
   sonarqube-check:
     stage: build-sonar
+    image: openjdk:17-jdk-slim
     script:
       - ./gradlew sonarqube "-Dsonar.qualitygate.wait=true"
     dependencies:
@@ -64,6 +68,8 @@
     variables:
       DOCKER_HOST: tcp://docker:2375/
       DOCKER_TLS_CERTDIR: ""
+    before_script:
+    - chmod +x ./gradlew
     script:
       - docker rm -f tutorly-test || echo "No container to remove"
 
