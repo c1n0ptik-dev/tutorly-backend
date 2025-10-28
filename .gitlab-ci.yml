@@ -16,7 +16,7 @@
   # Build the app without anytests
   build:
     stage: build
-    image: open-jdk17
+    image: openjdk:17
     script:
       - ./gradlew assemble
       - echo "The application is build successfully."
@@ -24,7 +24,7 @@
   # Run tests and save the report for sonarqube
   test:
     stage: test
-    image: open-jdk17
+    image: openjdk:17
     script:
       - ./gradlew test jacocoTestReport 
       - echo "The application passed all tests."
@@ -33,7 +33,7 @@
   # Staging: running the app with lightwaight H2 db to verify that launches succesfully.
   stage:
     stage: stage
-    image: open-jdk17
+    image: openjdk:17
     script:
     
     # Run the app using the staging H2 setup
