@@ -16,6 +16,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.dto.request.SignInAuthRequest;
@@ -37,6 +38,7 @@ import com.example.Tutorly.service.interfaces.IImageStorageService;
 
 import jakarta.mail.MessagingException;
 
+@ActiveProfiles("test")
 @SpringBootTest
 public class AuthServiceTests {
 

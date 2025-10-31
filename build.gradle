@@ -39,6 +39,7 @@ dependencies {
     runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
 
     runtimeOnly 'com.h2database:h2'
+    testImplementation 'com.h2database:h2'
 
     // MapStruct (DTO mapping)
     implementation 'org.mapstruct:mapstruct:1.4.2.Final'
