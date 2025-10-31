@@ -28,19 +28,35 @@
   test:
     stage: test
     image: openjdk:17-jdk-slim
+    variables:
+      SPRING_PROFILES_ACTIVE: test
     script:
       - ./gradlew test jacocoTestReport 
       - echo "The application passed all tests."
+    artifacts:
+    
+      # Tells GitLab what type of reports these artifacts are, so it can parse them and display results in the GitLab UI
+      reports:
+        junit: build/test-results/test/TEST-*.xml
+        cobertura: build/reports/jacoco/test/jacocoTestReport.xml
+
+      # Files should keep and path along 
+      paths:
+        - build/reports/tests/test
+        - build/reports/jacoco/test/jacocoTestReport.xml
+      expire_in: 1 week
 
 
   # Staging: running the app with lightwaight H2 db to verify that launches succesfully.
   stage:
     stage: stage
     image: openjdk:17-jdk-slim
+    variables:
+      SPRING_PROFILES_ACTIVE: staging
     script:
     
     # Run the app using the staging H2 setup
-      - ./gradlew bootRun -Dspring.profiles.active=staging & 
+      - ./gradlew bootRun
       - APP_PID=$!
       - sleep 30
       - echo "The application launched successfully."
