@@ -38,7 +38,6 @@ import com.example.Tutorly.service.interfaces.IImageStorageService;
 
 import jakarta.mail.MessagingException;
 
-@ActiveProfiles("test")
 @SpringBootTest
 public class AuthServiceTests {
 
