@@ -53,7 +53,7 @@
     script:
     
     # Run the app using the staging H2 setup
-      - ./gradlew bootRun
+      - ./gradlew bootRun &
       - APP_PID=$!
       - sleep 30
       - echo "The application launched successfully."
