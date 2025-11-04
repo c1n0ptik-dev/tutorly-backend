@@ -76,11 +76,11 @@ tasks.named('test') {
 
 sonar {
     properties {
-        property "sonar.projectKey", "I553730_tutorly-backend_27237d1a-87cd-4cd7-b46c-515e15d37849"
+        property "sonar.projectKey", "I553730_tutorly-backend_6a6058c2-fcc6-4f71-9de5-a3dedc57fcad"
         property "sonar.projectName", "tutorly-backend"
         property "sonar.qualitygate.wait", true
-        property "sonar.host.url", "http://localhost:9000"
-        property "sonar.token", "sqp_78641276f059cea560120d3e6f2561315a0e23c8"
+        property "sonar.host.url", "http://192.168.120.133:9000"
+        property "sonar.token", "sqp_e1374cd74852cd729dd4b4472327b69b323a470a"
         property "sonar.java.coveragePlugin", "jacoco"
         property "sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml"
     
