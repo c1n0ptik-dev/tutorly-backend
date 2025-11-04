@@ -4,27 +4,28 @@ import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Data
 @Setter
 @Builder
 @AllArgsConstructor
+@NoArgsConstructor
 public class TutorSignUpAuthRequest {
 
     @NotNull
-    private final String fullName;
+    private String fullName;
 
     @Email
     @NotNull
-    private final String email;
+    private String email;
 
     @NotNull
     @Size(min = 8, message = "Password should be at least 8 characters.")
     @Pattern(regexp = "^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[#?!@$%^&*\\-]).{8,}$", message = "Weak password.")
-    private final String password;
+    private String password;
 
     @NotNull
-    private final String level;
-
+    private String level;
 }
