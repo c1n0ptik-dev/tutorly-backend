@@ -16,11 +16,13 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.dto.request.SignInAuthRequest;
 import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
 import com.example.Tutorly.dto.response.JwtAuthResponse;
+import com.example.Tutorly.exception.UserAlreadyExsistsException;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -38,6 +40,7 @@ import com.example.Tutorly.service.interfaces.IImageStorageService;
 import jakarta.mail.MessagingException;
 
 @SpringBootTest
+@ActiveProfiles("test")
 public class AuthServiceTests {
 
     @Mock
@@ -69,7 +72,7 @@ public class AuthServiceTests {
 
     // ----------------------- TUTOR SIGN UP TESTS -----------------------
     @Test
-    void signUpTutorShouldSucceedWhenRequestIsValid() throws MessagingException{
+    void signUpTutorShouldSucceedWhenRequestIsValid() throws MessagingException {
 
         MultipartFile file = new MockMultipartFile(
                 "file",
@@ -120,7 +123,7 @@ public class AuthServiceTests {
 
         when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(new User());
 
-        assertThrows(RuntimeException.class, () -> authService.signUpTutor(tutorRequest, file));
+        assertThrows(UserAlreadyExsistsException.class, () -> authService.signUpTutor(tutorRequest, file));
 
     }
 
@@ -141,6 +144,7 @@ public class AuthServiceTests {
 
         assertNotNull(auth);
         assertEquals("jwtToken", auth.getToken());
+    
     }
 
     @Test
