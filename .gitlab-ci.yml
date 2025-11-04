@@ -19,7 +19,7 @@
   # Build the app without anytests
   build:
     stage: build
-    image: openjdk:17-jdk-slim
+    image: eclipse-temurin:17-jdk-jammy
     script:
       - ./gradlew assemble
       - echo "The application is build successfully."
@@ -27,7 +27,7 @@
   # Run tests and save the report for sonarqube
   test:
     stage: test
-    image: openjdk:17-jdk-slim
+    image: eclipse-temurin:17-jdk-jammy
     variables:
       SPRING_PROFILES_ACTIVE: test
     script:
@@ -47,7 +47,7 @@
   # Staging: running the app with lightwaight H2 db to verify that launches succesfully.
   stage:
     stage: stage
-    image: openjdk:17-jdk-slim
+    image: eclipse-temurin:17-jdk-jammy
     variables:
       SPRING_PROFILES_ACTIVE: staging
     script:
@@ -63,7 +63,7 @@
   # Sonarqube check
   sonarqube-check:
     stage: build-sonar
-    image: openjdk:17-jdk-slim
+    image: eclipse-temurin:17-jdk-jammy
     script:
       - ./gradlew sonarqube "-Dsonar.qualitygate.wait=true"
     dependencies:
