@@ -18,17 +18,17 @@ import lombok.RequiredArgsConstructor;
 public class AuthController {
     private final IAuthService authService;
 
-    @PostMapping(value="/tutor/signup", consumes="multipart/form-data")
+    @PostMapping(value = "/tutor/signup", consumes = "multipart/form-data")
     public ResponseEntity<JwtAuthResponse> signUpTutor(
-        @RequestPart @Valid TutorSignUpAuthRequest request, 
-        @RequestPart MultipartFile file) {
+            @RequestPart @Valid TutorSignUpAuthRequest request,
+            @RequestPart MultipartFile file) {
         JwtAuthResponse token = authService.signUpTutor(request, file);
         return ResponseEntity.ok(token);
     }
 
-    @PostMapping("/tutor/signin")
-    public ResponseEntity<JwtAuthResponse> signInTutor(@RequestBody SignInAuthRequest tutor) {
-        JwtAuthResponse token = authService.signIn(tutor);
+    @PostMapping("/signin")
+    public ResponseEntity<JwtAuthResponse> signIn(@RequestBody SignInAuthRequest request) {
+        JwtAuthResponse token = authService.signIn(request);
         return ResponseEntity.ok(token);
     }
 }
