@@ -76,9 +76,12 @@
   docker-build: 
     stage: docker 
     image: docker:latest
+    services: 
+      - docker:dind
     variables:
-      DOCKER_HOST: unix:///var/run/docker.sock
-      DOCKER_TLS_CERTDIR: ""
+      DOCKER_TLS_CERTDIR: "/certs"
+      DOCKER_HOST: tcp://docker:2376
+      DOCKER_TLS_VERIFY: 1
     before_script:
       - chmod +x ./gradlew
     script:
