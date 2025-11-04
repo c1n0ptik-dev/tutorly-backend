@@ -11,6 +11,8 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.Tutorly.dto.request.SignInAuthRequest;
 import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
 import com.example.Tutorly.dto.response.JwtAuthResponse;
+import com.example.Tutorly.exception.EmailSendingException;
+import com.example.Tutorly.exception.UserAlreadyExsistsException;
 import com.example.Tutorly.mapper.ITutorMapper;
 import com.example.Tutorly.model.Tutor;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
@@ -39,7 +41,7 @@ public class AuthService implements IAuthService {
         UserDetails user = userRepository.findByEmail(request.getEmail());
 
         if (user != null) {
-            throw new RuntimeException("User already exists");
+            throw new UserAlreadyExsistsException(user.getUsername());
         }
 
         Tutor tutor = tutorMapper.toTutor(request);
@@ -54,7 +56,7 @@ public class AuthService implements IAuthService {
         try {
             emailService.sendEmail(request.getEmail(), "Welcome! Your Tutor Account Is Pending Verification", "pending-verification-email");
         } catch (MessagingException ex){
-            throw new RuntimeException("Could not send verification email", ex);
+            throw new EmailSendingException(tutor.getEmail());
         }
 
         return JwtAuthResponse.builder().token(jwt).build();
