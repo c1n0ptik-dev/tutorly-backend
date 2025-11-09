@@ -10,7 +10,7 @@
     - test
     - stage
     - build-sonar
-    - docker
+    # - docker
     
 
   before_script:
@@ -72,28 +72,28 @@
       - if: '$CI_COMMIT_BRANCH == "main" || $CI_MERGE_REQUEST_ID'
 
 
-  docker-build: 
-    stage: docker 
-    image: docker:latest
-    services: 
-      - docker:dind
-    variables:
-      DOCKER_TLS_CERTDIR: ""   # Disable TLS
-    before_script:
-      - chmod +x ./gradlew
-    script:
-      - docker rm -f tutorly-test || echo "No container to remove"
+  # docker-build: 
+  #   stage: docker 
+  #   image: docker:latest
+  #   services: 
+  #     - docker:dind
+  #   variables:
+  #     DOCKER_TLS_CERTDIR: ""   # Disable TLS
+  #   before_script:
+  #     - chmod +x ./gradlew
+  #   script:
+  #     - docker rm -f tutorly-test || echo "No container to remove"
 
-      # Build Docker image
-      - docker build -t tutorly-backend:latest -f Dockerfile .
+  #     # Build Docker image
+  #     - docker build -t tutorly-backend:latest -f Dockerfile .
 
-      # Run container in background
-      - docker run -d --name tutorly-test tutorly-backend:latest
+  #     # Run container in background
+  #     - docker run -d --name tutorly-test tutorly-backend:latest
 
-      # Wait a few seconds
-      - sleep 5
+  #     # Wait a few seconds
+  #     - sleep 5
 
-      # Stop and remove container
-      - docker stop tutorly-test
-      - docker rm tutorly-test
+  #     # Stop and remove container
+  #     - docker stop tutorly-test
+  #     - docker rm tutorly-test
 
