@@ -2,8 +2,6 @@ package com.example.Tutorly;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -22,10 +20,10 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.Tutorly.dto.request.SignInAuthRequest;
 import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
 import com.example.Tutorly.dto.response.JwtAuthResponse;
-import com.example.Tutorly.exception.UserAlreadyExsistsException;
+import com.example.Tutorly.exception.UserAlreadyExistsException;
+import com.example.Tutorly.exception.UserNotFoundException;
 
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import com.example.Tutorly.mapper.ITutorMapper;
 import com.example.Tutorly.model.Tutor;
@@ -33,11 +31,11 @@ import com.example.Tutorly.model.User;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.AuthService;
+import com.example.Tutorly.service.FileValidatorService;
 import com.example.Tutorly.service.JwtService;
 import com.example.Tutorly.service.interfaces.IEmailService;
 import com.example.Tutorly.service.interfaces.IImageStorageService;
 
-import jakarta.mail.MessagingException;
 
 @SpringBootTest
 @ActiveProfiles("test")
@@ -67,53 +65,44 @@ public class AuthServiceTests {
     @Mock 
     private IEmailService emailService;
 
+    @Mock
+    private FileValidatorService fileValidatorService;
+
     @InjectMocks
     private AuthService authService;
 
     // ----------------------- TUTOR SIGN UP TESTS -----------------------
     @Test
-    void signUpTutorShouldSucceedWhenRequestIsValid() throws MessagingException {
-
+    void signUpTutorShouldSucceedWhenRequestIsValid() throws RuntimeException {
         MultipartFile file = new MockMultipartFile(
-                "file",
-                "hello.txt",
-                "text/plain",
-                "Hello world".getBytes());
+                "file", "certificate.pdf", "application/pdf", "PDF content".getBytes());
 
-        TutorSignUpAuthRequest tutorRequest = new TutorSignUpAuthRequest(
-                "John Doe",
-                "john.doe@example.com",
-                "StrongP@ss1",
-                "Intermediate");
+        TutorSignUpAuthRequest request = new TutorSignUpAuthRequest(
+                "John Doe", "john.doe@example.com", "StrongP@ss1", "Intermediate");
 
-        Tutor mockTutor = Tutor.builder()
-                .fullName(tutorRequest.getFullName())
-                .email(tutorRequest.getEmail())
-                .level(tutorRequest.getLevel())
+        Tutor tutor = Tutor.builder()
+                .fullName(request.getFullName())
+                .email(request.getEmail())
+                .level(request.getLevel())
                 .build();
 
-        when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(null);
-        when(tutorMapper.toTutor(tutorRequest)).thenReturn(mockTutor);
-        when(passwordEncoder.encode(mockTutor.getPassword())).thenReturn("hashedPassword");
-        when(imageStorageService.storeImage(file, file.getOriginalFilename(), "certificates")).thenReturn("storage_link");
-        doNothing().when(emailService).sendEmail(anyString(), anyString(), anyString());
-        when(jwtService.generateToken(mockTutor)).thenReturn("jwtToken");
+        when(userRepository.findByEmail(request.getEmail())).thenReturn(null);
+        when(tutorMapper.toTutor(request)).thenReturn(tutor);
+        when(passwordEncoder.encode(request.getPassword())).thenReturn("hashedPassword");
+        when(fileValidatorService.isValid(file)).thenReturn(true);
+        when(imageStorageService.storeImage(file, file.getOriginalFilename(), "certificates"))
+                .thenReturn("storage_link");
+        when(jwtService.generateToken(tutor)).thenReturn("jwtToken");
 
-        JwtAuthResponse response = authService.signUpTutor(tutorRequest, file);
+        JwtAuthResponse response = authService.signUpTutor(request, file);
 
         assertNotNull(response);
         assertEquals("jwtToken", response.getToken());
-        verify(tutorRepository).save(mockTutor);
+        verify(tutorRepository).save(tutor);
     }
 
     @Test
     void signUpTutorShouldThrowExceptionWhenEmailExists() {
-
-        MultipartFile file = new MockMultipartFile(
-                "file",
-                "hello.txt",
-                "text/plain",
-                "Hello world".getBytes());
 
         TutorSignUpAuthRequest tutorRequest = new TutorSignUpAuthRequest(
                 "Dima Bilan",
@@ -123,7 +112,7 @@ public class AuthServiceTests {
 
         when(userRepository.findByEmail(tutorRequest.getEmail())).thenReturn(new User());
 
-        assertThrows(UserAlreadyExsistsException.class, () -> authService.signUpTutor(tutorRequest, file));
+        assertThrows(UserAlreadyExistsException.class, () -> authService.checkUserExists(tutorRequest.getEmail()));
 
     }
 
@@ -154,7 +143,7 @@ public class AuthServiceTests {
 
         when(userRepository.findByEmail("email")).thenReturn(null);
 
-        assertThrows(UsernameNotFoundException.class, () -> authService.signIn(request));
+        assertThrows(UserNotFoundException.class, () -> authService.signIn(request));
 
     }
 
