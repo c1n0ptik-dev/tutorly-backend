@@ -22,4 +22,9 @@ public class TutorRepository implements ITutorRepository {
         TutorEntity tutorEntity = tutorEntityMapper.tutorToTutorEntity(tutor);
         springDataUserRepository.save(tutorEntity);
     }
+    
+    @Override
+    public void deleteAll() {
+        springDataUserRepository.deleteAll();
+    }
 }

@@ -22,4 +22,9 @@ public class UserRepository implements IUserRepository {
     UserEntity userEntity = springDataUserRepository.findByEmail(email);
     return userEntityMapper.userEntityToUser(userEntity);
   }
+
+  @Override
+  public void deleteAll(){
+    springDataUserRepository.deleteAll();
+  }
 }
