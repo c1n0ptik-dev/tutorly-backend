@@ -1,6 +1,6 @@
 package com.example.Tutorly.enums;
 
-public enum TeacherStatus {
+public enum TutorStatus {
   PENDING,
   VERIFIED,
   BANNED;
