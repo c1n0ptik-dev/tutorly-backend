@@ -1,5 +1,7 @@
 package com.example.Tutorly.repository;
 
+import java.util.Map;
+
 import org.springframework.stereotype.Repository;
 
 import com.example.Tutorly.model.User;
@@ -26,5 +28,10 @@ public class UserRepository implements IUserRepository {
   @Override
   public void deleteAll(){
     springDataUserRepository.deleteAll();
+  }
+
+  @Override
+  public Map<String, Integer> getAdminDashboardData(){
+    return springDataUserRepository.getAdminDashboardData();
   }
 }

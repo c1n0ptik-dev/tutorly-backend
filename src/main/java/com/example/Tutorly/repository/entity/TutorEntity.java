@@ -42,7 +42,7 @@ public class TutorEntity extends UserEntity {
     private String certificationUrl;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "account_status")
+    @Column(name = "account_status", nullable = false)
     private TeacherStatus accountStatus;
 
     public TutorEntity(Long id, String fullName, String email, String password, String photoUrl,
