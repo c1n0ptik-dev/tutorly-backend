@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import com.example.Tutorly.enums.TeacherStatus;
+import com.example.Tutorly.enums.TutorStatus;
 
 
 @Getter
@@ -30,11 +30,11 @@ public class Tutor extends User {
 
     private String certificationUrl;
 
-    private TeacherStatus accountStatus;
+    private TutorStatus accountStatus;
 
     public Tutor(Long id, String fullName, String email, String password, String photoUrl,
             LocalDateTime lastLogin, String description, String level, String location, String timeZone,
-            double hourRate, double rating, int numberOfClasses, String certificationUrl, TeacherStatus accountStatus) {
+            double hourRate, double rating, int numberOfClasses, String certificationUrl, TutorStatus accountStatus) {
         super(id, fullName, email, password, photoUrl, lastLogin);
         this.description = description;
         this.level = level;
