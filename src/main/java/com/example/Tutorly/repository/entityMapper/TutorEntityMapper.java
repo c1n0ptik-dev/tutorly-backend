@@ -22,7 +22,7 @@ public interface TutorEntityMapper {
                 .password(tutor.getPassword())
                 .photoUrl(tutor.getPhotoUrl())
                 .lastLogin(tutor.getLastLogin())
-                .createdAt( tutor.getCreatedAt() != null ? tutor.getCreatedAt() : LocalDateTime.now())
+                .createdAt(tutor.getCreatedAt() != null ? tutor.getCreatedAt() : LocalDateTime.now())
                 .description(tutor.getDescription())
                 .level(tutor.getLevel())
                 .location(tutor.getLocation())
@@ -32,6 +32,31 @@ public interface TutorEntityMapper {
                 .numberOfClasses(tutor.getNumberOfClasses())
                 .certificationUrl(tutor.getCertificationUrl())
                 .accountStatus(tutor.getAccountStatus())
+                .build();
+    }
+   
+    default Tutor tutorEntityToTutor(TutorEntity tutorEntity) {
+        if (tutorEntity == null) {
+            return null;
+        }
+
+        return Tutor.builder()
+                .id(tutorEntity.getId())
+                .fullName(tutorEntity.getFullName())
+                .email(tutorEntity.getEmail())
+                .password(tutorEntity.getPassword())
+                .photoUrl(tutorEntity.getPhotoUrl())
+                .lastLogin(tutorEntity.getLastLogin())
+                .description(tutorEntity.getDescription())
+                .level(tutorEntity.getLevel())
+                .location(tutorEntity.getLocation())
+                .createdAt(tutorEntity.getCreatedAt())
+                .timeZone(tutorEntity.getTimeZone())
+                .hourRate(tutorEntity.getHourRate())
+                .rating(tutorEntity.getRating())
+                .numberOfClasses(tutorEntity.getNumberOfClasses())
+                .certificationUrl(tutorEntity.getCertificationUrl())
+                .accountStatus(tutorEntity.getAccountStatus())
                 .build();
     }
 }
