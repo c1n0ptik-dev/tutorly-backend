@@ -6,10 +6,11 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import com.example.Tutorly.enums.TeacherStatus;
+import com.example.Tutorly.enums.TutorStatus;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
+@Getter
 @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 @SuperBuilder
 @NoArgsConstructor
@@ -43,11 +44,11 @@ public class TutorEntity extends UserEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "account_status", nullable = false)
-    private TeacherStatus accountStatus;
+    private TutorStatus accountStatus;
 
     public TutorEntity(Long id, String fullName, String email, String password, String photoUrl,
             LocalDateTime lastLogin, LocalDateTime created_at, String description, String level, String location, String timeZone,
-            double hourRate, double rating, int numberOfClasses, String certificationUrl, TeacherStatus accountStatus) {
+            double hourRate, double rating, int numberOfClasses, String certificationUrl, TutorStatus accountStatus) {
         super(id, fullName, email, password, photoUrl, lastLogin, created_at);
         this.description = description;
         this.level = level;
