@@ -25,7 +25,6 @@ import com.example.Tutorly.exception.UserNotFoundException;
 
 import org.springframework.security.core.Authentication;
 
-import com.example.Tutorly.mapper.ITutorMapper;
 import com.example.Tutorly.model.Tutor;
 import com.example.Tutorly.model.User;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
@@ -35,6 +34,7 @@ import com.example.Tutorly.service.FileValidatorService;
 import com.example.Tutorly.service.JwtService;
 import com.example.Tutorly.service.interfaces.IEmailService;
 import com.example.Tutorly.service.interfaces.IImageStorageService;
+import com.example.Tutorly.service.mapper.TutorMapper;
 
 
 @SpringBootTest
@@ -54,7 +54,7 @@ public class AuthServiceTests {
     private JwtService jwtService;
 
     @Mock
-    private ITutorMapper tutorMapper;
+    private TutorMapper tutorMapper;
 
     @Mock
     private AuthenticationManager authenticationManager;
