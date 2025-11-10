@@ -1,7 +1,7 @@
 package com.example.Tutorly.enums;
 
 public enum TeacherStatus {
-  PENDIGN,
+  PENDING,
   VERIFIED,
   BANNED;
 
