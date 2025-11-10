@@ -7,5 +7,4 @@ import com.example.Tutorly.repository.entity.TutorEntity;
 
 @Repository
 public interface SpringDataTutorRepository extends JpaRepository<TutorEntity, Long>{
-
 }
