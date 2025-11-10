@@ -30,6 +30,7 @@ import com.example.Tutorly.service.interfaces.IImageStorageService;
 import jakarta.mail.MessagingException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.example.Tutorly.enums.TeacherStatus;
 
 @Slf4j
 @Service
@@ -50,6 +51,7 @@ public class AuthService implements IAuthService {
 
         checkUserExists(request.getEmail());
         Tutor tutor = tutorMapper.toTutor(request);
+        tutor.setAccountStatus(TeacherStatus.PENDING);
         tutor.setHashedPassword(passwordEncoder.encode(request.getPassword()));
         saveTutorFile(tutor, file);
 
