@@ -18,7 +18,6 @@ import com.example.Tutorly.exception.ImageStorageException;
 import com.example.Tutorly.exception.InvalidFileException;
 import com.example.Tutorly.exception.UserAlreadyExistsException;
 import com.example.Tutorly.exception.UserNotFoundException;
-import com.example.Tutorly.mapper.ITutorMapper;
 import com.example.Tutorly.model.Tutor;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
@@ -26,11 +25,12 @@ import com.example.Tutorly.service.interfaces.IAuthService;
 import com.example.Tutorly.service.interfaces.IEmailService;
 import com.example.Tutorly.service.interfaces.IFileValidatorService;
 import com.example.Tutorly.service.interfaces.IImageStorageService;
+import com.example.Tutorly.service.mapper.TutorMapper;
 
 import jakarta.mail.MessagingException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import com.example.Tutorly.enums.TeacherStatus;
+import com.example.Tutorly.enums.TutorStatus;
 
 @Slf4j
 @Service
@@ -41,7 +41,7 @@ public class AuthService implements IAuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
-    private final ITutorMapper tutorMapper;
+    private final TutorMapper tutorMapper;
     private final ITutorRepository tutorRepository;
     private final IImageStorageService imageStorageService;
     private final IEmailService emailService;
@@ -51,7 +51,7 @@ public class AuthService implements IAuthService {
 
         checkUserExists(request.getEmail());
         Tutor tutor = tutorMapper.toTutor(request);
-        tutor.setAccountStatus(TeacherStatus.PENDING);
+        tutor.setAccountStatus(TutorStatus.PENDING);
         tutor.setHashedPassword(passwordEncoder.encode(request.getPassword()));
         saveTutorFile(tutor, file);
 
@@ -72,7 +72,7 @@ public class AuthService implements IAuthService {
         if (user == null) {
 
             log.error("User not found error.");
-            throw new UserNotFoundException(request.getEmail());
+            throw new UserNotFoundException("User not found: " + request.getEmail());
         }
 
         var jwt = jwtService.generateToken(user);
