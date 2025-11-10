@@ -1,0 +1,99 @@
+  # Disable daemon for CI pipeline to avoid hanging background processes.
+  variables:
+    GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+    GIT_DEPTH: "0"
+
+
+  # Stages in pipline
+  stages:
+    - build
+    - test
+    - stage
+    - build-sonar
+    # - docker
+    
+
+  before_script:
+    - chmod +x ./gradlew
+
+  # Build the app without anytests
+  build:
+    stage: build
+    image: eclipse-temurin:17-jdk-jammy
+    script:
+      - ./gradlew assemble
+      - echo "The application is build successfully."
+
+  # Run tests and save the report for sonarqube
+  test:
+    stage: test
+    image: eclipse-temurin:17-jdk-jammy
+    variables:
+      SPRING_PROFILES_ACTIVE: test
+    script:
+      - ./gradlew test jacocoTestReport 
+      - echo "The application passed all tests."
+    artifacts:
+    
+      # Tells GitLab what type of reports these artifacts are, so it can parse them and display results in the GitLab UI
+      reports:
+        junit: build/test-results/test/TEST-*.xml
+
+      # Files should keep and pass along 
+      paths:
+        - build/reports/jacoco/test/jacocoTestReport.xml
+
+
+  # Staging: running the app with lightwaight H2 db to verify that launches succesfully.
+  stage:
+    stage: stage
+    image: eclipse-temurin:17-jdk-jammy
+    variables:
+      SPRING_PROFILES_ACTIVE: staging
+    script:
+    
+    # Run the app using the staging H2 setup
+      - ./gradlew bootRun &
+      - APP_PID=$!
+      - sleep 30
+      - echo "The application launched successfully."
+      - kill $APP_PID
+
+
+  # Sonarqube check
+  sonarqube-check:
+    stage: build-sonar
+    image: eclipse-temurin:17-jdk-jammy
+    script:
+      - ./gradlew sonarqube "-Dsonar.qualitygate.wait=true"
+    dependencies:
+      - test
+    rules:
+      - if: '$CI_COMMIT_BRANCH == "main" || $CI_MERGE_REQUEST_ID'
+
+
+  # docker-build: 
+  #   stage: docker 
+  #   image: docker:latest
+  #   services: 
+  #     - docker:dind
+  #   variables:
+  #     DOCKER_TLS_CERTDIR: ""   # Disable TLS
+  #   before_script:
+  #     - chmod +x ./gradlew
+  #   script:
+  #     - docker rm -f tutorly-test || echo "No container to remove"
+
+  #     # Build Docker image
+  #     - docker build -t tutorly-backend:latest -f Dockerfile .
+
+  #     # Run container in background
+  #     - docker run -d --name tutorly-test tutorly-backend:latest
+
+  #     # Wait a few seconds
+  #     - sleep 5
+
+  #     # Stop and remove container
+  #     - docker stop tutorly-test
+  #     - docker rm tutorly-test
+

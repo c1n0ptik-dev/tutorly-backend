@@ -1,7 +1,9 @@
 plugins {
-	id 'java'
-	id 'org.springframework.boot' version '3.5.5'
-	id 'io.spring.dependency-management' version '1.1.7'
+    id 'java'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'org.sonarqube' version '6.3.1.5724'
+    id 'jacoco'
 }
 
 group = 'com.example'
@@ -18,26 +20,69 @@ repositories {
 	mavenCentral()
 }
 
-dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-validation'
-    implementation 'org.mapstruct:mapstruct:1.4.2.Final'
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
 
+dependencies {
+    // Spring boot core
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    
+    // Data access / JPA + H2 for staging
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
+
+    runtimeOnly 'com.h2database:h2'
+    testImplementation 'com.h2database:h2'
+
+    // MapStruct (DTO mapping)
+    implementation 'org.mapstruct:mapstruct:1.4.2.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.4.2.Final'
+    
+    // Security / JWT 
+    implementation 'org.springframework.boot:spring-boot-starter-security' 
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5' 
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5' 
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5' 
+	
+    // AWS SDK for Cloud storage
+    implementation 'software.amazon.awssdk:s3:2.20.0'
+
+    // Commons Lang and Lombok
+    implementation 'org.apache.commons:commons-lang3:3.14.0'
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
-        
-    annotationProcessor 'org.mapstruct:mapstruct-processor:1.4.2.Final'
+    // Swagger
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
 
-    developmentOnly 'org.springframework.boot:spring-boot-devtools'
-    
-    runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
+    // Email sender
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // For template rendering
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 }
 
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+sonar {
+    properties {
+        property "sonar.projectKey", "I553730_tutorly-backend_6a6058c2-fcc6-4f71-9de5-a3dedc57fcad"
+        property "sonar.projectName", "tutorly-backend"
+        property "sonar.qualitygate.wait", true
+        property "sonar.host.url", "http://192.168.120.133:9000"
+        property "sonar.token", "sqp_e1374cd74852cd729dd4b4472327b69b323a470a"
+        property "sonar.java.coveragePlugin", "jacoco"
+        property "sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml"
+    
+    }
 }
