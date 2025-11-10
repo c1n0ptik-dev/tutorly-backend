@@ -21,7 +21,7 @@ public class UserDetailsServiceImpl {
             public UserDetails loadUserByUsername(String username) {
                 UserDetails user = userRepository.findByEmail(username);
                 if (user == null){
-                    throw new UserNotFoundException(username);
+                    throw new UserNotFoundException("User not found with email " + username);
                 }
                 return user;
             }
