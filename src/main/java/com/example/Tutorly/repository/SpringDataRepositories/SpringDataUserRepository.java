@@ -15,8 +15,8 @@ public interface SpringDataUserRepository extends JpaRepository<UserEntity, Long
     @Query(value = """
             SELECT
                 COUNT(*) as totalTutors,
-                COUNT(CASE WHEN account_status = 'PENDING' THEN 1 END) as pendingTutors,
-                COUNT(CASE WHEN account_status = 'VERIFIED' THEN 1 END) as verifiedTutors
+                COUNT(CASE WHEN tutor_status = 'PENDING' THEN 1 END) as pendingTutors,
+                COUNT(CASE WHEN tutor_status = 'VERIFIED' THEN 1 END) as verifiedTutors
             FROM users
             WHERE user_type = 'TUTOR'
             """, nativeQuery = true)
