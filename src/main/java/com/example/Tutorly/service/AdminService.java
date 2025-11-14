@@ -3,11 +3,13 @@ package com.example.Tutorly.service;
 import java.util.Map;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.example.Tutorly.dto.TutorDTO;
 import com.example.Tutorly.dto.TutorPageDTO;
 import com.example.Tutorly.dto.TutorStatusCountDTO;
+import com.example.Tutorly.dto.request.AdminFilter;
 import com.example.Tutorly.enums.TutorStatus;
 import com.example.Tutorly.exception.UserNotFoundException;
 import com.example.Tutorly.model.Tutor;
@@ -33,11 +35,11 @@ public class AdminService implements IAdminService {
     }
 
     @Override
-    public TutorPageDTO getTutorsPerPage(Integer pageNumber) {
-        Page<TutorDTO> tutors = tutorRepository.getTutorsPerPage(pageNumber).map(tutorMapper::toTutorDTO);
+    public TutorPageDTO getTutorsPerPage(Pageable pageable, AdminFilter filter) {
+        Page<TutorDTO> tutors = tutorRepository.getTutorsPerPage(pageable, filter).map(tutorMapper::toTutorDTO);
 
 
-        TutorPageDTO response = TutorPageDTO.builder().tutors(tutors.getContent()).currentPage(pageNumber)
+        TutorPageDTO response = TutorPageDTO.builder().tutors(tutors.getContent()).currentPage(pageable.getPageNumber())
                 .totalElements(tutors.getTotalElements()).totalPages(tutors.getTotalPages()).hasNext(tutors.hasNext())
                 .hasPrevious(tutors.hasPrevious()).build();
 

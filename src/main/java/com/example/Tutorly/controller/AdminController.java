@@ -1,5 +1,7 @@
 package com.example.Tutorly.controller;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -11,9 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.Tutorly.dto.TutorDTO;
 import com.example.Tutorly.dto.TutorPageDTO;
 import com.example.Tutorly.dto.TutorStatusCountDTO;
+import com.example.Tutorly.dto.request.AdminFilter;
 import com.example.Tutorly.dto.request.TutorStatusUpdateRequest;
 import com.example.Tutorly.service.interfaces.IAdminService;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 
@@ -23,9 +27,9 @@ import lombok.AllArgsConstructor;
 public class AdminController {
     private final IAdminService adminService;
 
-    @GetMapping("/tutors/{page}")
-    public ResponseEntity<TutorPageDTO> getTutors(@PathVariable Integer page){
-        return ResponseEntity.ok(adminService.getTutorsPerPage(page));
+    @GetMapping("/tutors")
+    public ResponseEntity<TutorPageDTO> getTutors(@PageableDefault(size = 10, page = 0) Pageable pageable, @Valid AdminFilter filter){
+        return ResponseEntity.ok(adminService.getTutorsPerPage(pageable, filter));
     }
 
     @GetMapping("/statistic")
