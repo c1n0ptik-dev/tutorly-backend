@@ -30,34 +30,53 @@ public class TutorEntity extends UserEntity {
     @Column(name = "time_zone")
     private String timeZone;
 
+    @Column(name = "class_length")
+    private Integer classLength;
+
     @Column(name = "hour_rate")
-    private double hourRate;
+    private Double hourRate;
 
     @Column(name = "rating")
-    private double rating;
+    private Double rating;
+
+    @Column(name = "review_count")
+    private Integer reviewCount;
+
+    @Column(name = "student_count")
+    private Integer studentCount;
 
     @Column(name = "number_of_classes")
-    private int numberOfClasses;
+    private Integer numberOfClasses;
 
     @Column(name = "certification_url")
     private String certificationUrl;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "account_status", nullable = false)
+    @Column(name = "tutor_status")
     private TutorStatus accountStatus;
 
     public TutorEntity(Long id, String fullName, String email, String password, String photoUrl,
-            LocalDateTime lastLogin, LocalDateTime created_at, String description, String level, String location, String timeZone,
-            double hourRate, double rating, int numberOfClasses, String certificationUrl, TutorStatus accountStatus) {
-        super(id, fullName, email, password, photoUrl, lastLogin, created_at);
+            LocalDateTime lastLogin, LocalDateTime createdAt, String description, String level, String location,
+            String timeZone, Integer classLength, double hourRate, Double rating, Integer reviewCount,
+            Integer studentCount, Integer numberOfClasses, String certificationUrl, TutorStatus accountStatus) {
+        super(id, fullName, email, password, photoUrl, lastLogin, createdAt);
         this.description = description;
         this.level = level;
         this.location = location;
         this.timeZone = timeZone;
+        this.classLength = classLength;
         this.hourRate = hourRate;
         this.rating = rating;
+        this.reviewCount = reviewCount;
+        this.studentCount = studentCount;
         this.numberOfClasses = numberOfClasses;
         this.certificationUrl = certificationUrl;
         this.accountStatus = accountStatus;
     }
+
+
+
+
+
+    
 }

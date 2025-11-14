@@ -17,25 +17,14 @@ import lombok.*;
 @DiscriminatorValue("STUDENT")
 public class StudentEntity extends UserEntity {
 
-    @Column(name = "description")
-    private String description;
-
-    @Column(name = "location")
-    private String location;
-
-    @Column(name = "time_zone")
-    private String timeZone;
-
     @Enumerated(EnumType.STRING)
-    @Column(name = "status")
+    @Column(name = "student_status")
     private StudentStatus status;
 
     public StudentEntity(Long id, String fullName, String email, String passwordHash, String photoUrl,
-            LocalDateTime lastLogin, LocalDateTime created_at, String description, String location, String timeZone, StudentStatus status) {
+            LocalDateTime lastLogin, LocalDateTime created_at, String description, String location, String timeZone,
+            StudentStatus status) {
         super(id, fullName, email, passwordHash, photoUrl, lastLogin, created_at);
-        this.description = description;
-        this.location = location;
-        this.timeZone = timeZone;
         this.status = status;
     }
 }

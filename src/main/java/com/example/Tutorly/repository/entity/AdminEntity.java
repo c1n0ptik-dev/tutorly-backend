@@ -18,7 +18,7 @@ import lombok.experimental.SuperBuilder;
 @DiscriminatorValue("ADMIN")
 public class AdminEntity extends UserEntity {
 
-    @Column(name = "admin_evel")
+    @Column(name = "admin_level")
     private AdminLevel adminLevel;
 
     public AdminEntity(Long id, String fullName, String email, String passwordHash, String photoUrl,
