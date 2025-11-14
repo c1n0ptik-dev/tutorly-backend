@@ -51,7 +51,7 @@ public class AuthControllerTests {
                     "level": "C2"
                 }
                 """;
-
+ 
         MockMultipartFile requestPart = new MockMultipartFile(
                 "request",
                 "request.json",
