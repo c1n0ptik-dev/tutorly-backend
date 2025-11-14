@@ -12,8 +12,9 @@ import com.example.Tutorly.repository.entity.TutorEntity;
 public interface TutorEntityMapper {
 
     default TutorEntity tutorToTutorEntity(Tutor tutor) {
-        if (tutor == null)
+        if (tutor == null) {
             return null;
+        }
 
         return TutorEntity.builder()
                 .id(tutor.getId())
@@ -24,17 +25,20 @@ public interface TutorEntityMapper {
                 .lastLogin(tutor.getLastLogin())
                 .createdAt(tutor.getCreatedAt() != null ? tutor.getCreatedAt() : LocalDateTime.now())
                 .description(tutor.getDescription())
+                .classLength(tutor.getClassLength())
                 .level(tutor.getLevel())
                 .location(tutor.getLocation())
                 .timeZone(tutor.getTimeZone())
                 .hourRate(tutor.getHourRate())
                 .rating(tutor.getRating())
+                .reviewCount(tutor.getReviewCount())
+                .studentCount(tutor.getStudentCount())
                 .numberOfClasses(tutor.getNumberOfClasses())
                 .certificationUrl(tutor.getCertificationUrl())
                 .accountStatus(tutor.getAccountStatus())
                 .build();
     }
-   
+
     default Tutor tutorEntityToTutor(TutorEntity tutorEntity) {
         if (tutorEntity == null) {
             return null;
@@ -47,13 +51,16 @@ public interface TutorEntityMapper {
                 .password(tutorEntity.getPassword())
                 .photoUrl(tutorEntity.getPhotoUrl())
                 .lastLogin(tutorEntity.getLastLogin())
+                .createdAt(tutorEntity.getCreatedAt())
                 .description(tutorEntity.getDescription())
+                .classLength(tutorEntity.getClassLength())
                 .level(tutorEntity.getLevel())
                 .location(tutorEntity.getLocation())
-                .createdAt(tutorEntity.getCreatedAt())
                 .timeZone(tutorEntity.getTimeZone())
                 .hourRate(tutorEntity.getHourRate())
                 .rating(tutorEntity.getRating())
+                .reviewCount(tutorEntity.getReviewCount())
+                .studentCount(tutorEntity.getStudentCount())
                 .numberOfClasses(tutorEntity.getNumberOfClasses())
                 .certificationUrl(tutorEntity.getCertificationUrl())
                 .accountStatus(tutorEntity.getAccountStatus())
