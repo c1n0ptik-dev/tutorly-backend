@@ -7,7 +7,6 @@ import lombok.experimental.SuperBuilder;
 
 import com.example.Tutorly.enums.TutorStatus;
 
-
 @Getter
 @Setter
 @SuperBuilder
@@ -22,28 +21,39 @@ public class Tutor extends User {
 
     private String timeZone;
 
-    private double hourRate;
+    private Integer classLength;
 
-    private double rating;
+    private Double hourRate;
 
-    private int numberOfClasses;
+    private Double rating;
+
+    private Integer reviewCount;
+
+    private Integer studentCount;
+
+    private Integer numberOfClasses;
 
     private String certificationUrl;
 
     private TutorStatus accountStatus;
 
-    public Tutor(Long id, String fullName, String email, String password, String photoUrl,
-            LocalDateTime lastLogin, String description, String level, String location, String timeZone,
-            double hourRate, double rating, int numberOfClasses, String certificationUrl, TutorStatus accountStatus) {
-        super(id, fullName, email, password, photoUrl, lastLogin);
+    public Tutor(Long id, String fullName, String email, String password, String photoUrl, LocalDateTime lastLogin,
+            LocalDateTime createdAt, String description, String level, String location, String timeZone,
+            Integer classLength, Double hourRate, Double rating, Integer reviewCount, Integer studentCount,
+            Integer numberOfClasses, String certificationUrl, TutorStatus accountStatus) {
+        super(id, fullName, email, password, photoUrl, lastLogin, createdAt);
         this.description = description;
         this.level = level;
         this.location = location;
         this.timeZone = timeZone;
+        this.classLength = classLength;
         this.hourRate = hourRate;
         this.rating = rating;
+        this.reviewCount = reviewCount;
+        this.studentCount = studentCount;
         this.numberOfClasses = numberOfClasses;
         this.certificationUrl = certificationUrl;
         this.accountStatus = accountStatus;
     }
+
 }
