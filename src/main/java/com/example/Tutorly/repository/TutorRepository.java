@@ -2,15 +2,20 @@ package com.example.Tutorly.repository;
 
 import java.util.Optional;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 
+import com.example.Tutorly.dto.request.AdminFilter;
+import com.example.Tutorly.dto.request.TutorSearchFilter;
 import com.example.Tutorly.model.Tutor;
 import com.example.Tutorly.repository.SpringDataRepositories.SpringDataTutorRepository;
 import com.example.Tutorly.repository.entity.TutorEntity;
 import com.example.Tutorly.repository.entityMapper.TutorEntityMapper;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
+import com.example.Tutorly.specification.AdminSpecification;
+import com.example.Tutorly.specification.TutorSpecification;
 
 import lombok.AllArgsConstructor;
 
@@ -28,22 +33,35 @@ public class TutorRepository implements ITutorRepository {
     }
 
     @Override
-    public Page<Tutor> getTutorsPerPage(Integer pageNumber){
-        Integer perPage = 10;
-        PageRequest pageRequest = PageRequest.of(pageNumber, perPage);
-        Page<TutorEntity> page = springDataTutorRepository.findAll(pageRequest);
+    public Page<Tutor> getTutorsPerPage(Pageable pageable, AdminFilter filter) {
+        Specification<TutorEntity> predicates = AdminSpecification.filter(filter);
+        Page<TutorEntity> page = springDataTutorRepository.findAll(predicates, pageable);
 
         return page.map(tutorEntityMapper::tutorEntityToTutor);
     }
 
     @Override
-    public Long count(){
+    public Long count() {
         return springDataTutorRepository.count();
     }
 
-    @Override 
-    public Optional<Tutor> findById(Long id){
+    @Override
+    public Optional<Tutor> findById(Long id) {
         return springDataTutorRepository.findById(id).map(tutorEntityMapper::tutorEntityToTutor);
+    }
+
+    @Override
+    public Page<Tutor> getVerifiedTutorsPerPage(Pageable pageable, TutorSearchFilter filter) {
+        Specification<TutorEntity> predicates = TutorSpecification.filter(filter);
+        Page<TutorEntity> page = springDataTutorRepository.findAll(predicates, pageable);
+
+        return page.map(tutorEntityMapper::tutorEntityToTutor);
+    }
+
+    @Override
+    public Long countVerifiedTutors(TutorSearchFilter filter){
+        Specification<TutorEntity> predicates = TutorSpecification.filter(filter);
+        return springDataTutorRepository.count(predicates);
     }
 
 }
