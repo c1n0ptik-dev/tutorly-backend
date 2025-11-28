@@ -15,7 +15,7 @@ import com.example.Tutorly.dto.TutorPageDTO;
 import com.example.Tutorly.dto.TutorStatusCountDTO;
 import com.example.Tutorly.dto.request.AdminFilter;
 import com.example.Tutorly.dto.request.TutorStatusUpdateRequest;
-import com.example.Tutorly.service.interfaces.IAdminService;
+import com.example.Tutorly.service.interfaces.IAdminTutorManagmentService;
 
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -25,20 +25,20 @@ import lombok.AllArgsConstructor;
 @RequestMapping("/admin")
 @AllArgsConstructor
 public class AdminController {
-    private final IAdminService adminService;
+    private final IAdminTutorManagmentService adminManagmentService;
 
     @GetMapping("/tutors")
     public ResponseEntity<TutorPageDTO> getTutors(@PageableDefault(size = 10, page = 0) Pageable pageable, @Valid AdminFilter filter){
-        return ResponseEntity.ok(adminService.getTutorsPerPage(pageable, filter));
+        return ResponseEntity.ok(adminManagmentService.getTutorsPerPage(pageable, filter));
     }
 
     @GetMapping("/statistic")
     public ResponseEntity<TutorStatusCountDTO> getStatusCount(){
-        return ResponseEntity.ok(adminService.getAdminDashboardData());
+        return ResponseEntity.ok(adminManagmentService.getAdminDashboardData());
     }
 
     @PatchMapping("/update/{id}")
     public ResponseEntity<TutorDTO> updateTutorStatus(@PathVariable Long id, @RequestBody TutorStatusUpdateRequest request){
-        return ResponseEntity.ok(adminService.updateTutorStatus(request.getId(), request.getStatus()));
+        return ResponseEntity.ok(adminManagmentService.updateTutorStatus(request.getId(), request.getStatus()));
     }
 }
