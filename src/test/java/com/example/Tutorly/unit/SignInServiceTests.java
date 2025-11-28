@@ -1,0 +1,56 @@
+package com.example.Tutorly.unit;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+
+import com.example.Tutorly.domain.User;
+import com.example.Tutorly.dto.request.SignInAuthRequest;
+import com.example.Tutorly.dto.response.JwtAuthResponse;
+import com.example.Tutorly.service.JwtService;
+import com.example.Tutorly.service.auth.SignInService;
+import com.example.Tutorly.service.core.UserService;
+
+@ExtendWith(MockitoExtension.class)
+public class SignInServiceTests {
+    @Mock
+    private AuthenticationManager authenticationManager;
+
+    @Mock
+    private UserService userService;
+
+    @Mock
+    private JwtService jwtService;
+
+    @InjectMocks
+    private SignInService signInService;
+
+    @Test
+    void signIn_validRequest_shouldReturnJwtToken() {
+
+        SignInAuthRequest request = new SignInAuthRequest("darii.t@gmail.com", "!@VeryStrongPass1");
+        Authentication authMock = mock(Authentication.class);
+        User mockUser = new User();
+
+        when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class))).thenReturn(authMock);
+        when(userService.loadUserByUsername("darii.t@gmail.com")).thenReturn(mockUser);
+        when(jwtService.generateToken(mockUser)).thenReturn("jwtToken");
+
+        JwtAuthResponse auth = signInService.signIn(request);
+
+        assertNotNull(auth);
+        assertEquals("jwtToken", auth.getToken());
+
+    }
+}
