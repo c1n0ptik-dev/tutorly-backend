@@ -6,8 +6,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+
 import com.example.Tutorly.service.JwtService;
-import com.example.Tutorly.service.UserDetailsServiceImpl;
+import com.example.Tutorly.service.core.UserDetailsServiceImpl;
 
 import java.io.IOException;
 
@@ -35,21 +36,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
             return;
         }
-        
+
         String jwt = header.substring(7);
         String email = jwtService.extractUserName(jwt);
 
-        if (StringUtils.isNotEmpty(email) && SecurityContextHolder.getContext().getAuthentication() == null){
-            
-            UserDetails userDetails = userDetailsServiceImpl.userDetailsService().loadUserByUsername(email);
+        if (StringUtils.isNotEmpty(email) && SecurityContextHolder.getContext().getAuthentication() == null) {
+
+            UserDetails userDetails = userDetailsServiceImpl.loadUserByUsername(email);
 
             boolean isValid = jwtService.isTokenValid(jwt, userDetails);
 
-            if (isValid){
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+            if (isValid) {
+                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails,
+                        null, userDetails.getAuthorities());
                 SecurityContextHolder.getContext().setAuthentication(authToken);
 
-            } else{
+            } else {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 return;
             }
