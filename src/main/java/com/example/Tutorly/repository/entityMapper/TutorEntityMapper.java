@@ -1,17 +1,22 @@
 package com.example.Tutorly.repository.entityMapper;
 
-
 import java.time.LocalDateTime;
+import java.util.stream.Collectors;
 
-import org.mapstruct.Mapper;
+import org.springframework.stereotype.Component;
 
-import com.example.Tutorly.model.Tutor;
+import com.example.Tutorly.domain.Tutor;
 import com.example.Tutorly.repository.entity.TutorEntity;
 
-@Mapper(componentModel = "spring")
-public interface TutorEntityMapper {
+import lombok.AllArgsConstructor;
 
-    default TutorEntity tutorToTutorEntity(Tutor tutor) {
+@Component
+@AllArgsConstructor
+public class TutorEntityMapper {
+    private final SpecializationMapper specializationMapper;
+    private final LanguageMapper languageMapper;
+
+    public TutorEntity tutorToTutorEntity(Tutor tutor) {
         if (tutor == null) {
             return null;
         }
@@ -39,7 +44,7 @@ public interface TutorEntityMapper {
                 .build();
     }
 
-    default Tutor tutorEntityToTutor(TutorEntity tutorEntity) {
+    public Tutor tutorEntityToTutor(TutorEntity tutorEntity) {
         if (tutorEntity == null) {
             return null;
         }
@@ -64,6 +69,10 @@ public interface TutorEntityMapper {
                 .numberOfClasses(tutorEntity.getNumberOfClasses())
                 .certificationUrl(tutorEntity.getCertificationUrl())
                 .accountStatus(tutorEntity.getAccountStatus())
+                .specializations(tutorEntity.getSpecializations().stream().map(specializationMapper::entityToModel)
+                        .collect(Collectors.toList()))
+                .languages(tutorEntity.getLanguages().stream().map(languageMapper::entityToLanguage)
+                        .collect(Collectors.toList()))
                 .build();
     }
 }

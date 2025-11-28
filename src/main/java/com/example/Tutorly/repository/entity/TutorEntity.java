@@ -1,6 +1,7 @@
 package com.example.Tutorly.repository.entity;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -55,6 +56,14 @@ public class TutorEntity extends UserEntity {
     @Column(name = "tutor_status")
     private TutorStatus accountStatus;
 
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "specialization_id")
+    private List<SpecializationEntity> specializations;
+
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "language_id")
+    private List<LanguageEntity> languages;
+
     public TutorEntity(Long id, String fullName, String email, String password, String photoUrl,
             LocalDateTime lastLogin, LocalDateTime createdAt, String description, String level, String location,
             String timeZone, Integer classLength, double hourRate, Double rating, Integer reviewCount,
@@ -74,9 +83,4 @@ public class TutorEntity extends UserEntity {
         this.accountStatus = accountStatus;
     }
 
-
-
-
-
-    
 }

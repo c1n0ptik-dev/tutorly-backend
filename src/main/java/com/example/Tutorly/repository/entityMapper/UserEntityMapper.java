@@ -2,7 +2,7 @@ package com.example.Tutorly.repository.entityMapper;
 
 import org.mapstruct.Mapper;
 
-import com.example.Tutorly.model.User;
+import com.example.Tutorly.domain.User;
 import com.example.Tutorly.repository.entity.UserEntity;
 
 @Mapper(componentModel = "spring")

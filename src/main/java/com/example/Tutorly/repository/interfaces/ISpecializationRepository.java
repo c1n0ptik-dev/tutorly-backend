@@ -2,7 +2,7 @@ package com.example.Tutorly.repository.interfaces;
 
 import java.util.List;
 
-import com.example.Tutorly.model.Specialization;
+import com.example.Tutorly.domain.Specialization;
 
 public interface ISpecializationRepository {
 

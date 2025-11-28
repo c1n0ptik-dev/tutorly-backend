@@ -1,10 +1,8 @@
 package com.example.Tutorly.repository;
 
-import java.util.Map;
-
 import org.springframework.stereotype.Repository;
 
-import com.example.Tutorly.model.User;
+import com.example.Tutorly.domain.User;
 import com.example.Tutorly.repository.SpringDataRepositories.SpringDataUserRepository;
 import com.example.Tutorly.repository.entity.UserEntity;
 import com.example.Tutorly.repository.entityMapper.UserEntityMapper;
@@ -26,12 +24,7 @@ public class UserRepository implements IUserRepository {
   }
 
   @Override
-  public void deleteAll(){
+  public void deleteAll() {
     springDataUserRepository.deleteAll();
-  }
-
-  @Override
-  public Map<String, Integer> getAdminDashboardData(){
-    return springDataUserRepository.getAdminDashboardData();
   }
 }

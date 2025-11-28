@@ -7,6 +7,8 @@ import org.springframework.data.jpa.domain.Specification;
 
 import com.example.Tutorly.dto.request.TutorSearchFilter;
 import com.example.Tutorly.repository.entity.TutorEntity;
+
+import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
 
 public class TutorSpecification {
@@ -16,6 +18,7 @@ public class TutorSpecification {
             List<Predicate> predicates = new ArrayList<>();
 
             predicates.add(cb.equal(root.get("accountStatus"), "VERIFIED"));
+            predicates.add(cb.isNotNull(root.get("hourRate")));
 
             if (filter.getPrice() != null) {
                 predicates.add(cb.lessThanOrEqualTo(root.get("hourRate"), filter.getPrice()));
@@ -23,6 +26,16 @@ public class TutorSpecification {
 
             if (filter.getCountry() != null) {
                 predicates.add(cb.equal(root.get("location"), filter.getCountry()));
+            }
+
+            if (filter.getSpecialties() != null && !filter.getSpecialties().isEmpty()) {
+                var join = root.join("specializations", JoinType.LEFT);
+                predicates.add(join.get("specialization").in(filter.getSpecialties()));
+            }
+
+            if (filter.getAlsoSpeaks() != null && !filter.getAlsoSpeaks().isEmpty()) {
+                var join = root.join("languages", JoinType.LEFT);
+                predicates.add(join.get("language").in(filter.getAlsoSpeaks()));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));

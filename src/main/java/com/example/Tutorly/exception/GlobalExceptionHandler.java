@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -65,5 +66,21 @@ public class GlobalExceptionHandler {
                 "An unexpected error occurred.");
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
 
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ExceptionResponse> handleBadCredentials(BadCredentialsException ex) {
+        ExceptionResponse error = new ExceptionResponse(LocalDateTime.now(),
+                ex.getMessage(),
+                "Invalid email or password");
+        return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
+    }
+
+    @ExceptionHandler(ClassBookingException.class)
+    public ResponseEntity<ExceptionResponse> handleClassNotFound(ClassBookingException ex) {
+        ExceptionResponse error = new ExceptionResponse(LocalDateTime.now(),
+                ex.getMessage(),
+                "Class is not availiable anymore.");
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 }

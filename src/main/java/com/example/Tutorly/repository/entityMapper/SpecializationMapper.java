@@ -2,7 +2,7 @@ package com.example.Tutorly.repository.entityMapper;
 
 import org.springframework.stereotype.Component;
 
-import com.example.Tutorly.model.Specialization;
+import com.example.Tutorly.domain.Specialization;
 import com.example.Tutorly.repository.entity.SpecializationEntity;
 
 @Component

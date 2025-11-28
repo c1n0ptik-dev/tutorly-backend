@@ -1,7 +1,7 @@
 package com.example.Tutorly.dto.request;
 
 import java.time.LocalDateTime;
-
+import java.util.List;
 
 import lombok.Builder;
 import lombok.Data;
@@ -9,11 +9,11 @@ import lombok.Data;
 @Data
 @Builder
 public class TutorSearchFilter {
-    private Integer price;
+    private Double price;
     private String country;
     private LocalDateTime date;
-    private String specialties;
-    private String nativeSpeaker;
+    private List<String> alsoSpeaks;
+    private List<String> specialties;
     private String sortBy;
     private String search;
     private Boolean verified;
