@@ -6,23 +6,23 @@
 
   # Stages in pipline
   stages:
-    # - build
+    - build
     # - test
     # - stage
     # - build-sonar
     - docker
     
 
-  # before_script:
-  #   - chmod +x ./gradlew
+  before_script:
+    - chmod +x ./gradlew
 
   # Build the app without anytests
-  # build:
-  #   stage: build
-  #   image: eclipse-temurin:17-jdk-jammy
-  #   script:
-  #     - ./gradlew assemble
-  #     - echo "The application is build successfully."
+  build:
+    stage: build
+    image: eclipse-temurin:17-jdk-jammy
+    script:
+      - ./gradlew assemble
+      - echo "The application is build successfully."
 
   # # Run tests and save the report for sonarqube
   # test:
