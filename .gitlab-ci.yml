@@ -71,9 +71,9 @@
 
   docker-dev: 
     stage: docker 
-    image: docker:latest
+    image: $CI_REGISTRY/docker:latest  
     services: 
-      - docker:dind
+      - $CI_REGISTRY/docker:dind
     variables:
       DOCKER_TLS_CERTDIR: ""
     before_script:
