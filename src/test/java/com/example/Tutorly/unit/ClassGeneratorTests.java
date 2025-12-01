@@ -54,7 +54,7 @@ public class ClassGeneratorTests {
 
         List<Class> result = classesGeneratorService.generateClasses(dto);
 
-        assertEquals(result.size(), 4);
+        assertEquals(result.size(), 5);
     }
 
     @Test
@@ -77,7 +77,7 @@ public class ClassGeneratorTests {
 
         List<Class> result = classesGeneratorService.generateClasses(dto);
 
-        assertEquals(result.size(), 3);
+        assertEquals(result.size(), 4);
     }
 
     @Test
@@ -102,6 +102,6 @@ public class ClassGeneratorTests {
 
         List<Class> result = classesGeneratorService.generateClasses(dto);
 
-        assertEquals(result.size(), 12);
+        assertEquals(result.size(), 15);
     }
 }
