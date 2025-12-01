@@ -22,7 +22,11 @@
     image: eclipse-temurin:17-jdk-jammy
     script:
       - ./gradlew assemble
-      - echo "The application is build successfully."
+      - echo "✅ JAR built successfully"
+    artifacts:
+      paths:
+        - build/libs/*.jar  
+      expire_in: 1 hour
 
   # # Run tests and save the report for sonarqube
   # test:
