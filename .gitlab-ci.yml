@@ -93,7 +93,6 @@
         docker run -d \
           --name tutorly-backend-test \
           -p 8081:8080 \
-          -e SPRING_PROFILES_ACTIVE=dev \
           -e DB_URL="$DB_URL" \
           -e DB_USERNAME="$DB_USERNAME" \
           -e DB_PASSWORD="$DB_PASSWORD" \
