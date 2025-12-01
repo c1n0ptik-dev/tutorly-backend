@@ -70,7 +70,7 @@
   #     - test
 
   docker-dev:
-    stage: build
+    stage: docker
     image: docker:latest
     services: []
     variables:
