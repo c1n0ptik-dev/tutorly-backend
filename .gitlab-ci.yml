@@ -93,4 +93,4 @@
           -F "token=$DEPLOY_REPO_TRIGGER_TOKEN" \
           -F "ref=dev" \
           -F "variables[BACKEND_TAG]=$CI_COMMIT_SHORT_SHA" \
-          "https://git.fhict.nl/I553730/tutorly-deployment/$PROJECT_ID/trigger/pipeline"
+          "https://git.fhict.nl/api/v4/projects/67918/trigger/pipeline"
