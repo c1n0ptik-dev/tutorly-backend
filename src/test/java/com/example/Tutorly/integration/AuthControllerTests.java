@@ -92,6 +92,7 @@ public class AuthControllerTests {
                                 .andExpect(jsonPath("$.token").isNotEmpty());
         };
 
+        @SuppressWarnings("null")
         @Test
         public void signUpTutor_invalidRequest_shouldReturnUserAlreadyExistsException() throws Exception {
 
@@ -140,6 +141,7 @@ public class AuthControllerTests {
                                 .andExpect(jsonPath("$.additional").value("User with this email already exists."));
         }
 
+        @SuppressWarnings("null")
         @Test
         public void signIn_validRequest_shouldReturnJwtToken() throws Exception {
                 String plainRequest = """
@@ -160,6 +162,7 @@ public class AuthControllerTests {
                                 .andExpect(jsonPath("$.token").isNotEmpty());
         }
 
+        @SuppressWarnings("null")
         @Test
         public void signIn_invalidRequest_shouldThrowBadCredentialsExeption() throws Exception {
                 String plainRequest = """
