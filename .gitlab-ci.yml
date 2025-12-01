@@ -71,33 +71,22 @@
 
   docker-dev:
     stage: docker
-    image:
-      name: docker:latest
-      pull_policy: always
-    services:
-      - name: docker:dind
-        pull_policy: always
-
-    variables:
-      DOCKER_TLS_CERTDIR: ""
-      DOCKER_AUTH_CONFIG: '{"auths": {"https://index.docker.io/v1/": {"auth": "'"$(echo -n "$DOCKERHUB_USERNAME:$DOCKERHUB_PASSWORD" | base64)"'"}}}'
-
+    image: alpine:latest
+    services: []
     before_script:
+      - apk add --no-cache docker curl
+      - dockerd > /dev/null 2>&1 &
+      - sleep 25
+      - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
       - chmod +x ./gradlew
-      - docker login -u "$DOCKERHUB_USERNAME" -p "$DOCKERHUB_PASSWORD"
 
     script:
-      # Build 2 tags
-      - docker build -t c1n0ptik/tutorly-backend:dev -t c1n0ptik/tutorly-backend:$CI_COMMIT_SHORT_SHA .
-
-      # Push
+      - docker build -t c1n0ptik/tutorly-backend:dev .
       - docker push c1n0ptik/tutorly-backend:dev
-      - docker push c1n0ptik/tutorly-backend:$CI_COMMIT_SHORT_SHA
 
-      # Trigger deployment repository
       - |
-        curl -X POST \
+        curl -s -X POST \
           -F "token=$DEPLOY_REPO_TRIGGER_TOKEN" \
           -F "ref=dev" \
-          -F "variables[BACKEND_TAG]=$CI_COMMIT_SHORT_SHA" \
+          -F "variables[BACKEND_TAG]=dev" \
           "https://git.fhict.nl/api/v4/projects/67918/trigger/pipeline"
