@@ -71,32 +71,27 @@
 
   docker-dev: 
     stage: docker 
-    image: registry.gitlab.com/gitlab-org/gitlab-build-images:docker
+    image: registry.gitlab.com/gitlab-org/gitlab-build-images:docker-24.0.5  # Correct tag
     variables:
       DOCKER_BUILDKIT: "1"
     before_script:
-      # Build Docker daemon inside container
-      - dockerd &
-      - sleep 10
-      - docker info
-      # Login to GitLab Container Registry (no rate limits)
-      - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
       - chmod +x ./gradlew
     script:
-      # Build and push to GitLab Registry
+      # Build Docker image (Docker is already installed in this image)
       - docker build \
-          -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA \
-          -t $CI_REGISTRY_IMAGE:dev \
+          -t c1n0ptik/tutorly-backend:$CI_COMMIT_SHORT_SHA \
+          -t c1n0ptik/tutorly-backend:dev \
           -f Dockerfile .
       
-      - docker push $CI_REGISTRY_IMAGE:dev
-      - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+      # Login and push to Docker Hub
+      - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      - docker push c1n0ptik/tutorly-backend:dev
+      - docker push c1n0ptik/tutorly-backend:$CI_COMMIT_SHORT_SHA
       
-      # Still trigger deployment (deployment will pull from GitLab Registry)
+      # Trigger deployment
       - |
         curl -X POST \
           -F "token=$DEPLOY_REPO_TRIGGER_TOKEN" \
           -F "ref=dev" \
           -F "variables[BACKEND_TAG]=$CI_COMMIT_SHORT_SHA" \
-          -F "variables[REGISTRY]=gitlab" \
           "https://git.fhict.nl/api/v4/projects/67918/trigger/pipeline"
