@@ -10,7 +10,7 @@
     - test
     - stage
     - build-sonar
-    - docker-dev
+    - docker
     
 
   before_script:
