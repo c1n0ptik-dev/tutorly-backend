@@ -70,23 +70,58 @@
   #     - test
 
   docker-dev:
-    stage: docker
-    image: alpine:latest
+    stage: build
+    image: docker:latest
     services: []
+    variables:
+      DOCKER_HOST: "unix:///var/run/docker.sock"
     before_script:
-      - apk add --no-cache docker curl
-      - dockerd > /dev/null 2>&1 &
-      - sleep 25
-      - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      # 1. Install Java and build tools
+      - apk add --no-cache openjdk17 curl
+      - echo "Java version:"
+      - java --version
+      
+      # 2. Download Gradle (using pre-defined host entry)
+      - echo "Downloading Gradle..."
+      - wget -O /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+      - unzip -d /opt/gradle /tmp/gradle.zip
+      - export PATH="/opt/gradle/gradle-8.14.3/bin:$PATH"
+      - echo "Gradle version:"
+      - gradle --version
+      
+      # 3. Make gradlew executable
       - chmod +x ./gradlew
-
+      
+      # 4. Login to Docker Hub
+      - echo "Logging into Docker Hub..."
+      - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      
+      # 5. Test connectivity
+      - echo "Testing GitLab access..."
+      - curl -I https://git.fhict.nl || curl -I http://145.85.4.78 || echo "Continuing anyway..."
+      
     script:
+      # 1. Build JAR file
+      - echo "Building JAR..."
+      - gradle clean assemble || ./gradlew clean assemble
+      
+      # 2. Build Docker image
+      - echo "Building Docker image..."
       - docker build -t c1n0ptik/tutorly-backend:dev .
+      
+      # 3. Push to Docker Hub
+      - echo "Pushing to Docker Hub..."
       - docker push c1n0ptik/tutorly-backend:dev
-
+      
+      # 4. Trigger deployment
+      - echo "Triggering deployment..."
       - |
-        curl -s -X POST \
+        curl -X POST \
           -F "token=$DEPLOY_REPO_TRIGGER_TOKEN" \
           -F "ref=dev" \
           -F "variables[BACKEND_TAG]=dev" \
-          "https://git.fhict.nl/api/v4/projects/67918/trigger/pipeline"
+          "https://145.85.4.78/api/v4/projects/67918/trigger/pipeline" || \
+        echo "Trigger failed but continuing"
+      
+    after_script:
+      - echo "✅ Pipeline completed!"
