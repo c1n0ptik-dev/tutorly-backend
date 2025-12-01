@@ -72,7 +72,6 @@
   #     - ./gradlew sonarqube "-Dsonar.qualitygate.wait=true"
   #   dependencies:
   #     - test
-
   docker-dev:
     stage: docker
     image: alpine:latest
