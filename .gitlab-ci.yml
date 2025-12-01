@@ -77,6 +77,8 @@
     stage: docker
     image: alpine:latest
     services: []
+    dependencies:
+      - build
     before_script:
       - apk add --no-cache docker curl
       - dockerd > /dev/null 2>&1 &
@@ -85,7 +87,8 @@
       - chmod +x ./gradlew
 
     script:
-      - docker build -t c1n0ptik/tutorly-backend:dev .
+      - docker build -t c1n0ptik/tutorly-backend:dev -f Dockerfile .
+      
       - docker push c1n0ptik/tutorly-backend:dev
 
       - |
