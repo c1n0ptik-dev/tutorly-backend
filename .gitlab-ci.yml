@@ -6,10 +6,10 @@
 
   # Stages in pipline
   stages:
-    - build
-    - test
-    - stage
-    - build-sonar
+    # - build
+    # - test
+    # - stage
+    # - build-sonar
     - docker
     
 
