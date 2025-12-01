@@ -16,7 +16,7 @@ COPY src src
 RUN ./gradlew build -x test --no-daemon
 
 # Stage 2: Run
-FROM openjdk:17-jdk-slim
+FROM openjdk:17-slim
 WORKDIR /tutorly-backend
 
 COPY --from=build /tutorly-backend/build/libs/*.jar app.jar
