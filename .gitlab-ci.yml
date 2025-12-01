@@ -10,11 +10,11 @@
     - test
     - stage
     - build-sonar
-    - docker-dev
+    - docker
     
 
-  before_script:
-    - chmod +x ./gradlew
+  # before_script:
+  #   - chmod +x ./gradlew
 
   # Build the app without anytests
   build:
