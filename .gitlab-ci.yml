@@ -72,17 +72,22 @@
   docker-dev: 
     stage: docker 
     image: docker:latest
-    services: 
-      - docker:dind
     variables:
-      DOCKER_TLS_CERTDIR: ""
+      DOCKER_BUILDKIT: "1"
     before_script:
+      # Start Docker daemon INSIDE the container (no dind service needed)
+      - dockerd &
+      - sleep 15
+      - docker info
+      # Login to Docker Hub
       - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
       - chmod +x ./gradlew
-
     script:
       # Build docker image
-      - docker build -t c1n0ptik/tutorly-backend:$CI_COMMIT_SHORT_SHA -t c1n0ptik/tutorly-backend:dev -f Dockerfile .
+      - docker build \
+          -t c1n0ptik/tutorly-backend:$CI_COMMIT_SHORT_SHA \
+          -t c1n0ptik/tutorly-backend:dev \
+          -f Dockerfile .
 
       # Push the image to docker hub
       - docker push c1n0ptik/tutorly-backend:dev
