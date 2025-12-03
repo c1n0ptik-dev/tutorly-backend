@@ -111,7 +111,6 @@ docker-dev:
     # 3. Push to Docker Hub
     - docker push c1n0ptik/tutorly-backend:dev
 
-    # 4. Trigger deployment pipeline
 
 deploy-dev:
   stage: deploy-dev
@@ -127,7 +126,7 @@ deploy-dev:
   script:
     - |
       ssh -o StrictHostKeyChecking=no root@192.168.120.133 << 'EOF'
-        cd /root/tutorly
+        cd /tutorly
         
         docker pull $DOCKER_IMAGE_BACKEND:dev
         
