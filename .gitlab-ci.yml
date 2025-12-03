@@ -74,7 +74,7 @@ sonarqube-check:
     - if: $CI_COMMIT_BRANCH != "dev"
       allow_failure: false 
 
-docker-dev:
+docker:
   stage: docker
   image: docker:latest
   services:
@@ -138,4 +138,7 @@ deploy-dev:
         
         docker-compose -f docker-compose.dev.yml ps
       EOF
+  rules: 
+    - if $CI_COMMIT_BRANCH == dev
+
   when: manual
