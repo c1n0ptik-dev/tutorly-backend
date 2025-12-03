@@ -139,6 +139,5 @@ deploy-dev:
         docker-compose -f docker-compose.dev.yml ps
       EOF
   rules: 
-    - if $CI_PIPELINE_SOURCE == "dev"
-
+    - if: $CI_COMMIT_BRANCH == "dev"
   when: manual
