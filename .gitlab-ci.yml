@@ -129,8 +129,8 @@ deploy-dev:
         
         docker pull c1n0ptik/tutorly-backend:dev
         
-        docker-compose up -d --force-recreate tutorly-backend
+        docker-compose -f docker-compose.dev.yml up -d --force-recreate tutorly-backend
         
-        docker-compose ps
+        docker-compose -f docker-compose.dev.yml ps
       EOF
   when: manual
