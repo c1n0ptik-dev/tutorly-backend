@@ -1,127 +1,140 @@
-  # Disable daemon for CI pipeline to avoid hanging background processes.
-  variables:
-    GRADLE_OPTS: "-Dorg.gradle.daemon=false"
-    GIT_DEPTH: "0"
+# Disable daemon for CI pipeline to avoid hanging background processes.
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  GIT_DEPTH: "0"
 
+# Stages in pipline
+stages:
+  - build
+  # - test
+  # - stage
+  # - build-sonar
+  - docker
+  - deploy-dev
 
-  # Stages in pipline
-  stages:
+before_script:
+  - chmod +x ./gradlew
+
+# Build the app without anytests
+build:
+  stage: build
+  image: eclipse-temurin:17-jdk-jammy
+  script:
+    - ./gradlew assemble
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 hour
+
+# # Run tests and save the report for sonarqube
+# test:
+#   stage: test
+#   image: eclipse-temurin:17-jdk-jammy
+#   variables:
+#     SPRING_PROFILES_ACTIVE: test
+#   script:
+#     - ./gradlew test jacocoTestReport
+#     - echo "The application passed all tests."
+#   artifacts:
+
+#     # Tells GitLab what type of reports these artifacts are, so it can parse them and display results in the GitLab UI
+#     reports:
+#       junit: build/test-results/test/TEST-*.xml
+
+#     # Files should keep and pass along
+#     paths:
+#       - build/reports/jacoco/test/jacocoTestReport.xml
+
+# # Staging: running the app with lightwaight H2 db to verify that launches succesfully.
+# stage:
+#   stage: stage
+#   image: eclipse-temurin:17-jdk-jammy
+#   variables:
+#     SPRING_PROFILES_ACTIVE: staging
+#   script:
+
+#   # Run the app using the staging H2 setup
+#     - ./gradlew bootRun &
+#     - APP_PID=$!
+#     - sleep 30
+#     - echo "The application launched successfully."
+#     - kill $APP_PID
+
+# # Sonarqube check
+# sonarqube-check:
+#   stage: build-sonar
+#   image: eclipse-temurin:17-jdk-jammy
+#   script:
+#     - ./gradlew sonarqube "-Dsonar.qualitygate.wait=true"
+#   dependencies:
+#     - test
+
+docker-dev:
+  stage: docker
+  image: docker:latest
+  services:
+    - docker:dind
+  dependencies:
     - build
-    # - test
-    # - stage
-    # - build-sonar
-    - docker
-    
-
   before_script:
-    - chmod +x ./gradlew
+    - docker info
+    - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
 
-  # Build the app without anytests
-  build:
-    stage: build
-    image: eclipse-temurin:17-jdk-jammy
-    script:
-      - ./gradlew assemble
-    artifacts:
-      paths:
-        - build/libs/*.jar  
-      expire_in: 1 hour
+  script:
+    # 1. Build
+    - docker build -t c1n0ptik/tutorly-backend:dev -f Dockerfile .
 
-  # # Run tests and save the report for sonarqube
-  # test:
-  #   stage: test
-  #   image: eclipse-temurin:17-jdk-jammy
-  #   variables:
-  #     SPRING_PROFILES_ACTIVE: test
-  #   script:
-  #     - ./gradlew test jacocoTestReport 
-  #     - echo "The application passed all tests."
-  #   artifacts:
-    
-  #     # Tells GitLab what type of reports these artifacts are, so it can parse them and display results in the GitLab UI
-  #     reports:
-  #       junit: build/test-results/test/TEST-*.xml
+    # 2. Test for 30 seconds
+    - |
+      docker run -d \
+        --name tutorly-backend-test \
+        -p 8081:8080 \
+        -e SPRING_PROFILES_ACTIVE=dev\
+        -e DB_URL="$DB_URL" \
+        -e DB_USERNAME="$DB_USERNAME" \
+        -e DB_PASSWORD="$DB_PASSWORD" \
+        -e JWT_SECRET="$JWT_SECRET" \
+        -e AWS_ACCESS_KEY="$AWS_ACCESS_KEY" \
+        -e AWS_SECRET_KEY="$AWS_SECRET_KEY" \
+        -e MAIL_HOST="$MAIL_HOST" \
+        -e MAIL_USERNAME="$MAIL_USERNAME" \
+        -e MAIL_PASSWORD="$MAIL_PASSWORD" \
+        c1n0ptik/tutorly-backend:dev
 
-  #     # Files should keep and pass along 
-  #     paths:
-  #       - build/reports/jacoco/test/jacocoTestReport.xml
+      # Wait 30 seconds
+      sleep 30
 
+      # Stop and remove container
+      docker stop tutorly-backend-test
+      docker rm tutorly-backend-test
 
-  # # Staging: running the app with lightwaight H2 db to verify that launches succesfully.
-  # stage:
-  #   stage: stage
-  #   image: eclipse-temurin:17-jdk-jammy
-  #   variables:
-  #     SPRING_PROFILES_ACTIVE: staging
-  #   script:
-    
-  #   # Run the app using the staging H2 setup
-  #     - ./gradlew bootRun &
-  #     - APP_PID=$!
-  #     - sleep 30
-  #     - echo "The application launched successfully."
-  #     - kill $APP_PID
+    # 3. Push to Docker Hub
+    - docker push c1n0ptik/tutorly-backend:dev
 
+    # 4. Trigger deployment pipeline
 
-  # # Sonarqube check
-  # sonarqube-check:
-  #   stage: build-sonar
-  #   image: eclipse-temurin:17-jdk-jammy
-  #   script:
-  #     - ./gradlew sonarqube "-Dsonar.qualitygate.wait=true"
-  #   dependencies:
-  #     - test
-  
-  docker-dev:
-    stage: docker
-    image: docker:latest  
-    services:
-      - docker:dind  
-    dependencies:
-      - build
-    before_script:
-      - docker info
-      - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
-
-    script:
-
-      # 1. Build
-      - docker build -t c1n0ptik/tutorly-backend:dev -f Dockerfile .
-
-      # 2. Test for 30 seconds
-      - |   
-        docker run -d \
-          --name tutorly-backend-test \
-          -p 8081:8080 \
-          -e SPRING_PROFILES_ACTIVE=dev\
-          -e DB_URL="$DB_URL" \
-          -e DB_USERNAME="$DB_USERNAME" \
-          -e DB_PASSWORD="$DB_PASSWORD" \
-          -e JWT_SECRET="$JWT_SECRET" \
-          -e AWS_ACCESS_KEY="$AWS_ACCESS_KEY" \
-          -e AWS_SECRET_KEY="$AWS_SECRET_KEY" \
-          -e MAIL_HOST="$MAIL_HOST" \
-          -e MAIL_USERNAME="$MAIL_USERNAME" \
-          -e MAIL_PASSWORD="$MAIL_PASSWORD" \
-          c1n0ptik/tutorly-backend:dev
+deploy-dev:
+  stage: deploy-dev
+  image: docker:latest
+  variables:
+    ENVIRONMENT: "dev"
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+  script:
+    - |
+      ssh -o StrictHostKeyChecking=no root@192.168.120.133 << 'EOF'
+        cd /root/tutorly
         
-        # Wait 30 seconds
-        sleep 30
+        docker pull $DOCKER_IMAGE_BACKEND:dev
         
-        # Stop and remove container
-        docker stop tutorly-backend-test
-        docker rm tutorly-backend-test
-      
-      # 3. Push to Docker Hub
-      - docker push c1n0ptik/tutorly-backend:dev
-      
-      # 4. Trigger deployment pipeline
-      - |
-        apk add --no-cache curl
-        curl -s -X POST \
-          -F "token=$DEPLOY_REPO_TRIGGER_TOKEN" \
-          -F "ref=dev" \
-          -F "variables[BACKEND_TAG]=dev" \
-          "https://git.fhict.nl/api/v4/projects/67918/trigger/pipeline"
-    only:
-      - dev 
+        docker-compose restart -d --force-recreate tutorly-backend
+        
+        docker-compose ps
+        
+        docker-compose logs --tail=10 tutorly-backend
+      EOF
+  when: manual
