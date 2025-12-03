@@ -111,7 +111,6 @@ docker-dev:
     # 3. Push to Docker Hub
     - docker push c1n0ptik/tutorly-backend:dev
 
-
 deploy-dev:
   stage: deploy-dev
   image: docker:latest
@@ -126,14 +125,12 @@ deploy-dev:
   script:
     - |
       ssh -o StrictHostKeyChecking=no root@192.168.120.133 << 'EOF'
-        cd /tutorly
+        cd /root/tutorly
         
-        docker pull $DOCKER_IMAGE_BACKEND:dev
+        docker pull c1n0ptik/tutorly-backend:dev
         
-        docker-compose restart -d --force-recreate tutorly-backend
+        docker-compose up -d --force-recreate tutorly-backend
         
         docker-compose ps
-        
-        docker-compose logs --tail=10 tutorly-backend
       EOF
   when: manual
