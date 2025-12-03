@@ -11,6 +11,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.domain.Tutor;
@@ -24,6 +25,7 @@ import com.example.Tutorly.service.file.TutorFileService;
 import com.example.Tutorly.service.mapper.TutorMapper;
 import com.example.Tutorly.service.notifications.TutorNotificationService;
 
+@ActiveProfiles("test")
 @ExtendWith(MockitoExtension.class)
 public class TutorSignUpTests {
 

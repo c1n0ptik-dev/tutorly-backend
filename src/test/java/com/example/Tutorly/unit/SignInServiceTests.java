@@ -14,6 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.test.context.ActiveProfiles;
 
 import com.example.Tutorly.domain.User;
 import com.example.Tutorly.dto.request.SignInAuthRequest;
@@ -22,6 +23,7 @@ import com.example.Tutorly.service.JwtService;
 import com.example.Tutorly.service.auth.SignInService;
 import com.example.Tutorly.service.core.UserService;
 
+@ActiveProfiles("test")
 @ExtendWith(MockitoExtension.class)
 public class SignInServiceTests {
     @Mock

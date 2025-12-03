@@ -12,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.domain.Tutor;
@@ -19,6 +20,7 @@ import com.example.Tutorly.exception.InvalidFileException;
 import com.example.Tutorly.service.file.FileStorageService;
 import com.example.Tutorly.service.file.TutorFileService;
 
+@ActiveProfiles("test")
 @ExtendWith(MockitoExtension.class)
 public class TutorFileServiceTests {
     @Mock

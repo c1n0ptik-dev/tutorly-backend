@@ -14,6 +14,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.context.ActiveProfiles;
 
 import com.example.Tutorly.domain.TimeRange;
 import com.example.Tutorly.domain.Tutor;
@@ -25,6 +26,7 @@ import com.example.Tutorly.service.core.UserService;
 import com.example.Tutorly.domain.Class;
 import com.example.Tutorly.domain.Student;
 
+@ActiveProfiles("test")
 @ExtendWith(MockitoExtension.class)
 public class BookClassTests {
         @Mock

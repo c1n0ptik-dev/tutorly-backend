@@ -12,6 +12,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.test.context.ActiveProfiles;
 
 import com.example.Tutorly.domain.User;
 import com.example.Tutorly.exception.UserAlreadyExistsException;
@@ -19,6 +20,7 @@ import com.example.Tutorly.exception.UserNotFoundException;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
 import com.example.Tutorly.service.core.UserService;
 
+@ActiveProfiles("test")
 @ExtendWith(MockitoExtension.class)
 public class UserServiceTests {
     @Mock
