@@ -6,12 +6,14 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.Tutorly.dto.request.SignInAuthRequest;
 import com.example.Tutorly.dto.request.SignUpAuthRequest;
 import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
-import com.example.Tutorly.dto.response.JwtAuthResponse;
+import com.example.Tutorly.dto.response.TokensDTO;
 
 public interface IAuthService {
-    public JwtAuthResponse signIn(SignInAuthRequest request);
+    TokensDTO signIn(SignInAuthRequest request);
 
-    JwtAuthResponse tutorSignUp(TutorSignUpAuthRequest request, MultipartFile file);
+    TokensDTO tutorSignUp(TutorSignUpAuthRequest request, MultipartFile file);
 
-    JwtAuthResponse studentSignUp(SignUpAuthRequest request);
+    TokensDTO studentSignUp(SignUpAuthRequest request);
+
+    TokensDTO refresh(String token);
 }

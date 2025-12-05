@@ -1,12 +1,14 @@
 package com.example.Tutorly.service;
 
 import java.security.Key;
+import java.time.Duration;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseCookie;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -21,16 +23,22 @@ import lombok.Setter;
 @Service
 @Getter
 @Setter
-public class JwtService {
+public class JwtRefreshService {
 
-    @Value("${token.secret.key}")
+    @Value("${refresh.token.secret.key}")
     private String JwtSecretKey;
 
-    @Value("${token.expiration}")
+    @Value("${refresh.token.expiration}")
     private long expiration;
 
     public String extractUserName(String token) {
         return extractClaim(token, Claims::getSubject);
+    }
+
+    public ResponseCookie generateCookie(UserDetails userDetails) {
+        String token = generateToken(userDetails);
+        return ResponseCookie.from("refresh_token", token).httpOnly(true).maxAge(Duration.ofDays(7))
+                .path("/auth/refresh").build();
     }
 
     public String generateToken(UserDetails userDetails) {

@@ -7,7 +7,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.example.Tutorly.service.JwtService;
+import com.example.Tutorly.service.JwtRefreshService;
 import com.example.Tutorly.service.core.UserDetailsServiceImpl;
 
 import java.io.IOException;
@@ -24,7 +24,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private final JwtService jwtService;
+    private final JwtRefreshService jwtService;
     private final UserDetailsServiceImpl userDetailsServiceImpl;
 
     @Override

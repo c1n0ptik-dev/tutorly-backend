@@ -18,8 +18,8 @@ import org.springframework.test.context.ActiveProfiles;
 
 import com.example.Tutorly.domain.User;
 import com.example.Tutorly.dto.request.SignInAuthRequest;
-import com.example.Tutorly.dto.response.JwtAuthResponse;
-import com.example.Tutorly.service.JwtService;
+import com.example.Tutorly.dto.response.TokensDTO;
+import com.example.Tutorly.service.JwtAccessService;
 import com.example.Tutorly.service.auth.SignInService;
 import com.example.Tutorly.service.core.UserService;
 
@@ -33,7 +33,7 @@ public class SignInServiceTests {
     private UserService userService;
 
     @Mock
-    private JwtService jwtService;
+    private JwtAccessService jwtService;
 
     @InjectMocks
     private SignInService signInService;
@@ -49,10 +49,10 @@ public class SignInServiceTests {
         when(userService.loadUserByUsername("darii.t@gmail.com")).thenReturn(mockUser);
         when(jwtService.generateToken(mockUser)).thenReturn("jwtToken");
 
-        JwtAuthResponse auth = signInService.signIn(request);
+        TokensDTO auth = signInService.signIn(request);
 
         assertNotNull(auth);
-        assertEquals("jwtToken", auth.getToken());
+        assertEquals("jwtToken", auth.getAccessToken());
 
     }
 }

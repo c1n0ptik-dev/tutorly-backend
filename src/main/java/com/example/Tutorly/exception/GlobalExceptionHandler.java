@@ -83,4 +83,9 @@ public class GlobalExceptionHandler {
                 "Class is not availiable anymore.");
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
+
+    // @ExceptionHandler(InvalidAccessToken.class)
+    // public ResponseEntity<ExceptionResponse> handleInvalidAccessToken() {
+    //     ExceptionResponse error 
+    // }
 }

@@ -16,8 +16,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.domain.Tutor;
 import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
-import com.example.Tutorly.dto.response.JwtAuthResponse;
-import com.example.Tutorly.service.JwtService;
+import com.example.Tutorly.dto.response.TokensDTO;
+import com.example.Tutorly.service.JwtAccessService;
 import com.example.Tutorly.service.auth.TutorSignUpService;
 import com.example.Tutorly.service.core.TutorService;
 import com.example.Tutorly.service.core.UserService;
@@ -45,7 +45,7 @@ public class TutorSignUpTests {
         private TutorService tutorService;
 
         @Mock
-        private JwtService jwtService;
+        private JwtAccessService jwtService;
 
         @Mock
         private TutorNotificationService tutorNotificationService;
@@ -73,12 +73,12 @@ public class TutorSignUpTests {
                 when(passwordEncoder.encode(request.getPassword())).thenReturn("hashedPassword");
                 doNothing().when(tutorFileService).saveTutorFile(tutor, file);
                 doNothing().when(tutorService).save(tutor);
-                
+
                 when(jwtService.generateToken(tutor)).thenReturn("jwtToken");
 
-                JwtAuthResponse response = tutorSignUpService.signUpTutor(request, file);
+                TokensDTO response = tutorSignUpService.signUpTutor(request, file);
 
                 assertNotNull(response);
-                assertEquals("jwtToken", response.getToken());
+                assertEquals("jwtToken", response.getAccessToken());
         }
 }

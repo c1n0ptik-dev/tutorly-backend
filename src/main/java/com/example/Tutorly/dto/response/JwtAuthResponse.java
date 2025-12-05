@@ -1,11 +1,11 @@
 package com.example.Tutorly.dto.response;
 
-import lombok.*;
 
-@Getter
-@Setter
+import lombok.Builder;
+import lombok.Data;
+
+@Data
 @Builder
-@AllArgsConstructor
 public class JwtAuthResponse {
-    private String token; 
+    private String accessToken;
 }
