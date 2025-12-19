@@ -14,50 +14,67 @@ import org.springframework.stereotype.Service;
 import com.example.Tutorly.domain.RecurringAvailability;
 import com.example.Tutorly.domain.TimeRange;
 import com.example.Tutorly.domain.Tutor;
+import com.example.Tutorly.dto.ClassDTO;
 import com.example.Tutorly.dto.request.GenerateClassesDTO;
 import com.example.Tutorly.enums.ClassStatus;
 import com.example.Tutorly.service.core.ClassService;
+import com.example.Tutorly.service.core.LessonService;
+import com.example.Tutorly.service.mapper.ClassMapper;
 import com.example.Tutorly.domain.Class;
+import com.example.Tutorly.domain.Lesson;
+
 import lombok.AllArgsConstructor;
 
 @Service
 @AllArgsConstructor
 public class ClassesGeneratorService {
-    private ClassService classService;
+    private final ClassService classService;
+    private final ClassMapper classMapper;
+    private final LessonService lessonService;
 
-    public List<Class> generateClasses(GenerateClassesDTO dto) {
-        List<Class> response = new ArrayList<>();
+    public List<ClassDTO> generateClasses(GenerateClassesDTO dto) {
+        List<Class> generated = new ArrayList<>();
+
+        Tutor tutor = dto.getTutor();
+        List<Lesson> lessons = lessonService.getLessonsPerTutor(tutor.getId());
 
         List<RecurringAvailability> template = dto.getTemplate();
         Set<LocalDate> exceptionDates = new HashSet<>(dto.getExceptions());
-        Tutor tutor = dto.getTutor();
 
         LocalDate now = LocalDate.now();
-        LocalDate end = now.plusWeeks(4);
+        LocalDate end = now.plusWeeks(2);
 
-        while (!now.isAfter(end)) {
-            if (exceptionDates.contains(now)) {
-                now = now.plusDays(1);
-                continue;
+        for (Lesson lesson : lessons) {
+
+            LocalDate current = now;
+
+            while (!current.isAfter(end)) {
+                if (exceptionDates.contains(current)) {
+                    current = current.plusDays(1);
+                    continue;
+                }
+
+                generateTimeSlots(template, tutor, current, generated, lesson);
+                current = current.plusDays(1);
             }
-
-            generateTimeSlots(template, tutor, now, response);
-            now = now.plusDays(1);
         }
-        return response;
+
+        List<Class> saved = classService.saveListClasses(generated);
+
+        return saved.stream().map(classMapper::toDTO).toList();
+
     }
 
-    private List<Class> generateTimeSlots(List<RecurringAvailability> template, Tutor tutor, LocalDate now,
-            List<Class> response) {
+    private void generateTimeSlots(List<RecurringAvailability> template, Tutor tutor, LocalDate now,
+            List<Class> response, Lesson lesson) {
         DayOfWeek today = now.getDayOfWeek();
 
         RecurringAvailability availability = template.stream().filter(pick -> pick.getDay() == today)
                 .findFirst()
                 .orElse(null);
 
-        if (availability == null) {
-            return response;
-        }
+        if (availability == null)
+            return;
 
         for (TimeRange time : availability.getTimes()) {
             LocalTime startTime = time.getStart().toLocalTime();
@@ -65,23 +82,25 @@ public class ClassesGeneratorService {
 
             LocalDateTime rangeStart = now.atTime(startTime);
             LocalDateTime rangeEnd = now.atTime(endTime);
-            ;
+
             LocalDateTime start = rangeStart;
-            while (!start.plusHours(tutor.getClassLength()).isAfter(rangeEnd)) {
-                LocalDateTime finish = start.plusHours(tutor.getClassLength());
 
-                TimeRange timeRange = TimeRange.builder().start(start).end(finish).build();
+            Long durationMinutes = lesson.getDuration().toMinutes();
 
-                Class generatedClass = Class.builder().tutor(tutor).date(now).time(timeRange)
+            while (!start.plusMinutes(durationMinutes).isAfter(rangeEnd)) {
+                LocalDateTime finish = start.plusMinutes(durationMinutes);
+
+                Class generatedClass = Class.builder().tutor(tutor).date(start.toLocalDate()).startTime(start)
+                        .endTime(finish)
+                        .price(lesson.getPrice())
+                        .lessonType(lesson.getLessonType())
                         .status(ClassStatus.AVAILIABLE)
                         .build();
 
                 response.add(generatedClass);
-                classService.save(generatedClass);
-                start = start.plusHours(tutor.getClassLength());
+
+                start = start.plusMinutes(durationMinutes);
             }
         }
-
-        return response;
     }
 }

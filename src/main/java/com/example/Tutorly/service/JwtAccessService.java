@@ -18,15 +18,16 @@ import io.jsonwebtoken.security.Keys;
 import lombok.Getter;
 import lombok.Setter;
 
-@Service
+
 @Getter
 @Setter
+@Service
 public class JwtAccessService {
 
-    @Value("${token.secret.key}")
+    @Value("${access.token.secret.key}")
     private String JwtSecretKey;
 
-    @Value("${token.expiration}")
+    @Value("${access.token.expiration}")
     private long expiration;
 
     public String extractUserName(String token) {

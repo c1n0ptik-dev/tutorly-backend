@@ -1,5 +1,9 @@
 package com.example.Tutorly.service.core;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.example.Tutorly.repository.interfaces.IClassRepository;
@@ -11,17 +15,26 @@ import com.example.Tutorly.domain.Class;
 @Service
 @AllArgsConstructor
 public class ClassService {
-    private IClassRepository classRepository;
+    private final IClassRepository classRepository;
 
-    public void save(Class saveClass) {
-        classRepository.save(saveClass);
+    public Class save(Class saveClass) {
+        return classRepository.save(saveClass);
     };
 
     public Class getById(Long id) {
         return classRepository.getById(id);
     };
 
-    public Class book(Class classToSave) {
-        return classRepository.save(classToSave);
+    public List<Class> saveListClasses(List<Class> classes) {
+        return classRepository.saveAll(classes);
+    }
+
+    public List<Class> getOverlappingClasses(LocalDate date, LocalDateTime startTime, LocalDateTime endTime,
+            Long tutorId) {
+        return classRepository.getOverlappingClasses(date, startTime, endTime, tutorId);
+    }
+
+    public List<Class> getAvailiableClassesPerLesson(Long lessonId) {
+        return classRepository.findByLessonIdAndDateBetween(lessonId);
     }
 }

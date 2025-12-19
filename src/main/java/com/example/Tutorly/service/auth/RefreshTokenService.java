@@ -2,7 +2,8 @@ package com.example.Tutorly.service.auth;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-import com.example.Tutorly.dto.response.TokensDTO;
+
+import com.example.Tutorly.dto.AccessTokenDTO;
 import com.example.Tutorly.exception.InvalidAccessToken;
 import com.example.Tutorly.exception.UserNotFoundException;
 import com.example.Tutorly.service.JwtAccessService;
@@ -19,7 +20,7 @@ public class RefreshTokenService {
     private final JwtRefreshService jwtRefreshService;
     private final UserDetailsServiceImpl userDetailsServiceImpl;
 
-    public TokensDTO refresh(String token) {
+    public AccessTokenDTO refresh(String token) {
         if (token == null) {
             throw new InvalidAccessToken("Token is empty");
         }
@@ -36,7 +37,7 @@ public class RefreshTokenService {
 
         if (valid) {
             String accessToken = jwtAccessService.generateToken(user);
-            return TokensDTO.builder().accessToken(accessToken).build();
+            return AccessTokenDTO.builder().token(accessToken).build();
         } else {
             throw new InvalidAccessToken("Token is not valid anymore.");
         }

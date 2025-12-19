@@ -37,6 +37,11 @@ public class JwtRefreshService {
 
     public ResponseCookie generateCookie(UserDetails userDetails) {
         String token = generateToken(userDetails);
+
+        if (token == null){
+            throw new IllegalArgumentException();
+        }
+
         return ResponseCookie.from("refresh_token", token).httpOnly(true).maxAge(Duration.ofDays(7))
                 .path("/auth/refresh").build();
     }

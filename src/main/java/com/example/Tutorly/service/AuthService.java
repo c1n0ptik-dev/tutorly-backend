@@ -3,6 +3,7 @@ package com.example.Tutorly.service;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.example.Tutorly.dto.AccessTokenDTO;
 import com.example.Tutorly.dto.request.SignInAuthRequest;
 import com.example.Tutorly.dto.request.SignUpAuthRequest;
 import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
@@ -37,7 +38,7 @@ public class AuthService implements IAuthService {
         return tutorSignUpService.signUpTutor(request, file);
     }
 
-    public TokensDTO refresh(String token) {
+    public AccessTokenDTO refresh(String token) {
         return refreshTokenService.refresh(token);
     }
 
