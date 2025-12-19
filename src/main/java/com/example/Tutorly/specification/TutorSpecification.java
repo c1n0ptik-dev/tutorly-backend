@@ -28,9 +28,9 @@ public class TutorSpecification {
                 predicates.add(cb.equal(root.get("location"), filter.getCountry()));
             }
 
-            if (filter.getSpecialties() != null && !filter.getSpecialties().isEmpty()) {
+            if (filter.getSpecializations() != null && !filter.getSpecializations().isEmpty()) {
                 var join = root.join("specializations", JoinType.LEFT);
-                predicates.add(join.get("specialization").in(filter.getSpecialties()));
+                predicates.add(join.get("specialization").in(filter.getSpecializations()));
             }
 
             if (filter.getAlsoSpeaks() != null && !filter.getAlsoSpeaks().isEmpty()) {
