@@ -7,6 +7,6 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class ExceptionResponse {
     public LocalDateTime date;
-    public String details;
+    public String error;
     public String additional;
 }

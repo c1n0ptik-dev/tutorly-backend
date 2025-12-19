@@ -42,6 +42,8 @@ public class Tutor extends User {
 
     private List<Language> languages;
 
+    private List<Lesson> lessons;
+
     public Tutor(Long id, String fullName, String email, String password, String photoUrl, LocalDateTime lastLogin,
             LocalDateTime createdAt, String description, String level, String location, String timeZone,
             Integer classLength, Double hourRate, Double rating, Integer reviewCount, Integer studentCount,

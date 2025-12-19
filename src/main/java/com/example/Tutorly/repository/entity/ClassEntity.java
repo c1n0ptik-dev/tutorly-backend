@@ -1,6 +1,8 @@
 package com.example.Tutorly.repository.entity;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 import com.example.Tutorly.enums.ClassStatus;
 
 import jakarta.persistence.Column;
@@ -37,12 +39,23 @@ public class ClassEntity {
     @JoinColumn(name = "student_id")
     private StudentEntity student;
 
+    @Column(name = "price")
+    private Double price;
+
+    @Column(name = "lesson_id")
+    private Long lessonId;
+
+    @Column(name = "lesson_type")
+    private String lessonType;
+
     @Column(name = "date")
     private LocalDate date;
 
-    @ManyToOne
-    @JoinColumn(name = "time_range_id")
-    private TimeRangeEntity time;
+    @Column(name = "start_time")
+    private LocalDateTime startTime;
+
+    @Column(name = "end_time")
+    private LocalDateTime endTime;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status")

@@ -56,13 +56,14 @@ public class TutorEntity extends UserEntity {
     @Column(name = "tutor_status")
     private TutorStatus accountStatus;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    @JoinColumn(name = "specialization_id")
+    @OneToMany(mappedBy = "tutor", fetch = FetchType.LAZY)
     private List<SpecializationEntity> specializations;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    @JoinColumn(name = "language_id")
+    @OneToMany(mappedBy = "tutor", fetch = FetchType.LAZY)
     private List<LanguageEntity> languages;
+
+    @OneToMany(mappedBy = "tutor", fetch = FetchType.LAZY)
+    private List<LessonEntity> lessons;
 
     public TutorEntity(Long id, String fullName, String email, String password, String photoUrl,
             LocalDateTime lastLogin, LocalDateTime createdAt, String description, String level, String location,

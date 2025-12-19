@@ -17,7 +17,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ExceptionResponse> handleEmailSendingException(EmailSendingException ex) {
         ExceptionResponse error = new ExceptionResponse(
                 LocalDateTime.now(),
-                ex.getMessage(),
+                "EmailSendingException",
                 "Failed to send email.");
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ExceptionResponse> handleImageStorageException(ImageStorageException ex) {
         ExceptionResponse error = new ExceptionResponse(
                 LocalDateTime.now(),
-                ex.getMessage(),
+                "ImageStorageException",
                 "Failed to store image.");
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ExceptionResponse> handleInvalidFileException(InvalidFileException ex) {
         ExceptionResponse error = new ExceptionResponse(
                 LocalDateTime.now(),
-                ex.getMessage(),
+                "InvalidFileException",
                 "Invalid file uploaded.");
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
@@ -44,7 +44,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ExceptionResponse> handleUserAlreadyExists(UserAlreadyExistsException ex) {
         ExceptionResponse error = new ExceptionResponse(
                 LocalDateTime.now(),
-                ex.getMessage(),
+                "UserAlreadyExistsException",
                 "User with this email already exists.");
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
@@ -53,25 +53,23 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ExceptionResponse> handleUserNotFound(UserNotFoundException ex) {
         ExceptionResponse error = new ExceptionResponse(
                 LocalDateTime.now(),
-                ex.getMessage(),
+                "UserNotFoundException",
                 "User not found.");
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ExceptionResponse> handleAllExceptions(Exception ex) {
-        ExceptionResponse error = new ExceptionResponse(
-                LocalDateTime.now(),
-                ex.getMessage(),
-                "An unexpected error occurred.");
-        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
-
+    @ExceptionHandler(InvalidTokenException.class)
+    public ResponseEntity<ExceptionResponse> handleInvalidToken(InvalidTokenException ex){
+        ExceptionResponse error = new ExceptionResponse(LocalDateTime.now(),
+                "InvalidTokenException",
+                "Invalid email or password");
+        return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ExceptionResponse> handleBadCredentials(BadCredentialsException ex) {
         ExceptionResponse error = new ExceptionResponse(LocalDateTime.now(),
-                ex.getMessage(),
+                "BadCredentialsException",
                 "Invalid email or password");
         return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
     }
@@ -79,11 +77,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ClassBookingException.class)
     public ResponseEntity<ExceptionResponse> handleClassNotFound(ClassBookingException ex) {
         ExceptionResponse error = new ExceptionResponse(LocalDateTime.now(),
-                ex.getMessage(),
+                "ClassBookingException",
                 "Class is not availiable anymore.");
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ExceptionResponse> handleAllExceptions(Exception ex) {
+        ExceptionResponse error = new ExceptionResponse(
+                LocalDateTime.now(),
+                "exception",
+                ex.getMessage());
+        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
+
+    }
     // @ExceptionHandler(InvalidAccessToken.class)
     // public ResponseEntity<ExceptionResponse> handleInvalidAccessToken() {
     //     ExceptionResponse error 

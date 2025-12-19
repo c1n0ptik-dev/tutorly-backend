@@ -1,6 +1,7 @@
 package com.example.Tutorly.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import com.example.Tutorly.enums.ClassStatus;
 
@@ -11,11 +12,19 @@ import lombok.Data;
 @Builder
 public class Class {
     private Long id;
-    private Tutor tutor;
     private Student student;
-    private LocalDate date;
-    private TimeRange time;
+    private Tutor tutor;
+
+    private Double price;
     private ClassStatus status;
+
+    private Long lessonId;
+    private String lessonType;
+
+    private LocalDate date;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+    
     private String notes;
     private String meetingLink;
 }

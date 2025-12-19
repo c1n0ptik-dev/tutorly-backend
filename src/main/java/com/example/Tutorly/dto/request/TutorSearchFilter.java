@@ -13,7 +13,7 @@ public class TutorSearchFilter {
     private String country;
     private LocalDateTime date;
     private List<String> alsoSpeaks;
-    private List<String> specialties;
+    private List<String> specializations;
     private String sortBy;
     private String search;
     private Boolean verified;

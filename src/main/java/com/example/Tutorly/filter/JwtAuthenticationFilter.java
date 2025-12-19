@@ -7,7 +7,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.example.Tutorly.service.JwtRefreshService;
+import com.example.Tutorly.exception.InvalidTokenException;
+import com.example.Tutorly.service.JwtAccessService;
 import com.example.Tutorly.service.core.UserDetailsServiceImpl;
 
 import java.io.IOException;
@@ -24,7 +25,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private final JwtRefreshService jwtService;
+    private final JwtAccessService jwtService;
     private final UserDetailsServiceImpl userDetailsServiceImpl;
 
     @Override
@@ -52,8 +53,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authToken);
 
             } else {
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                return;
+                throw new InvalidTokenException("Invalid access token.");
             }
 
         }
