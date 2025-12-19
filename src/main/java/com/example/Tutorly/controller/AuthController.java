@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.example.Tutorly.dto.AccessTokenDTO;
 import com.example.Tutorly.dto.request.SignInAuthRequest;
 import com.example.Tutorly.dto.request.SignUpAuthRequest;
 import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
@@ -31,23 +32,24 @@ public class AuthController {
     }
 
     @PostMapping("/signin")
-    public ResponseEntity<String> signIn(@RequestBody SignInAuthRequest request,
+    public ResponseEntity<AccessTokenDTO> signIn(@RequestBody SignInAuthRequest request,
             HttpServletResponse servletResponse) {
         TokensDTO tokens = authService.signIn(request);
 
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, tokens.getRefreshToken().toString())
-                .body(tokens.getAccessToken());
+                .body(AccessTokenDTO.builder().token(tokens.getAccessToken()).build());
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<TokensDTO> signUp(@RequestBody SignUpAuthRequest request) {
-        TokensDTO response = authService.studentSignUp(request);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<AccessTokenDTO> signUp(@RequestBody SignUpAuthRequest request) {
+        TokensDTO tokens = authService.studentSignUp(request);
+        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, tokens.getAccessToken().toString())
+                .body(AccessTokenDTO.builder().token(tokens.getAccessToken()).build());
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<TokensDTO> refresh(@CookieValue(value = "token", required = true) String token) {
-        TokensDTO response = authService.refresh(token);
+    public ResponseEntity<AccessTokenDTO> refresh(@CookieValue(value = "refresh_token", required = true) String token) {
+        AccessTokenDTO response = authService.refresh(token);
         return ResponseEntity.ok(response);
     }
 }

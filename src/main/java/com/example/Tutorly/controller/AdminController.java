@@ -5,7 +5,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -37,8 +36,8 @@ public class AdminController {
         return ResponseEntity.ok(adminManagmentService.getAdminDashboardData());
     }
 
-    @PatchMapping("/update/{id}")
-    public ResponseEntity<TutorDTO> updateTutorStatus(@PathVariable Long id, @RequestBody TutorStatusUpdateRequest request){
+    @PatchMapping("/update")
+    public ResponseEntity<TutorDTO> updateTutorStatus(@RequestBody TutorStatusUpdateRequest request){
         return ResponseEntity.ok(adminManagmentService.updateTutorStatus(request.getId(), request.getStatus()));
     }
 }
