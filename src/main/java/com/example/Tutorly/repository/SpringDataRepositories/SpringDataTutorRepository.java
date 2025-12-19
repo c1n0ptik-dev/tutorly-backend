@@ -22,4 +22,5 @@ public interface SpringDataTutorRepository
             """, nativeQuery = true)
     Map<String, Integer> getAdminDashboardData();
 
+    TutorEntity findByEmail(String email);
 }

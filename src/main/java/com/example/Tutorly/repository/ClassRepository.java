@@ -1,5 +1,9 @@
 package com.example.Tutorly.repository;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.springframework.stereotype.Repository;
 
 import com.example.Tutorly.domain.Class;
@@ -20,14 +24,50 @@ public class ClassRepository implements IClassRepository {
     @Override
     public Class save(Class generatedClass) {
         ClassEntity entity = classEntityMapper.toEntity(generatedClass);
+        if (entity == null) {
+            throw new IllegalArgumentException();
+        }
         return classEntityMapper.toDomain(springDataClassRepository.save(entity));
     }
 
     @Override
     public Class getById(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException();
+        }
+
         Class domain = classEntityMapper.toDomain(
                 springDataClassRepository.findById(id)
                         .orElseThrow(() -> new EntityNotFoundException("Class not found with id: " + id)));
         return domain;
+    }
+
+    @Override
+    public List<Class> saveAll(List<Class> classes) {
+        List<ClassEntity> entities = classes.stream()
+                .map(classEntityMapper::toEntity)
+                .toList();
+
+        List<ClassEntity> saved = springDataClassRepository.saveAll(entities);
+
+        return saved.stream()
+                .map(classEntityMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Class> getOverlappingClasses(LocalDate date, LocalDateTime starTime, LocalDateTime enDateTime,
+            Long tutorId) {
+        return springDataClassRepository.findOverlappingClasses(date, tutorId, starTime, enDateTime).stream()
+                .map(classEntityMapper::toDomain).toList();
+    }
+
+    @Override
+    public List<Class> findByLessonIdAndDateBetween(Long lessonId) {
+        LocalDate now = LocalDate.now();
+        LocalDate oneWeek = now.plusWeeks(1);
+        List<ClassEntity> classEntities = springDataClassRepository.findByLessonIdAndDateBetween(lessonId, now,
+                oneWeek);
+        return classEntities.stream().map(classEntityMapper::toDomain).toList();
     }
 }

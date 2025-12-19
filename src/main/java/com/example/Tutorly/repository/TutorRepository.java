@@ -1,5 +1,6 @@
 package com.example.Tutorly.repository;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -8,11 +9,17 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Repository;
 
+import com.example.Tutorly.domain.Language;
+import com.example.Tutorly.domain.Specialization;
 import com.example.Tutorly.domain.Tutor;
 import com.example.Tutorly.dto.request.AdminFilter;
 import com.example.Tutorly.dto.request.TutorSearchFilter;
 import com.example.Tutorly.repository.SpringDataRepositories.SpringDataTutorRepository;
+import com.example.Tutorly.repository.entity.LanguageEntity;
+import com.example.Tutorly.repository.entity.SpecializationEntity;
 import com.example.Tutorly.repository.entity.TutorEntity;
+import com.example.Tutorly.repository.entityMapper.LanguageEntityMapper;
+import com.example.Tutorly.repository.entityMapper.SpecializationEntityMapper;
 import com.example.Tutorly.repository.entityMapper.TutorEntityMapper;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 import com.example.Tutorly.specification.AdminSpecification;
@@ -26,6 +33,8 @@ public class TutorRepository implements ITutorRepository {
 
     private final SpringDataTutorRepository springDataTutorRepository;
     private final TutorEntityMapper tutorEntityMapper;
+    private final SpecializationEntityMapper specializationMapper;
+    private final LanguageEntityMapper languageEntityMapper;
 
     @SuppressWarnings("null")
     @Override
@@ -72,6 +81,29 @@ public class TutorRepository implements ITutorRepository {
     @Override
     public Map<String, Integer> getAdminDashboardAnalytics() {
         return springDataTutorRepository.getAdminDashboardData();
+    }
+
+    @Override
+    public Tutor findByUsername(String email) {
+        TutorEntity entity = springDataTutorRepository.findByEmail(email);
+        return tutorEntityMapper.tutorEntityToTutor(entity);
+    }
+
+    @Override
+    public List<Specialization> getSpecializationPerTutor(Long tutorId) {
+        TutorEntity entity = springDataTutorRepository.findById(tutorId)
+                .orElseThrow(() -> new IllegalArgumentException());
+        List<SpecializationEntity> specializationEntities = entity.getSpecializations();
+        return specializationEntities.stream().map(specializationMapper::toModel).toList();
+    }
+
+    @Override
+    public List<Language> getLanguagesPerTutor(Long tutorId) {
+        TutorEntity entity = springDataTutorRepository.findById(tutorId)
+                .orElseThrow(() -> new IllegalArgumentException());
+
+        List<LanguageEntity> languages = entity.getLanguages();
+        return languages.stream().map(languageEntityMapper::toModel).toList();
     }
 
 }

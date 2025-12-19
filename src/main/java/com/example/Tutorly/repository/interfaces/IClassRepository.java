@@ -1,5 +1,9 @@
 package com.example.Tutorly.repository.interfaces;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
 import com.example.Tutorly.domain.Class;
 
 public interface IClassRepository {
@@ -7,5 +11,11 @@ public interface IClassRepository {
     Class save(Class generatedClass);
 
     Class getById(Long id);
+
+    List<Class> saveAll(List<Class> classes);
+
+    List<Class> getOverlappingClasses(LocalDate date, LocalDateTime starTime, LocalDateTime enDateTime, Long tutorId);
+
+    List<Class> findByLessonIdAndDateBetween(Long id);
 
 }
