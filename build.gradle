@@ -67,6 +67,9 @@ dependencies {
 
     // For template rendering
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+    // Stripe
+    implementation 'com.stripe:stripe-java:31.0.0'
 }
 
 
