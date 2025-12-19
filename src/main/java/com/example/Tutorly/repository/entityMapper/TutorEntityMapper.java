@@ -13,8 +13,8 @@ import lombok.AllArgsConstructor;
 @Component
 @AllArgsConstructor
 public class TutorEntityMapper {
-    private final SpecializationMapper specializationMapper;
-    private final LanguageMapper languageMapper;
+    private final SpecializationEntityMapper specializationMapper;
+    private final LanguageEntityMapper languageMapper;
 
     public TutorEntity tutorToTutorEntity(Tutor tutor) {
         if (tutor == null) {
@@ -69,9 +69,9 @@ public class TutorEntityMapper {
                 .numberOfClasses(tutorEntity.getNumberOfClasses())
                 .certificationUrl(tutorEntity.getCertificationUrl())
                 .accountStatus(tutorEntity.getAccountStatus())
-                .specializations(tutorEntity.getSpecializations().stream().map(specializationMapper::entityToModel)
+                .specializations(tutorEntity.getSpecializations().stream().map(specializationMapper::toModel)
                         .collect(Collectors.toList()))
-                .languages(tutorEntity.getLanguages().stream().map(languageMapper::entityToLanguage)
+                .languages(tutorEntity.getLanguages().stream().map(languageMapper::toModel)
                         .collect(Collectors.toList()))
                 .build();
     }
