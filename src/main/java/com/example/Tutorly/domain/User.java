@@ -19,17 +19,11 @@ import lombok.experimental.SuperBuilder;
 public class User implements UserDetails {
 
     private Long id;
-
     private String fullName;
-
     private String email;
-
     private String password;
-
     private String photoUrl;
-
     private LocalDateTime lastLogin;
-
     private LocalDateTime createdAt;
 
     public User(Long id, String fullName, String email, String password, String photoUrl,

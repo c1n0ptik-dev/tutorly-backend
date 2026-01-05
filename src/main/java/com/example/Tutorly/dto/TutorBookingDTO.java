@@ -20,7 +20,6 @@ public class TutorBookingDTO {
     private int numberReviews;
     private int numberStudents;
     private int numberLessons;
-
     private List<Language> languages;
     private List<Specialization> specializations;
 }

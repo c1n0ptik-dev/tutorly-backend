@@ -14,34 +14,21 @@ import com.example.Tutorly.enums.TutorStatus;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Tutor extends User {
+
     private String description;
-
     private String level;
-
     private String location;
-
     private String timeZone;
-
     private Integer classLength;
-
     private Double hourRate;
-
     private Double rating;
-
     private Integer reviewCount;
-
     private Integer studentCount;
-
     private Integer numberOfClasses;
-
     private String certificationUrl;
-
     private TutorStatus accountStatus;
-
     private List<Specialization> specializations;
-
     private List<Language> languages;
-
     private List<Lesson> lessons;
 
     public Tutor(Long id, String fullName, String email, String password, String photoUrl, LocalDateTime lastLogin,

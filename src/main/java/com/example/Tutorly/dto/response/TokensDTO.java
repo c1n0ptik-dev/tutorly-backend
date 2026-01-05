@@ -1,7 +1,6 @@
 package com.example.Tutorly.dto.response;
 
 import org.springframework.http.ResponseCookie;
-
 import lombok.*;
 
 @Getter
@@ -9,6 +8,6 @@ import lombok.*;
 @Builder
 @AllArgsConstructor
 public class TokensDTO {
-    private String accessToken;
-    private ResponseCookie refreshToken;
+    private final String accessToken;
+    private final ResponseCookie refreshToken;
 }
