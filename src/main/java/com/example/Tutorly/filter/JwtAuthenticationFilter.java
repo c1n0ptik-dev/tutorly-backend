@@ -8,8 +8,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import com.example.Tutorly.exception.InvalidTokenException;
-import com.example.Tutorly.service.JwtAccessService;
+import com.example.Tutorly.service.auth.JwtAccessService;
 import com.example.Tutorly.service.core.UserDetailsServiceImpl;
+
+import io.jsonwebtoken.ExpiredJwtException;
 
 import java.io.IOException;
 
@@ -31,32 +33,36 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain) throws ServletException, IOException {
-        String header = request.getHeader("Authorization");
+        try {
+            String header = request.getHeader("Authorization");
 
-        if (StringUtils.isEmpty(header) || !StringUtils.startsWith(header, "Bearer ")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
+            if (StringUtils.isEmpty(header) || !StringUtils.startsWith(header, "Bearer ")) {
+                filterChain.doFilter(request, response);
+                return;
+            }
 
-        String jwt = header.substring(7);
-        String email = jwtService.extractUserName(jwt);
+            String jwt = header.substring(7);
+            String email = jwtService.extractUserName(jwt);
 
-        if (StringUtils.isNotEmpty(email) && SecurityContextHolder.getContext().getAuthentication() == null) {
+            if (StringUtils.isNotEmpty(email) && SecurityContextHolder.getContext().getAuthentication() == null) {
 
-            UserDetails userDetails = userDetailsServiceImpl.loadUserByUsername(email);
+                UserDetails userDetails = userDetailsServiceImpl.loadUserByUsername(email);
 
-            boolean isValid = jwtService.isTokenValid(jwt, userDetails);
+                boolean isValid = jwtService.isTokenValid(jwt, userDetails);
 
-            if (isValid) {
+                if (!isValid) {
+                    throw new InvalidTokenException("Invalid token");
+                }
+
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails,
                         null, userDetails.getAuthorities());
                 SecurityContextHolder.getContext().setAuthentication(authToken);
-
-            } else {
-                throw new InvalidTokenException("Invalid access token.");
             }
-
+            filterChain.doFilter(request, response);
+        } catch (InvalidTokenException | ExpiredJwtException ex) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\": \"Invalid or expired token.\"}");
         }
-        filterChain.doFilter(request, response);
     }
 }

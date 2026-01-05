@@ -8,14 +8,14 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import com.example.Tutorly.dto.response.ExceptionResponse;
+import com.example.Tutorly.dto.response.ExceptionResponseDTO;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(EmailSendingException.class)
-    public ResponseEntity<ExceptionResponse> handleEmailSendingException(EmailSendingException ex) {
-        ExceptionResponse error = new ExceptionResponse(
+    public ResponseEntity<ExceptionResponseDTO> handleEmailSendingException(EmailSendingException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(
                 LocalDateTime.now(),
                 "EmailSendingException",
                 "Failed to send email.");
@@ -23,8 +23,8 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ImageStorageException.class)
-    public ResponseEntity<ExceptionResponse> handleImageStorageException(ImageStorageException ex) {
-        ExceptionResponse error = new ExceptionResponse(
+    public ResponseEntity<ExceptionResponseDTO> handleImageStorageException(ImageStorageException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(
                 LocalDateTime.now(),
                 "ImageStorageException",
                 "Failed to store image.");
@@ -32,8 +32,8 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(InvalidFileException.class)
-    public ResponseEntity<ExceptionResponse> handleInvalidFileException(InvalidFileException ex) {
-        ExceptionResponse error = new ExceptionResponse(
+    public ResponseEntity<ExceptionResponseDTO> handleInvalidFileException(InvalidFileException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(
                 LocalDateTime.now(),
                 "InvalidFileException",
                 "Invalid file uploaded.");
@@ -41,8 +41,8 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(UserAlreadyExistsException.class)
-    public ResponseEntity<ExceptionResponse> handleUserAlreadyExists(UserAlreadyExistsException ex) {
-        ExceptionResponse error = new ExceptionResponse(
+    public ResponseEntity<ExceptionResponseDTO> handleUserAlreadyExists(UserAlreadyExistsException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(
                 LocalDateTime.now(),
                 "UserAlreadyExistsException",
                 "User with this email already exists.");
@@ -50,8 +50,8 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ExceptionResponse> handleUserNotFound(UserNotFoundException ex) {
-        ExceptionResponse error = new ExceptionResponse(
+    public ResponseEntity<ExceptionResponseDTO> handleUserNotFound(UserNotFoundException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(
                 LocalDateTime.now(),
                 "UserNotFoundException",
                 "User not found.");
@@ -59,32 +59,48 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(InvalidTokenException.class)
-    public ResponseEntity<ExceptionResponse> handleInvalidToken(InvalidTokenException ex){
-        ExceptionResponse error = new ExceptionResponse(LocalDateTime.now(),
+    public ResponseEntity<ExceptionResponseDTO> handleInvalidToken(InvalidTokenException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(LocalDateTime.now(),
                 "InvalidTokenException",
                 "Invalid email or password");
         return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(BadCredentialsException.class)
-    public ResponseEntity<ExceptionResponse> handleBadCredentials(BadCredentialsException ex) {
-        ExceptionResponse error = new ExceptionResponse(LocalDateTime.now(),
+    public ResponseEntity<ExceptionResponseDTO> handleBadCredentials(BadCredentialsException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(LocalDateTime.now(),
                 "BadCredentialsException",
                 "Invalid email or password");
         return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(ClassBookingException.class)
-    public ResponseEntity<ExceptionResponse> handleClassNotFound(ClassBookingException ex) {
-        ExceptionResponse error = new ExceptionResponse(LocalDateTime.now(),
+    public ResponseEntity<ExceptionResponseDTO> handleClassNotFound(ClassBookingException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(LocalDateTime.now(),
                 "ClassBookingException",
                 "Class is not availiable anymore.");
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(EventCreationException.class)
+    public ResponseEntity<ExceptionResponseDTO> handleClassNotFound(EventCreationException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(LocalDateTime.now(),
+                "EventCreationException",
+                "Exception creating webhook stripe event.");
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(PaymentFailedException.class)
+    public ResponseEntity<ExceptionResponseDTO> handleClassNotFound(PaymentFailedException ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(LocalDateTime.now(),
+                "PaymentFailedException",
+                "Payment failed");
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ExceptionResponse> handleAllExceptions(Exception ex) {
-        ExceptionResponse error = new ExceptionResponse(
+    public ResponseEntity<ExceptionResponseDTO> handleAllExceptions(Exception ex) {
+        ExceptionResponseDTO error = new ExceptionResponseDTO(
                 LocalDateTime.now(),
                 "exception",
                 ex.getMessage());
@@ -93,6 +109,6 @@ public class GlobalExceptionHandler {
     }
     // @ExceptionHandler(InvalidAccessToken.class)
     // public ResponseEntity<ExceptionResponse> handleInvalidAccessToken() {
-    //     ExceptionResponse error 
+    // ExceptionResponse error
     // }
 }

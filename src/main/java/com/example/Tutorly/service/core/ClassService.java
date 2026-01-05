@@ -3,18 +3,15 @@ package com.example.Tutorly.service.core;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-
 import org.springframework.stereotype.Service;
-
 import com.example.Tutorly.repository.interfaces.IClassRepository;
-
 import lombok.AllArgsConstructor;
-
 import com.example.Tutorly.domain.Class;
 
 @Service
 @AllArgsConstructor
 public class ClassService {
+
     private final IClassRepository classRepository;
 
     public Class save(Class saveClass) {
@@ -22,7 +19,7 @@ public class ClassService {
     };
 
     public Class getById(Long id) {
-        return classRepository.getById(id);
+        return classRepository.findById(id);
     };
 
     public List<Class> saveListClasses(List<Class> classes) {
