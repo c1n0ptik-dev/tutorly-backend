@@ -9,15 +9,17 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.ResponseCookie;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.domain.Tutor;
-import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
 import com.example.Tutorly.dto.response.TokensDTO;
-import com.example.Tutorly.service.JwtAccessService;
+import com.example.Tutorly.dto.response.TutorSignUpRequestDTO;
+import com.example.Tutorly.service.auth.JwtAccessService;
+import com.example.Tutorly.service.auth.JwtRefreshService;
 import com.example.Tutorly.service.auth.TutorSignUpService;
 import com.example.Tutorly.service.core.TutorService;
 import com.example.Tutorly.service.core.UserService;
@@ -48,6 +50,9 @@ public class TutorSignUpTests {
         private JwtAccessService jwtService;
 
         @Mock
+        private JwtRefreshService jwtRefreshService;
+
+        @Mock
         private TutorNotificationService tutorNotificationService;
 
         @InjectMocks
@@ -56,7 +61,7 @@ public class TutorSignUpTests {
         @Test
         void tutorSignUp_validRequest_shouldReturnJwtToken() throws RuntimeException {
 
-                TutorSignUpAuthRequest request = new TutorSignUpAuthRequest(
+                TutorSignUpRequestDTO request = new TutorSignUpRequestDTO(
                                 "John Doe", "john.doe@example.com", "StrongP@ss1", "Intermediate");
 
                 MultipartFile file = new MockMultipartFile(
@@ -75,6 +80,8 @@ public class TutorSignUpTests {
                 doNothing().when(tutorService).save(tutor);
 
                 when(jwtService.generateToken(tutor)).thenReturn("jwtToken");
+                
+                when(jwtRefreshService.generateCookie(tutor)).thenReturn(ResponseCookie.from("cookie").build());
 
                 TokensDTO response = tutorSignUpService.signUpTutor(request, file);
 

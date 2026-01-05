@@ -11,21 +11,24 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.test.context.ActiveProfiles;
 
 import com.example.Tutorly.domain.User;
-import com.example.Tutorly.dto.request.SignInAuthRequest;
+import com.example.Tutorly.dto.request.SignInRequestDTO;
 import com.example.Tutorly.dto.response.TokensDTO;
-import com.example.Tutorly.service.JwtAccessService;
+import com.example.Tutorly.service.auth.JwtAccessService;
+import com.example.Tutorly.service.auth.JwtRefreshService;
 import com.example.Tutorly.service.auth.SignInService;
 import com.example.Tutorly.service.core.UserService;
 
 @ActiveProfiles("test")
 @ExtendWith(MockitoExtension.class)
 public class SignInServiceTests {
+
     @Mock
     private AuthenticationManager authenticationManager;
 
@@ -35,19 +38,23 @@ public class SignInServiceTests {
     @Mock
     private JwtAccessService jwtService;
 
+    @Mock
+    private JwtRefreshService jwtRefreshService;
+
     @InjectMocks
     private SignInService signInService;
 
     @Test
     void signIn_validRequest_shouldReturnJwtToken() {
 
-        SignInAuthRequest request = new SignInAuthRequest("darii.t@gmail.com", "!@VeryStrongPass1");
+        SignInRequestDTO request = new SignInRequestDTO("darii.t@gmail.com", "!@VeryStrongPass1");
         Authentication authMock = mock(Authentication.class);
         User mockUser = new User();
 
         when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class))).thenReturn(authMock);
         when(userService.loadUserByUsername("darii.t@gmail.com")).thenReturn(mockUser);
         when(jwtService.generateToken(mockUser)).thenReturn("jwtToken");
+        when(jwtRefreshService.generateCookie(mockUser)).thenReturn(ResponseCookie.from("cookie").build());
 
         TokensDTO auth = signInService.signIn(request);
 

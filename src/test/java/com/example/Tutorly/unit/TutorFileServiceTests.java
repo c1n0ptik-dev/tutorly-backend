@@ -17,14 +17,14 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.example.Tutorly.domain.Tutor;
 import com.example.Tutorly.exception.InvalidFileException;
-import com.example.Tutorly.service.file.FileStorageService;
+import com.example.Tutorly.service.file.FileStorageServiceImpl;
 import com.example.Tutorly.service.file.TutorFileService;
 
 @ActiveProfiles("test")
 @ExtendWith(MockitoExtension.class)
 public class TutorFileServiceTests {
     @Mock
-    private FileStorageService fileStorageService;
+    private FileStorageServiceImpl fileStorageService;
 
     @InjectMocks
     private TutorFileService tutorFileService;
