@@ -5,7 +5,7 @@ public enum AdminLevel {
     MODERATOR,
     SUPPORT_STAFF;
 
-    public String getRole(){
+    public String toRole(){
         return "ROLE_" + name();
     }
 

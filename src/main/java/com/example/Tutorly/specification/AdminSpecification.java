@@ -2,16 +2,13 @@ package com.example.Tutorly.specification;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.springframework.data.jpa.domain.Specification;
-
-import com.example.Tutorly.dto.request.AdminFilter;
+import com.example.Tutorly.dto.request.AdminFilterDTO;
 import com.example.Tutorly.repository.entity.TutorEntity;
-
 import jakarta.persistence.criteria.Predicate;
 
 public class AdminSpecification {
-    public static Specification<TutorEntity> filter(AdminFilter filter) {
+    public static Specification<TutorEntity> filter(AdminFilterDTO filter) {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (filter.getStatus() != null) {
