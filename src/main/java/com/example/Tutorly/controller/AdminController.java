@@ -12,32 +12,32 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.Tutorly.dto.TutorDTO;
 import com.example.Tutorly.dto.TutorPageDTO;
 import com.example.Tutorly.dto.TutorStatusCountDTO;
-import com.example.Tutorly.dto.request.AdminFilter;
-import com.example.Tutorly.dto.request.TutorStatusUpdateRequest;
-import com.example.Tutorly.service.interfaces.IAdminTutorManagmentService;
+import com.example.Tutorly.dto.request.AdminFilterDTO;
+import com.example.Tutorly.dto.request.TutorStatusUpdateRequestDTO;
+import com.example.Tutorly.service.interfaces.AdminTutorService;
 
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-
 
 @RestController
 @RequestMapping("/admin")
 @AllArgsConstructor
 public class AdminController {
-    private final IAdminTutorManagmentService adminManagmentService;
+    private final AdminTutorService adminManagmentService;
 
     @GetMapping("/tutors")
-    public ResponseEntity<TutorPageDTO> getTutors(@PageableDefault(size = 10, page = 0) Pageable pageable, @Valid AdminFilter filter){
+    public ResponseEntity<TutorPageDTO> getTutors(@PageableDefault(size = 10, page = 0) Pageable pageable,
+            @Valid AdminFilterDTO filter) {
         return ResponseEntity.ok(adminManagmentService.getTutorsPerPage(pageable, filter));
     }
 
     @GetMapping("/statistic")
-    public ResponseEntity<TutorStatusCountDTO> getStatusCount(){
+    public ResponseEntity<TutorStatusCountDTO> getStatusCount() {
         return ResponseEntity.ok(adminManagmentService.getAdminDashboardData());
     }
 
     @PatchMapping("/update")
-    public ResponseEntity<TutorDTO> updateTutorStatus(@RequestBody TutorStatusUpdateRequest request){
-        return ResponseEntity.ok(adminManagmentService.updateTutorStatus(request.getId(), request.getStatus()));
+    public ResponseEntity<TutorDTO> updateTutorStatus(@RequestBody TutorStatusUpdateRequestDTO request) {
+        return ResponseEntity.ok(adminManagmentService.updateTutorStatus(request.getTutorId(), request.getStatus()));
     }
 }
