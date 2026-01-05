@@ -6,7 +6,7 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import com.example.Tutorly.domain.Tutor;
-import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
+import com.example.Tutorly.dto.response.TutorSignUpRequestDTO;
 import com.example.Tutorly.exception.EmailSendingException;
 
 import jakarta.mail.MessagingException;
@@ -20,7 +20,7 @@ public class TutorNotificationService {
     private final EmailService emailService;
 
     @Async
-    public CompletableFuture<Void> sendSignUpEmail(TutorSignUpAuthRequest request) {
+    public CompletableFuture<Void> sendSignUpEmail(TutorSignUpRequestDTO request) {
         try {
             emailService.sendEmail(request.getEmail(),
                     "Welcome! Your Tutor Account Is Pending Verification",

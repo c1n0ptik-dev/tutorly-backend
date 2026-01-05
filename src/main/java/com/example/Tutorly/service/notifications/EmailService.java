@@ -21,7 +21,6 @@ public class EmailService {
     @Value("${spring.mail.username}")
     private String sender;
 
-    @SuppressWarnings("null")
     public void sendEmail(String toEmail, String subject, String template) throws MessagingException{
         Context context = new Context();
 
