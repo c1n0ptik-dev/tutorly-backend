@@ -10,9 +10,8 @@ import org.springframework.stereotype.Service;
 import com.example.Tutorly.domain.Language;
 import com.example.Tutorly.domain.Specialization;
 import com.example.Tutorly.domain.Tutor;
-import com.example.Tutorly.dto.request.AdminFilter;
-import com.example.Tutorly.dto.request.TutorSearchFilter;
-import com.example.Tutorly.exception.UserNotFoundException;
+import com.example.Tutorly.dto.request.AdminFilterDTO;
+import com.example.Tutorly.dto.request.TutorFiltersDTO;
 import com.example.Tutorly.repository.interfaces.ITutorRepository;
 
 import lombok.AllArgsConstructor;
@@ -26,11 +25,11 @@ public class TutorService {
         tutorRepository.save(tutor);
     }
 
-    public Page<Tutor> getVerifiedTutorsPerPage(Pageable page, TutorSearchFilter filters) {
+    public Page<Tutor> getVerifiedTutorsPerPage(Pageable page, TutorFiltersDTO filters) {
         return tutorRepository.getVerifiedTutorsPerPage(page, filters);
     }
 
-    public Long countVerifiedTutors(TutorSearchFilter filters) {
+    public Long countVerifiedTutors(TutorFiltersDTO filters) {
         return tutorRepository.countVerifiedTutors(filters);
     }
 
@@ -38,13 +37,12 @@ public class TutorService {
         return tutorRepository.getAdminDashboardAnalytics();
     }
 
-    public Page<Tutor> getTutorsPerPage(Pageable page, AdminFilter filters) {
+    public Page<Tutor> getTutorsPerPage(Pageable page, AdminFilterDTO filters) {
         return tutorRepository.getTutorsPerPage(page, filters);
     }
 
     public Tutor findById(Long id) {
-        return tutorRepository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException("Tutor not found: " + id));
+        return tutorRepository.findById(id);
     }
 
     public Tutor loadByUsername(String username) {
@@ -57,5 +55,13 @@ public class TutorService {
 
     public List<Language> getLanguagesPerTutor(Long tutorId) {
         return tutorRepository.getLanguagesPerTutor(tutorId);
+    }
+
+    public Map<String, Double> getMinMaxHourRate() {
+        return tutorRepository.getMinMaxHourRate();
+    }
+
+    public List<String> getAllCountries() {
+        return tutorRepository.getAllUniqueCountries();
     }
 }

@@ -16,4 +16,8 @@ public class StudentService {
                 studentRepository.save(student);
         }
 
+        public Student findById(Long id) {
+                return studentRepository.findById(id);
+        }
+
 }

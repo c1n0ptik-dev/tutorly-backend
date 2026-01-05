@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.Tutorly.domain.Lesson;
 import com.example.Tutorly.domain.Tutor;
-import com.example.Tutorly.dto.response.ResponseLessonDTO;
+import com.example.Tutorly.dto.response.LessonResponseDTO;
 import com.example.Tutorly.service.core.LessonService;
 import com.example.Tutorly.service.core.TutorService;
 
@@ -18,7 +18,7 @@ public class AddLessonService {
     private final LessonService lessonService;
     private final TutorService tutorService;
 
-    public Lesson addLesson(ResponseLessonDTO lessonDTO, String username) {
+    public Lesson addLesson(LessonResponseDTO lessonDTO, String username) {
         Tutor tutor = tutorService.loadByUsername(username);
         Lesson lesson = Lesson.builder().duration(Duration.ofHours(lessonDTO.getDuration()))
                 .lessonType(lessonDTO.getLessonType())

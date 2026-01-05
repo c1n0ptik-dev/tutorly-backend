@@ -8,31 +8,29 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import org.springframework.stereotype.Service;
-
 import com.example.Tutorly.domain.RecurringAvailability;
 import com.example.Tutorly.domain.TimeRange;
 import com.example.Tutorly.domain.Tutor;
 import com.example.Tutorly.dto.ClassDTO;
-import com.example.Tutorly.dto.request.GenerateClassesDTO;
+import com.example.Tutorly.dto.request.GenerateClassesRequestDTO;
 import com.example.Tutorly.enums.ClassStatus;
 import com.example.Tutorly.service.core.ClassService;
 import com.example.Tutorly.service.core.LessonService;
 import com.example.Tutorly.service.mapper.ClassMapper;
 import com.example.Tutorly.domain.Class;
 import com.example.Tutorly.domain.Lesson;
-
 import lombok.AllArgsConstructor;
 
 @Service
 @AllArgsConstructor
 public class ClassesGeneratorService {
+    
     private final ClassService classService;
     private final ClassMapper classMapper;
     private final LessonService lessonService;
 
-    public List<ClassDTO> generateClasses(GenerateClassesDTO dto) {
+    public List<ClassDTO> generateClasses(GenerateClassesRequestDTO dto) {
         List<Class> generated = new ArrayList<>();
 
         Tutor tutor = dto.getTutor();
