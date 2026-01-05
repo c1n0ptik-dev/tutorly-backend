@@ -1,12 +1,11 @@
 package com.example.Tutorly.service.mapper;
 
-
 import org.springframework.stereotype.Service;
 
 import com.example.Tutorly.domain.Class;
 import com.example.Tutorly.domain.Tutor;
 import com.example.Tutorly.dto.ClassDTO;
-import com.example.Tutorly.dto.PaymentSuccessfullDTO;
+import com.example.Tutorly.dto.PaymentSuccessfulDTO;
 import com.example.Tutorly.service.core.TutorService;
 
 import lombok.AllArgsConstructor;
@@ -27,10 +26,9 @@ public class ClassMapper {
                 .date(model.getDate()).notes(model.getNotes()).meetingLink(model.getMeetingLink()).build();
     }
 
-    public PaymentSuccessfullDTO toPaymentSuccessfullDTO(Class model){
+    public PaymentSuccessfulDTO toPaymentSuccessfullDTO(Class model) {
         Tutor tutor = tutorService.findById(model.getTutor().getId());
-        return PaymentSuccessfullDTO.builder().id(model.getId()).date(model.getDate()).
-                lessonType(model.getLessonType()).tutorName(tutor.getFullName()).
-                startTime(model.getStartTime()).build();
+        return PaymentSuccessfulDTO.builder().id(model.getId()).date(model.getDate()).lessonType(model.getLessonType())
+                .tutorName(tutor.getFullName()).startTime(model.getStartTime()).build();
     }
 }

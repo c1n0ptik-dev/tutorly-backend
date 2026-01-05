@@ -3,6 +3,10 @@ package com.example.Tutorly.repository.entityMapper;
 import org.springframework.stereotype.Component;
 
 import com.example.Tutorly.domain.Class;
+import com.example.Tutorly.domain.Student;
+import com.example.Tutorly.domain.Tutor;
+import com.example.Tutorly.repository.StudentRepository;
+import com.example.Tutorly.repository.TutorRepository;
 import com.example.Tutorly.repository.entity.ClassEntity;
 
 import lombok.AllArgsConstructor;
@@ -13,6 +17,9 @@ public class ClassEntityMapper {
     private final TutorEntityMapper tutorEntityMapper;
     private final StudentEntityMapper studentEntityMapper;
 
+    private final TutorRepository tutorRepository;
+    private final StudentRepository studentRepository;
+
     public ClassEntity toEntity(Class domain) {
         if (domain == null)
             return null;
@@ -20,7 +27,7 @@ public class ClassEntityMapper {
         return ClassEntity.builder()
                 .id(domain.getId())
                 .tutor(tutorEntityMapper.tutorToTutorEntity(domain.getTutor()))
-                .student(domain.getStudent() != null ? studentEntityMapper.toEntity(domain.getStudent()) : null)
+                .student(studentEntityMapper.toEntity(domain.getStudent()))
                 .date(domain.getDate())
                 .price(domain.getPrice())
                 .startTime(domain.getStartTime())
@@ -37,10 +44,20 @@ public class ClassEntityMapper {
         if (entity == null)
             return null;
 
+        Student student = null;
+        if (entity.getStudent() != null) {
+            student = studentRepository.findById(entity.getStudent().getId());
+        }
+
+        Tutor tutor = null;
+        if (entity.getTutor() != null) {
+            tutor = tutorRepository.findById(entity.getTutor().getId());
+        }
+
         return Class.builder()
                 .id(entity.getId())
-                .tutor(tutorEntityMapper.tutorEntityToTutor(entity.getTutor()))
-                .student(studentEntityMapper.toDomain(entity.getStudent()))
+                .tutor(tutor)
+                .student(student)
                 .date(entity.getDate())
                 .startTime(entity.getStartTime())
                 .endTime(entity.getEndTime())

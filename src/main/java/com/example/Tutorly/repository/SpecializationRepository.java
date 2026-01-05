@@ -18,9 +18,15 @@ public class SpecializationRepository implements ISpecializationRepository {
     private final SpringDataSpecializationRepository specializationRepository;
     private final SpecializationEntityMapper specializationMapper;
 
+    @Override
     public List<Specialization> getSpecializationsForTutors(List<Long> idList) {
         return specializationRepository.getSpecializations(idList).stream().map(
                 specializationMapper::toModel)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<String> getAllUniqueSpecializations(){
+        return specializationRepository.getAllUniqueSpecializations();
     }
 }

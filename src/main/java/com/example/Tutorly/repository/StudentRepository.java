@@ -13,13 +13,19 @@ import lombok.AllArgsConstructor;
 @Repository
 @AllArgsConstructor
 public class StudentRepository implements IStudentRepository {
-    private final SpringDataStudentRepository studentRepository;
+    private final SpringDataStudentRepository springDataStudentRepository;
     private final StudentEntityMapper studentMapper;
 
     @Override
-    @SuppressWarnings("null")
     public void save(Student student){
         StudentEntity studentEnity = studentMapper.toEntity(student);
-        studentRepository.save(studentEnity);
+        springDataStudentRepository.save(studentEnity);
+    }
+
+    @Override
+    public Student findById(Long id){
+        StudentEntity studentEntity = springDataStudentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Not found"));
+
+        return studentMapper.toDomain(studentEntity);
     }
 }

@@ -13,4 +13,10 @@ import com.example.Tutorly.repository.entity.SpecializationEntity;
 public interface SpringDataSpecializationRepository extends JpaRepository<SpecializationEntity, Long> {
     @Query("SELECT s FROM SpecializationEntity s WHERE s.tutor.id IN :ids")
     public List<SpecializationEntity> getSpecializations(@RequestParam("ids") List<Long> ids);
+
+    @Query(value = """
+            SELECT DISTINCT specialization 
+            FROM specialization 
+            """, nativeQuery = true)
+    List<String> getAllUniqueSpecializations();
 }

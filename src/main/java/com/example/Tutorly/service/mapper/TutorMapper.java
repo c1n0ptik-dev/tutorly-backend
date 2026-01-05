@@ -13,9 +13,9 @@ import com.example.Tutorly.domain.Tutor;
 import com.example.Tutorly.dto.TutorBookingDTO;
 import com.example.Tutorly.dto.TutorCardDTO;
 import com.example.Tutorly.dto.TutorDTO;
-import com.example.Tutorly.dto.request.TutorSignUpAuthRequest;
+import com.example.Tutorly.dto.response.TutorSignUpRequestDTO;
 import com.example.Tutorly.service.core.TutorService;
-import com.example.Tutorly.service.core.TutorSpecializationService;
+import com.example.Tutorly.service.core.SpecializationService;
 
 import lombok.AllArgsConstructor;
 
@@ -23,10 +23,10 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class TutorMapper {
 
-        private final TutorSpecializationService tutorSpecializationService;
+        private final SpecializationService tutorSpecializationService;
         private final TutorService tutorService;
 
-        public Tutor toTutor(TutorSignUpAuthRequest tutor) {
+        public Tutor toTutor(TutorSignUpRequestDTO tutor) {
                 return Tutor.builder().fullName(tutor.getFullName()).email(tutor.getEmail())
                                 .password(tutor.getPassword())
                                 .level(tutor.getLevel()).build();

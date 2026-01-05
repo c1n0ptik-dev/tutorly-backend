@@ -24,6 +24,12 @@ public class UserRepository implements IUserRepository {
   }
 
   @Override
+  public User findById(Long id) {
+    UserEntity userEntity = springDataUserRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("UserNotFound"));
+    return userEntityMapper.userEntityToUser(userEntity);
+  }
+
+  @Override
   public void deleteAll() {
     springDataUserRepository.deleteAll();
   }

@@ -31,7 +31,7 @@ public class ClassRepository implements IClassRepository {
     }
 
     @Override
-    public Class getById(Long id) {
+    public Class findById(Long id) {
         if (id == null) {
             throw new IllegalArgumentException();
         }
@@ -64,10 +64,11 @@ public class ClassRepository implements IClassRepository {
 
     @Override
     public List<Class> findByLessonIdAndDateBetween(Long lessonId) {
-        LocalDate now = LocalDate.now();
-        LocalDate oneWeek = now.plusWeeks(1);
-        List<ClassEntity> classEntities = springDataClassRepository.findByLessonIdAndDateBetween(lessonId, now,
-                oneWeek);
+        // LocalDate now = LocalDate.now();
+        // LocalDate oneWeek = now.plusWeeks(1);
+
+        // modify to limit to one week
+        List<ClassEntity> classEntities = springDataClassRepository.findByLessonIdAndDateBetween(lessonId);
         return classEntities.stream().map(classEntityMapper::toDomain).toList();
     }
 }

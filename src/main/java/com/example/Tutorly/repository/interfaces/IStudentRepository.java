@@ -6,4 +6,6 @@ public interface IStudentRepository {
 
     void save(Student student);
 
+    Student findById(Long id);
+
 }

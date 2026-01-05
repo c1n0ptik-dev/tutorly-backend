@@ -30,11 +30,13 @@ public interface SpringDataClassRepository extends JpaRepository<ClassEntity, Lo
     @Query("""
                 SELECT c FROM ClassEntity c
                 WHERE c.lessonId = :lessonId
-                  AND c.status = com.example.Tutorly.enums.ClassStatus.AVAILIABLE
-                  AND c.date BETWEEN :startDate AND :endDate
+                AND c.status = com.example.Tutorly.enums.ClassStatus.AVAILIABLE
+
             """)
+            
     List<ClassEntity> findByLessonIdAndDateBetween(
-            @Param("lessonId") Long lessonId,
-            @Param("startDate") LocalDate startDate,
-            @Param("endDate") LocalDate endDate);
+            @Param("lessonId") Long lessonId);
+        //     @Param("startDate") LocalDate startDate,
+        //     @Param("endDate") LocalDate endDate);
 }
+    //                AND c.date BETWEEN :startDate AND :endDate

@@ -1,5 +1,6 @@
 package com.example.Tutorly.repository.SpringDataRepositories;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -23,4 +24,20 @@ public interface SpringDataTutorRepository
     Map<String, Integer> getAdminDashboardData();
 
     TutorEntity findByEmail(String email);
+
+    @Query(value = """
+            SELECT MIN(hour_rate) AS minRate,
+                MAX(hour_rate) AS maxRate
+            FROM users
+            WHERE user_type = 'TUTOR'
+            """, nativeQuery = true)
+    Map<String, Double> getMinMaxHourRate();
+
+    @Query(value = """
+            SELECT DISTINCT location
+            FROM users
+            WHERE user_type = 'TUTOR'
+            """, nativeQuery = true)
+    List<String> findAllUniqueCountries();
+
 }

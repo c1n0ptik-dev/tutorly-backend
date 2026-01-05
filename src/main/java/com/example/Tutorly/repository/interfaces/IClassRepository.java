@@ -10,7 +10,7 @@ public interface IClassRepository {
 
     Class save(Class generatedClass);
 
-    Class getById(Long id);
+    Class findById(Long id);
 
     List<Class> saveAll(List<Class> classes);
 

@@ -2,7 +2,6 @@ package com.example.Tutorly.repository;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -12,8 +11,8 @@ import org.springframework.stereotype.Repository;
 import com.example.Tutorly.domain.Language;
 import com.example.Tutorly.domain.Specialization;
 import com.example.Tutorly.domain.Tutor;
-import com.example.Tutorly.dto.request.AdminFilter;
-import com.example.Tutorly.dto.request.TutorSearchFilter;
+import com.example.Tutorly.dto.request.AdminFilterDTO;
+import com.example.Tutorly.dto.request.TutorFiltersDTO;
 import com.example.Tutorly.repository.SpringDataRepositories.SpringDataTutorRepository;
 import com.example.Tutorly.repository.entity.LanguageEntity;
 import com.example.Tutorly.repository.entity.SpecializationEntity;
@@ -36,7 +35,6 @@ public class TutorRepository implements ITutorRepository {
     private final SpecializationEntityMapper specializationMapper;
     private final LanguageEntityMapper languageEntityMapper;
 
-    @SuppressWarnings("null")
     @Override
     public void save(Tutor tutor) {
         TutorEntity tutorEntity = tutorEntityMapper.tutorToTutorEntity(tutor);
@@ -44,9 +42,8 @@ public class TutorRepository implements ITutorRepository {
     }
 
     @Override
-    public Page<Tutor> getTutorsPerPage(Pageable pageable, AdminFilter filter) {
+    public Page<Tutor> getTutorsPerPage(Pageable pageable, AdminFilterDTO filter) {
         Specification<TutorEntity> predicates = AdminSpecification.filter(filter);
-        @SuppressWarnings("null")
         Page<TutorEntity> page = springDataTutorRepository.findAll(predicates, pageable);
 
         return page.map(tutorEntityMapper::tutorEntityToTutor);
@@ -57,23 +54,23 @@ public class TutorRepository implements ITutorRepository {
         return springDataTutorRepository.count();
     }
 
-    @SuppressWarnings("null")
     @Override
-    public Optional<Tutor> findById(Long id) {
-        return springDataTutorRepository.findById(id).map(tutorEntityMapper::tutorEntityToTutor);
+    public Tutor findById(Long id) {
+        TutorEntity tutorEntity = springDataTutorRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Not found"));
+        return tutorEntityMapper.tutorEntityToTutor(tutorEntity);
     }
 
     @Override
-    public Page<Tutor> getVerifiedTutorsPerPage(Pageable pageable, TutorSearchFilter filter) {
+    public Page<Tutor> getVerifiedTutorsPerPage(Pageable pageable, TutorFiltersDTO filter) {
         Specification<TutorEntity> predicates = TutorSpecification.filter(filter);
-        @SuppressWarnings("null")
         Page<TutorEntity> page = springDataTutorRepository.findAll(predicates, pageable);
 
         return page.map(tutorEntityMapper::tutorEntityToTutor);
     }
 
     @Override
-    public Long countVerifiedTutors(TutorSearchFilter filter) {
+    public Long countVerifiedTutors(TutorFiltersDTO filter) {
         Specification<TutorEntity> predicates = TutorSpecification.filter(filter);
         return springDataTutorRepository.count(predicates);
     }
@@ -104,6 +101,16 @@ public class TutorRepository implements ITutorRepository {
 
         List<LanguageEntity> languages = entity.getLanguages();
         return languages.stream().map(languageEntityMapper::toModel).toList();
+    }
+
+    @Override
+    public Map<String, Double> getMinMaxHourRate() {
+        return springDataTutorRepository.getMinMaxHourRate();
+    }
+
+    @Override
+    public List<String> getAllUniqueCountries() {
+        return springDataTutorRepository.findAllUniqueCountries();
     }
 
 }
