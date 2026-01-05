@@ -129,7 +129,7 @@ deploy-dev:
     - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
   script:
     - |
-      ssh -o StrictHostKeyChecking=no root@192.168.120.133 << 'EOF'
+      ssh -o StrictHostKeyChecking=no root@192.168.120.129 << 'EOF'
         cd /root/tutorly
         
         docker pull c1n0ptik/tutorly-backend:dev
