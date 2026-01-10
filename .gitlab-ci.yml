@@ -86,10 +86,10 @@ docker:
     - echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
 
   script:
-    # 1. Build
+
     - docker build -t c1n0ptik/tutorly-backend:dev -f Dockerfile .
 
-    # 2. Test for 30 seconds
+
     - |
       docker run -d \
         --name tutorly-backend-test \
@@ -113,7 +113,7 @@ docker:
       docker stop tutorly-backend-test
       docker rm tutorly-backend-test
 
-    # 3. Push to Docker Hub
+
     - docker push c1n0ptik/tutorly-backend:dev
 
 deploy-dev:
@@ -134,7 +134,7 @@ deploy-dev:
         
         docker pull c1n0ptik/tutorly-backend:dev
         
-        docker-compose -f docker-compose.dev.yml up -d --force-recreate tutorly-backend
+        docker-compose -f docker-compose.dev.yml up -d --force-recreate backend
         
         docker-compose -f docker-compose.dev.yml ps
       EOF

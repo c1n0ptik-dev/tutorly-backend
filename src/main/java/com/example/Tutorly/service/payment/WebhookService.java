@@ -53,7 +53,7 @@ public class WebhookService {
     }
 
     @Transactional
-    public void succeededPayment(Long classId, String sessionId, Long userId) {
+    private void succeededPayment(Long classId, String sessionId, Long userId) {
         Payment payment = paymentService.findBySessionId(sessionId);
 
         if (payment.getStatus() == PaymentStatus.SUCCEDED) {
@@ -75,7 +75,7 @@ public class WebhookService {
         removeOverlapping.remove(classDTO);
     }
 
-    public void failedPayment(String sessionId) {
+    private void failedPayment(String sessionId) {
         paymentService.updateStatus(sessionId, FAILED);
         throw new PaymentFailedException("Payment failed.");
     }
