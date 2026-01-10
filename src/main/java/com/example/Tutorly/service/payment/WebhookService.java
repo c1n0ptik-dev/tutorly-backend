@@ -92,7 +92,6 @@ public class WebhookService {
         Long userId = Long.parseLong(stringUserId);
 
         String sessionId = session.getId();
-        ;
 
         if (event.getType().equals(PAYMENT_SUCCEEDED)) {
             succeededPayment(classId, sessionId, userId);
