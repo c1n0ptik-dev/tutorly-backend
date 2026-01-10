@@ -44,7 +44,8 @@ public class AuthController {
     @PostMapping("/signup")
     public ResponseEntity<AccessTokenDTO> signUp(@RequestBody SignUpRequestDTO request) {
         TokensDTO tokens = authService.studentSignUp(request);
-        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, tokens.getAccessToken().toString())
+        System.out.println(tokens.getAccessToken());
+        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, tokens.getRefreshToken().toString())
                 .body(AccessTokenDTO.builder().token(tokens.getAccessToken()).build());
     }
 

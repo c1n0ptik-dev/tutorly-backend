@@ -23,7 +23,7 @@ public class BookingController {
     private final ClassesManagementService classesManagementService;
     private final TutorManagementService tutorManagementService;
 
-    @GetMapping("/{classId}")
+    @GetMapping("/{classId}/")
     public ResponseEntity<PaymentSuccessfulDTO> getPostPaymentClassInformation(@PathVariable Long classId) {
         PaymentSuccessfulDTO paymentSuccesfulDTO = classesManagementService.getPostPaymentClassInfo(classId);
         return ResponseEntity.ok(paymentSuccesfulDTO);

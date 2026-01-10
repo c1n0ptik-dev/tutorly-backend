@@ -20,24 +20,24 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("/admin")
 @AllArgsConstructor
+@RequestMapping("/admin")
 public class AdminController {
-    private final AdminTutorService adminManagmentService;
+    private final AdminTutorService adminTutorService;
 
     @GetMapping("/tutors")
     public ResponseEntity<TutorPageDTO> getTutors(@PageableDefault(size = 10, page = 0) Pageable pageable,
             @Valid AdminFilterDTO filter) {
-        return ResponseEntity.ok(adminManagmentService.getTutorsPerPage(pageable, filter));
+        return ResponseEntity.ok(adminTutorService.getTutorsPerPage(pageable, filter));
     }
 
     @GetMapping("/statistic")
     public ResponseEntity<TutorStatusCountDTO> getStatusCount() {
-        return ResponseEntity.ok(adminManagmentService.getAdminDashboardData());
+        return ResponseEntity.ok(adminTutorService.getAdminDashboardData());
     }
 
     @PatchMapping("/update")
     public ResponseEntity<TutorDTO> updateTutorStatus(@RequestBody TutorStatusUpdateRequestDTO request) {
-        return ResponseEntity.ok(adminManagmentService.updateTutorStatus(request.getTutorId(), request.getStatus()));
+        return ResponseEntity.ok(adminTutorService.updateTutorStatus(request.getTutorId(), request.getStatus()));
     }
 }

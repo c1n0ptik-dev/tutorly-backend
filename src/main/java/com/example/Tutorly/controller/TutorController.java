@@ -25,6 +25,7 @@ import com.example.Tutorly.dto.response.LessonResponseDTO;
 public class TutorController {
     private final ClassesManagementService classesManagmentService;
     private final LessonsManagementService lessonsManagmentService;
+    
 
     @PostMapping("/schedule")
     public ResponseEntity<List<ClassDTO>> generateSchedule(GenerateClassesRequestDTO dto) {
