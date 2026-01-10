@@ -3,16 +3,13 @@ package com.example.Tutorly.domain;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
-
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 @NoArgsConstructor
-@AllArgsConstructor
 @Getter
 @Setter
 @SuperBuilder
@@ -21,20 +18,25 @@ public class User implements UserDetails {
     private Long id;
     private String fullName;
     private String email;
+    private String phoneNumber;
+    private String timeZone;
     private String password;
     private String photoUrl;
     private LocalDateTime lastLogin;
     private LocalDateTime createdAt;
+    private List<GrantedAuthority> authorities;
 
     public User(Long id, String fullName, String email, String password, String photoUrl,
-            LocalDateTime lastLogin) {
+            LocalDateTime lastLogin, String phoneNumber, String timeZone, LocalDateTime createdAt) {
         this.id = id;
         this.fullName = fullName;
         this.email = email;
         this.password = password;
         this.photoUrl = photoUrl;
         this.lastLogin = lastLogin;
-        this.createdAt = LocalDateTime.now();
+        this.timeZone = timeZone;
+        this.phoneNumber = phoneNumber;
+        this.createdAt = createdAt;
     }
 
     public void setHashedPassword(String password) {
@@ -43,6 +45,10 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
+        if (this.authorities != null && !this.authorities.isEmpty()) {
+            return this.authorities;
+        }
+
         if (this instanceof Admin admin) {
             switch (admin.getAdminLevel()) {
                 case MODERATOR:
@@ -61,8 +67,12 @@ public class User implements UserDetails {
         else if (this instanceof Tutor) {
             return List.of(new SimpleGrantedAuthority("TUTOR"));
         }
+        
         return List.of();
+    }
 
+    public void setAuthorities(List<GrantedAuthority> authorities){
+        this.authorities = authorities;
     }
 
     @Override

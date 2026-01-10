@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 
 import com.example.Tutorly.enums.StudentStatus;
 
-import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 import lombok.*;
 
@@ -22,9 +21,10 @@ public class Student extends User {
 
     private StudentStatus status;
 
-    public Student(Long id, String fullName, String email, String passwordHash, String photoUrl,
-            LocalDateTime lastLogin, String description, String location, String timeZone, StudentStatus status) {
-        super(id, fullName, email, passwordHash, photoUrl, lastLogin);
+    public Student(Long id, String fullName, String email, String password, String photoUrl,
+            LocalDateTime lastLogin, String description, String location, String timeZone, StudentStatus status,
+            LocalDateTime createdAt, String phoneNumber) {
+        super(id, fullName, email, password, photoUrl, lastLogin, phoneNumber, timeZone, createdAt);
         this.description = description;
         this.location = location;
         this.timeZone = timeZone;

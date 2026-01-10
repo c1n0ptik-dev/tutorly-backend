@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class TimeRange {
-
     private Long id;
     private LocalDateTime start;
     private LocalDateTime end;

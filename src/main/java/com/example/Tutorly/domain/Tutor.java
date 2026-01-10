@@ -14,7 +14,6 @@ import com.example.Tutorly.enums.TutorStatus;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Tutor extends User {
-
     private String description;
     private String level;
     private String location;
@@ -32,10 +31,11 @@ public class Tutor extends User {
     private List<Lesson> lessons;
 
     public Tutor(Long id, String fullName, String email, String password, String photoUrl, LocalDateTime lastLogin,
-            LocalDateTime createdAt, String description, String level, String location, String timeZone,
+            String description, String level, String location, String timeZone,
             Integer classLength, Double hourRate, Double rating, Integer reviewCount, Integer studentCount,
-            Integer numberOfClasses, String certificationUrl, TutorStatus accountStatus) {
-        super(id, fullName, email, password, photoUrl, lastLogin, createdAt);
+            Integer numberOfClasses, String certificationUrl, TutorStatus accountStatus, String phoneNumber,
+            LocalDateTime createdAt) {
+        super(id, fullName, email, password, photoUrl, lastLogin, phoneNumber, timeZone, createdAt);
         this.description = description;
         this.level = level;
         this.location = location;
