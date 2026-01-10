@@ -16,7 +16,6 @@ public class TutorDTO {
     private String photoUrl;
     private String description;
     private String level;
-    private String location;
     private String timeZone;
     private Double hourRate;
     private Double rating;
