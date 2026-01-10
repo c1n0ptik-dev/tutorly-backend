@@ -2,6 +2,7 @@ package com.example.Tutorly.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -50,7 +51,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(
                         auth -> auth
-                                .requestMatchers("/**", "/auth/**", "/swagger-ui/**", "/v3/api-docs/**", "/admin/**", "/bookings/**", "/payments/**")
+                                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                                .requestMatchers("/**", "/auth/**", "/swagger-ui/**", "/v3/api-docs/**", "/admin/**",
+                                        "/bookings/**", "/payments/**")
                                 .permitAll().anyRequest().authenticated())
                 .authenticationProvider(authenticationProvider())
                 .cors(withDefaults())
