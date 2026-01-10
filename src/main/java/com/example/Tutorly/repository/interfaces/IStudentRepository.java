@@ -8,4 +8,5 @@ public interface IStudentRepository {
 
     Student findById(Long id);
 
+    Student findByEmail(String email);
 }

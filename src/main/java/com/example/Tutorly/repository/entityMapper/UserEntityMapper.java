@@ -19,6 +19,8 @@ public interface UserEntityMapper {
                 .email(user.getEmail())
                 .password(user.getPassword())
                 .photoUrl(user.getPhotoUrl())
+                .phoneNumber(user.getPhoneNumber())
+                .timeZone(user.getTimeZone())
                 .lastLogin(user.getLastLogin())
                 .createdAt(user.getCreatedAt())
                 .build();
@@ -35,6 +37,8 @@ public interface UserEntityMapper {
                 .email(userEntity.getEmail())
                 .password(userEntity.getPassword())
                 .photoUrl(userEntity.getPhotoUrl())
+                .phoneNumber(userEntity.getPhoneNumber())
+                .timeZone(userEntity.getTimeZone())
                 .lastLogin(userEntity.getLastLogin())
                 .createdAt(userEntity.getCreatedAt())
                 .build();

@@ -3,9 +3,7 @@ package com.example.Tutorly.repository.entity;
 import java.time.LocalDateTime;
 
 import com.example.Tutorly.enums.StudentStatus;
-
 import jakarta.persistence.*;
-import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 import lombok.*;
 
@@ -23,8 +21,8 @@ public class StudentEntity extends UserEntity {
 
     public StudentEntity(Long id, String fullName, String email, String passwordHash, String photoUrl,
             LocalDateTime lastLogin, LocalDateTime created_at, String description, String location, String timeZone,
-            StudentStatus status) {
-        super(id, fullName, email, passwordHash, photoUrl, lastLogin, created_at);
+            StudentStatus status, String phoneNumber, String password, LocalDateTime createdAt) {
+        super(id, fullName, email, phoneNumber, timeZone, password, photoUrl, lastLogin, createdAt);
         this.status = status;
     }
 }

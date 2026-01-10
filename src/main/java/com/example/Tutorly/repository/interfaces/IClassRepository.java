@@ -4,6 +4,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import com.example.Tutorly.domain.Class;
 
 public interface IClassRepository {
@@ -17,5 +20,7 @@ public interface IClassRepository {
     List<Class> getOverlappingClasses(LocalDate date, LocalDateTime starTime, LocalDateTime enDateTime, Long tutorId);
 
     List<Class> findByLessonIdAndDateBetween(Long id);
+
+    Page<Class> getStudentBookings(Pageable page, Long studentId);
 
 }

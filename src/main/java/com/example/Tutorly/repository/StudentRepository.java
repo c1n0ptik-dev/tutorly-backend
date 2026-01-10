@@ -17,15 +17,23 @@ public class StudentRepository implements IStudentRepository {
     private final StudentEntityMapper studentMapper;
 
     @Override
-    public void save(Student student){
+    public void save(Student student) {
         StudentEntity studentEnity = studentMapper.toEntity(student);
         springDataStudentRepository.save(studentEnity);
     }
 
     @Override
-    public Student findById(Long id){
-        StudentEntity studentEntity = springDataStudentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Not found"));
+    public Student findById(Long id) {
+        StudentEntity studentEntity = springDataStudentRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Not found"));
 
+        return studentMapper.toDomain(studentEntity);
+    }
+
+    @Override
+    public Student findByEmail(String email) {
+        StudentEntity studentEntity = springDataStudentRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Not found"));
         return studentMapper.toDomain(studentEntity);
     }
 }

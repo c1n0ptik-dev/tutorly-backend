@@ -4,14 +4,14 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
-
 import com.example.Tutorly.domain.Class;
 import com.example.Tutorly.repository.SpringDataRepositories.SpringDataClassRepository;
 import com.example.Tutorly.repository.entity.ClassEntity;
 import com.example.Tutorly.repository.entityMapper.ClassEntityMapper;
 import com.example.Tutorly.repository.interfaces.IClassRepository;
-
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 
@@ -70,5 +70,12 @@ public class ClassRepository implements IClassRepository {
         // modify to limit to one week
         List<ClassEntity> classEntities = springDataClassRepository.findByLessonIdAndDateBetween(lessonId);
         return classEntities.stream().map(classEntityMapper::toDomain).toList();
+    }
+
+    @Override
+    public Page<Class> getStudentBookings(Pageable page, Long studentId) {
+        Page<ClassEntity> entities = springDataClassRepository.findStudentBookings(studentId, page);
+
+        return entities.map(classEntityMapper::toDomain);
     }
 }

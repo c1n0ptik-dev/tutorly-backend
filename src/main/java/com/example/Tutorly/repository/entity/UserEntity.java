@@ -27,6 +27,12 @@ public class UserEntity {
     @Column(name = "email", nullable = false, unique = true)
     private String email;
 
+    @Column(name = "phone_number")
+    private String phoneNumber;
+
+    @Column(name = "time_zone")
+    private String timeZone;
+
     @Column(name = "password_hash", nullable = false)
     private String password;
 

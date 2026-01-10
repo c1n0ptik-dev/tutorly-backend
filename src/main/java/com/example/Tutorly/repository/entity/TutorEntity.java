@@ -25,9 +25,6 @@ public class TutorEntity extends UserEntity {
     @Column(name = "level")
     private String level;
 
-    @Column(name = "location")
-    private String location;
-
     @Column(name = "time_zone")
     private String timeZone;
 
@@ -68,11 +65,10 @@ public class TutorEntity extends UserEntity {
     public TutorEntity(Long id, String fullName, String email, String password, String photoUrl,
             LocalDateTime lastLogin, LocalDateTime createdAt, String description, String level, String location,
             String timeZone, Integer classLength, double hourRate, Double rating, Integer reviewCount,
-            Integer studentCount, Integer numberOfClasses, String certificationUrl, TutorStatus accountStatus) {
-        super(id, fullName, email, password, photoUrl, lastLogin, createdAt);
+            Integer studentCount, Integer numberOfClasses, String certificationUrl, TutorStatus accountStatus, String phoneNumber) {
+        super(id, fullName, email, phoneNumber, timeZone, password, photoUrl, lastLogin, createdAt);
         this.description = description;
         this.level = level;
-        this.location = location;
         this.timeZone = timeZone;
         this.classLength = classLength;
         this.hourRate = hourRate;
