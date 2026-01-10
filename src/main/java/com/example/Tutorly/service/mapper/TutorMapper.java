@@ -40,7 +40,6 @@ public class TutorMapper {
                                 .photoUrl(tutor.getPhotoUrl())
                                 .description(tutor.getDescription())
                                 .level(tutor.getLevel())
-                                .location(tutor.getLocation())
                                 .timeZone(tutor.getTimeZone())
                                 .hourRate(tutor.getHourRate())
                                 .rating(tutor.getRating())

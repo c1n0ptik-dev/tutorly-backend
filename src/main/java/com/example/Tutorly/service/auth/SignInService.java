@@ -1,10 +1,14 @@
 package com.example.Tutorly.service.auth;
 
+import java.util.List;
+
 import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Service;
+
+import com.example.Tutorly.domain.User;
 import com.example.Tutorly.dto.request.SignInRequestDTO;
 import com.example.Tutorly.dto.response.TokensDTO;
 import com.example.Tutorly.service.core.UserService;
@@ -22,7 +26,11 @@ public class SignInService {
     public TokensDTO signIn(SignInRequestDTO request) {
         authenticationManager
                 .authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
-        UserDetails user = userService.loadUserByUsername(request.getEmail());
+
+        String role = userService.getRole(request.getEmail());
+        User user = userService.loadUserByUsername(request.getEmail());
+        user.setAuthorities(List.of(new SimpleGrantedAuthority(role)));
+        System.out.println(user);
         ResponseCookie refreshJwt = jwtRefreshService.generateCookie(user);
         String accessJwt = jwtAccessService.generateToken(user);
 

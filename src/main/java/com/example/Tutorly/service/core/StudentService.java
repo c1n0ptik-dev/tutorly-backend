@@ -20,4 +20,8 @@ public class StudentService {
                 return studentRepository.findById(id);
         }
 
+        public Student findByEmail(String email) {
+                return studentRepository.findByEmail(email);
+        }
+
 }

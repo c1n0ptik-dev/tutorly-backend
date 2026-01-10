@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -34,7 +35,12 @@ public class JwtAccessService {
     }
 
     public String generateToken(UserDetails userDetails) {
-        return generateToken(new HashMap<>(), userDetails);
+        HashMap<String, Object> role = new HashMap<>();
+        role.put("role", userDetails.getAuthorities().stream()
+                         .findFirst()           
+                         .map(GrantedAuthority::getAuthority) 
+                         .orElse(""));
+        return generateToken(role, userDetails);
     }
 
     public boolean isTokenValid(String token, UserDetails userDetails) {

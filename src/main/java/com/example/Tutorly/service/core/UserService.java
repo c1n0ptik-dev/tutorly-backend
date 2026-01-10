@@ -4,6 +4,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import com.example.Tutorly.domain.User;
+import com.example.Tutorly.dto.request.UpdateProfileDTO;
 import com.example.Tutorly.exception.UserAlreadyExistsException;
 import com.example.Tutorly.exception.UserNotFoundException;
 import com.example.Tutorly.repository.interfaces.IUserRepository;
@@ -34,4 +35,16 @@ public class UserService {
         }
         return user;
     }
+
+    public User updateUser(String email, UpdateProfileDTO updateProfileDTO) {
+        return userRepository.updateUser(email, updateProfileDTO);
+    }
+
+    public String getRole(String email){
+        return userRepository.getRole(email);
+    }
+
+    // public User updateEmail(String newEmail, String currentEmail) {
+    //     return userRepository.updateEmail(newEmail, currentEmail);
+    // }
 }
