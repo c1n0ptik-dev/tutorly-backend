@@ -57,8 +57,8 @@ public class ClassRepository implements IClassRepository {
 
     @Override
     public List<Class> getOverlappingClasses(LocalDate date, LocalDateTime starTime, LocalDateTime enDateTime,
-            Long tutorId) {
-        return springDataClassRepository.findOverlappingClasses(date, tutorId, starTime, enDateTime).stream()
+            Long tutorId, Long bookedClassId) {
+        return springDataClassRepository.findOverlappingClasses(date, tutorId, starTime, enDateTime, bookedClassId).stream()
                 .map(classEntityMapper::toDomain).toList();
     }
 
@@ -73,8 +73,8 @@ public class ClassRepository implements IClassRepository {
     }
 
     @Override
-    public Page<Class> getStudentBookings(Pageable page, Long studentId) {
-        Page<ClassEntity> entities = springDataClassRepository.findStudentBookings(studentId, page);
+    public Page<Class> getStudentBookings(Pageable page, Long studentId, String selectedTab) {
+        Page<ClassEntity> entities = springDataClassRepository.findStudentBookings(studentId, selectedTab, page);
 
         return entities.map(classEntityMapper::toDomain);
     }

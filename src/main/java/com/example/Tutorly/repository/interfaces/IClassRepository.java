@@ -17,10 +17,10 @@ public interface IClassRepository {
 
     List<Class> saveAll(List<Class> classes);
 
-    List<Class> getOverlappingClasses(LocalDate date, LocalDateTime starTime, LocalDateTime enDateTime, Long tutorId);
+    List<Class> getOverlappingClasses(LocalDate date, LocalDateTime starTime, LocalDateTime enDateTime, Long tutorId, Long bookedClassId);
 
     List<Class> findByLessonIdAndDateBetween(Long id);
 
-    Page<Class> getStudentBookings(Pageable page, Long studentId);
+    Page<Class> getStudentBookings(Pageable page, Long studentId, String selectedTab);
 
 }
