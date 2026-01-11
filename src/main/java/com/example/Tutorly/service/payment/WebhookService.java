@@ -3,52 +3,54 @@ package com.example.Tutorly.service.payment;
 import com.example.Tutorly.domain.Class;
 import com.example.Tutorly.domain.Payment;
 import com.example.Tutorly.domain.Student;
-import com.example.Tutorly.dto.ClassDTO;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import com.example.Tutorly.configuration.StripeConfig;
 import com.example.Tutorly.enums.ClassStatus;
 import com.example.Tutorly.enums.PaymentStatus;
-import com.example.Tutorly.exception.EventCreationException;
-import com.example.Tutorly.exception.PaymentFailedException;
 import com.example.Tutorly.service.classes.RemoveOverlapping;
 import com.example.Tutorly.service.core.ClassService;
 import com.example.Tutorly.service.core.PaymentService;
 import com.example.Tutorly.service.core.StudentService;
-import com.example.Tutorly.service.mapper.ClassMapper;
+import com.google.gson.JsonSyntaxException;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.model.Event;
+import com.stripe.model.EventDataObjectDeserializer;
+import com.stripe.model.StripeObject;
 import com.stripe.model.checkout.Session;
 import com.stripe.net.Webhook;
 
 import jakarta.transaction.Transactional;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
-@AllArgsConstructor
+@Slf4j
+@RequiredArgsConstructor
 public class WebhookService {
 
-    private final StripeConfig stripeConfig;
     private final PaymentService paymentService;
     private final StudentService studentService;
     private final ClassService classService;
-    private final ClassMapper classMapper;
     private final RemoveOverlapping removeOverlapping;
 
     private static final PaymentStatus SUCCESS = PaymentStatus.SUCCEDED;
-    private static final PaymentStatus FAILED = PaymentStatus.FAILED;
+    private static final String PAYMENT_SUCCEEDED = "checkout.session.completed";
 
-    private static final String PAYMENT_SUCCEEDED = "payment_intent.succeeded";
-    private static final String PAYMENT_CANCELLED = "payment_intent.cancelled";
+    @Value("${stripe.secret.webhook.key}")
+    private String paymentSecret;
 
-    private Event constructEvent(String payload, String sigHeader) {
-        String key = stripeConfig.getKey();
-        if (key == null || sigHeader == null) {
+    private Event constructStripeEvent(String payload, String sigHeader) {
+        if (sigHeader == null) {
             throw new IllegalArgumentException("Arguments cannot be null");
         }
         try {
-            return Webhook.constructEvent(payload, sigHeader, key);
-        } catch (SignatureVerificationException exception) {
-            throw new EventCreationException(exception.getMessage());
+            System.out.println("Returning");
+            return Webhook.constructEvent(payload, sigHeader, paymentSecret);
+
+        } catch (JsonSyntaxException e) {
+            throw new IllegalArgumentException("Arguments cannot be null");
+        } catch (SignatureVerificationException e) {
+            throw new IllegalArgumentException("Arguments cannot be null");
         }
     }
 
@@ -60,45 +62,46 @@ public class WebhookService {
             return;
         }
 
-        paymentService.updateStatus(sessionId, SUCCESS);
+        Payment updatedPayment = paymentService.updateStatus(sessionId, SUCCESS);
 
         Student student = studentService.findById(userId);
         Class loadedClass = classService.getById(classId);
 
-        if (!payment.getStatus().equals(PaymentStatus.SUCCEDED))
+        if (!updatedPayment.getStatus().equals(PaymentStatus.SUCCEDED)){
             throw new IllegalArgumentException("An error occured while processing the payment.");
+        }
 
         loadedClass.setStudent(student);
         loadedClass.setStatus(ClassStatus.BOOKED);
 
-        ClassDTO classDTO = classMapper.toDTO(loadedClass);
-        removeOverlapping.remove(classDTO);
-    }
-
-    private void failedPayment(String sessionId) {
-        paymentService.updateStatus(sessionId, FAILED);
-        throw new PaymentFailedException("Payment failed.");
+        Class updatedClass = classService.save(loadedClass);
+        removeOverlapping.remove(updatedClass);
     }
 
     public void handleEvent(String payload, String sigHeader) {
-        Event event = constructEvent(payload, sigHeader);
-        Session session = (Session) event.getDataObjectDeserializer().getObject()
-                .orElseThrow(() -> new RuntimeException("Error retrieving the session"));
+        Event event = constructStripeEvent(payload, sigHeader);
 
-        String stringClassId = session.getMetadata().get("classId");
-        Long classId = Long.parseLong(stringClassId);
+        StripeObject stripeObject = null;
+        EventDataObjectDeserializer dataObjectDeserializer = event.getDataObjectDeserializer();
 
-        String stringUserId = session.getMetadata().get("userId");
-        Long userId = Long.parseLong(stringUserId);
+        if (dataObjectDeserializer.getObject().isPresent()){
+            stripeObject = dataObjectDeserializer.getObject().get();
+        }
+        else {
+            throw new IllegalArgumentException();
+        }
 
-        String sessionId = session.getId();
+        System.out.println(4);
 
         if (event.getType().equals(PAYMENT_SUCCEEDED)) {
+            Session session = (Session) stripeObject;
+            String stringClassId = session.getMetadata().get("classId");
+            Long classId = Long.parseLong(stringClassId);
+            String stringUserId = session.getMetadata().get("userId");
+            Long userId = Long.parseLong(stringUserId);
+
+            String sessionId = session.getId();
             succeededPayment(classId, sessionId, userId);
-        } else if (event.getType().equals(PAYMENT_CANCELLED)) {
-            failedPayment(sessionId);
-        } else {
-            throw new IllegalArgumentException("Argument not valid.");
         }
     }
 }

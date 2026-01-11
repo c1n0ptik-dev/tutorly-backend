@@ -29,15 +29,15 @@ public class ClassService {
     }
 
     public List<Class> getOverlappingClasses(LocalDate date, LocalDateTime startTime, LocalDateTime endTime,
-            Long tutorId) {
-        return classRepository.getOverlappingClasses(date, startTime, endTime, tutorId);
+            Long tutorId, Long bookedClassId) {
+        return classRepository.getOverlappingClasses(date, startTime, endTime, tutorId, bookedClassId);
     }
 
     public List<Class> getAvailiableClassesPerLesson(Long lessonId) {
         return classRepository.findByLessonIdAndDateBetween(lessonId);
     }
 
-    public Page<Class> getStudentBookings(Pageable page, Long studentId) {
-        return classRepository.getStudentBookings(page, studentId);
+    public Page<Class> getStudentBookings(Pageable page, Long studentId, String selectedTab) {
+        return classRepository.getStudentBookings(page, studentId, selectedTab);
     }
 }

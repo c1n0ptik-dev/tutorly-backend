@@ -37,10 +37,13 @@ public class ClassMapper {
 
     public StudentBookingCardDTO toStudentBookingCardDTO(Class domain) {
         Duration duration = Duration.between(domain.getStartTime(), domain.getEndTime());
+        int durationMins = (int) duration.toMinutes();
 
         return StudentBookingCardDTO.builder().id(domain.getId()).tutorName(domain.getTutor().getFullName())
                 .photoUrl(domain.getTutor().getPhotoUrl()).subject(domain.getLessonType()).date(domain.getDate())
-                .time(domain.getStartTime()).durationMinutes(duration.toMinutesPart()).status(domain.getStatus())
+                .time(domain.getStartTime()).durationMinutes(
+                        durationMins)
+                .status(domain.getStatus())
                 .price(domain.getPrice()).notes(domain.getNotes()).meetingLink(domain.getMeetingLink()).build();
     }
 }

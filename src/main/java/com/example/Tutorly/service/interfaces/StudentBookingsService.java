@@ -6,6 +6,6 @@ import com.example.Tutorly.dto.StudentBookingCardDTO;
 
 public interface StudentBookingsService {
 
-    Page<StudentBookingCardDTO> getStudentBookings(Pageable page, String email);
+    Page<StudentBookingCardDTO> getStudentBookings(Pageable page, String email, String selectedTab);
 
 }

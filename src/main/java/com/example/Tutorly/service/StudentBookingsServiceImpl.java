@@ -21,10 +21,10 @@ public class StudentBookingsServiceImpl implements StudentBookingsService {
     private final ClassMapper classMapper;
 
     @Override
-    public Page<StudentBookingCardDTO> getStudentBookings(Pageable page, String email) {
+    public Page<StudentBookingCardDTO> getStudentBookings(Pageable page, String email, String selectedTab) {
         Student student = studentService.findByEmail(email);
         Long studentId = student.getId();
-        Page<Class> classes = classService.getStudentBookings(page, studentId);
+        Page<Class> classes = classService.getStudentBookings(page, studentId, selectedTab);
         Page<StudentBookingCardDTO> bookings = classes.map(classMapper::toStudentBookingCardDTO);
         return bookings;
     }
