@@ -4,14 +4,13 @@ import java.security.Principal;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.Tutorly.dto.response.StripeResponseDTO;
 import com.example.Tutorly.service.interfaces.PaymentService;
-
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import lombok.AllArgsConstructor;
 
 @RestController
@@ -29,6 +28,11 @@ public class PaymentController {
     @PostMapping("/webhook")
     public ResponseEntity<Void> webhook(@RequestBody String payload,
             @RequestHeader("Stripe-Signature") String sigHeader) {
+
+        // System.out.println(payload);
+        System.out.println("Payload preview: " + payload.substring(0, Math.min(payload.length(), 100)));
+        System.out.println("Sig header: " + sigHeader.length());
+        
         paymentsManagmentService.webhook(payload, sigHeader);
         return ResponseEntity.ok().build();
     }

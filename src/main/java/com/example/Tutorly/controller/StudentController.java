@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.Tutorly.dto.request.TutorFiltersDTO;
 import com.example.Tutorly.dto.response.TutorPageResponseDTO;
@@ -40,10 +41,10 @@ public class StudentController {
     }
 
     @GetMapping("/bookings")
-    public ResponseEntity<Page<StudentBookingCardDTO>> getStudentBookings(Principal principal,
+    public ResponseEntity<Page<StudentBookingCardDTO>> getStudentBookings(Principal principal, @RequestParam("selectedTab") String selectedTab,
             @PageableDefault(size = 8, sort = "date", direction = Sort.Direction.ASC) Pageable page) {
         String email = principal.getName();
-        Page<StudentBookingCardDTO> bookings = studentBookingsService.getStudentBookings(page, email);
+        Page<StudentBookingCardDTO> bookings = studentBookingsService.getStudentBookings(page, email, selectedTab);
         return ResponseEntity.ok(bookings);
     }
 }
